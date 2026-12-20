@@ -1281,7 +1281,7 @@ function apTraer(r){let nuevos=0;DB.hs=DB.hs||{};
     const t={id:s.id,cid:c.id,tipo:AP_TIPOS[s.tipo]?s.tipo:'res',fecha:s.fecha||apHoy(),v:s.v||{},creada:s.creada||Date.now(),editada:s.editada||0};
     DB.tomas.push(t);DB.hs['t:'+t.id]=apHuella(apTomaSync(t))});
   return nuevos}
-async function apSync({avisar=false}={}){const cod=apCod();if(!cod||apSyncEst.corriendo)return;
+async function apSync({avisar=false}={}){const cod=apCod();if(!cod)return;if(apSyncEst.corriendo){apSyncEst.otra=true;return}
   if(navigator.onLine===false){apSyncEst.error='sin señal';apSyncPintar();return}
   apSyncEst.corriendo=true;apSyncPintar();
   try{const p=apPendientes();
@@ -1294,7 +1294,7 @@ async function apSync({avisar=false}={}){const cod=apCod();if(!cod||apSyncEst.co
     if(n)toast(`<b>${n} cliente${n>1?'s':''} nuevo${n>1?'s':''}</b> desde el panel.`,{ms:3500});else if(avisar)toast('Sincronizado.',{ms:2000});
     if(n&&(location.hash||'#/')==='#/')apMostrar()}
   catch(e){apSyncEst.error='sin señal'}
-  finally{apSyncEst.corriendo=false;apSyncPintar()}}
+  finally{apSyncEst.corriendo=false;apSyncPintar();if(apSyncEst.otra){apSyncEst.otra=false;setTimeout(()=>apSync(),300)}}}
 function apHace(ms){const s=Math.round((Date.now()-ms)/1000);return s<60?'recién':s<3600?'hace '+Math.round(s/60)+' min':s<86400?'hace '+Math.round(s/3600)+' h':'el '+apFecha(new Date(ms).toISOString().slice(0,10))}
 function apSyncHtml(){const cod=apCod();
   if(!cod)return `<section class="panel ap-sync rv" style="--d:4" id="apSyncBox"><div class="an-h"><h2>Conectar con el panel</h2></div>
