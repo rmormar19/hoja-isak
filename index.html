@@ -61,7 +61,7 @@ input,select{font:inherit;color:inherit}
 /* ---------- barra superior ---------- */
 .top{position:sticky;top:0;z-index:40;backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);
   background:color-mix(in oklab,var(--bg) 72%,transparent);border-bottom:1px solid var(--line)}
-.top-in{max-width:1280px;margin:0 auto;padding:12px 28px;display:flex;align-items:center;gap:18px}
+.top-in{max-width:1600px;margin:0 auto;padding:12px 28px;display:flex;align-items:center;gap:18px}
 .marca{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
 .marca svg{width:28px;height:28px}
 .plico-tile{width:34px;height:34px;border-radius:10px;flex:none;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#2a2a44,#0a0c10 70%);box-shadow:0 0 0 1px rgba(255,255,255,.07),0 0 16px rgba(200,243,109,.2)}
@@ -86,7 +86,7 @@ input,select{font:inherit;color:inherit}
 :root[data-theme=light] .tema .sol{display:block}
 :root[data-theme=light] .tema .luna{display:none}
 
-main{max-width:1280px;margin:0 auto;padding:28px 28px 90px}
+main{max-width:1600px;margin:0 auto;padding:28px 28px 90px}
 .eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--tx3);font-weight:500}
 h1,h2,h3{margin:0;font-weight:500;letter-spacing:-.02em}
 .serif{font-family:var(--serif);font-weight:400;letter-spacing:-.01em}
@@ -114,13 +114,13 @@ h1,h2,h3{margin:0;font-weight:500;letter-spacing:-.02em}
 .u{color:var(--tx3);font-size:.55em;margin-left:4px;font-weight:400}
 
 /* ---------- galería ---------- */
-.hero{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin:8px 0 26px}
-.hero h1{font-family:var(--serif);font-size:clamp(44px,6vw,76px);line-height:.95;font-weight:400}
+.hero{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin:0 0 18px}
+.hero h1{font-family:var(--serif);font-size:clamp(40px,4.4vw,62px);line-height:1;font-weight:400}
 .hero h1 em{color:var(--acc)}
 .stats{display:flex;gap:28px;flex-wrap:wrap}
-.stat b{display:block;font-size:30px;font-weight:500;letter-spacing:-.03em;line-height:1.1}
+.stat b{display:block;font-size:26px;font-weight:500;letter-spacing:-.03em;line-height:1.1}
 .stat>span{font-size:12px;color:var(--tx3)}
-.tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:22px}
+.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
 .buscar{flex:1 1 260px;position:relative;min-width:0}
 .buscar input{width:100%;padding:12px 14px 12px 42px;border-radius:14px;border:1px solid var(--line);background:var(--card);outline:none;transition:border-color .2s,box-shadow .3s}
 .buscar input:focus{border-color:color-mix(in oklab,var(--acc) 60%,transparent);box-shadow:0 0 0 4px color-mix(in oklab,var(--acc) 14%,transparent)}
@@ -129,8 +129,8 @@ h1,h2,h3{margin:0;font-weight:500;letter-spacing:-.02em}
 .seg button{position:relative;z-index:1;padding:7px 12px;font-size:13px;border-radius:9px;color:var(--tx2);transition:color .3s}
 .seg button.on{color:var(--tx)}
 .seg i{position:absolute;z-index:0;top:3px;bottom:3px;border-radius:9px;background:var(--card3);border:1px solid var(--line2);transition:left .45s var(--expo),width .45s var(--expo)}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
-.card{position:relative;display:block;border-radius:var(--r);padding:18px 18px 16px;border:1px solid var(--line);background:linear-gradient(180deg,var(--card2),var(--card));overflow:hidden;isolation:isolate;
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(288px,1fr));gap:14px}
+.card{position:relative;display:block;border-radius:var(--r);padding:15px 16px 14px;border:1px solid var(--line);background:linear-gradient(180deg,var(--card2),var(--card));overflow:hidden;isolation:isolate;
   transition:transform .5s var(--expo),border-color .3s,box-shadow .5s var(--expo)}
 .card::after{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .4s;
   background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),color-mix(in oklab,var(--acc) 14%,transparent),transparent 65%)}
@@ -138,15 +138,30 @@ h1,h2,h3{margin:0;font-weight:500;letter-spacing:-.02em}
 .card:hover::after{opacity:1}
 .card-top{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--tx3);flex-wrap:wrap}
 .card-top .badge{margin-left:auto}
-.card-n{font-family:var(--serif);font-size:30px;line-height:1.05;margin:12px 0 10px;font-weight:400}
+.card-n{font-family:var(--serif);font-size:27px;line-height:1.05;margin:8px 0 2px;font-weight:400}
+.card-cuando{font-size:12px;color:var(--tx3);margin-bottom:12px}.card-cuando.toca b{color:var(--warn);font-weight:600}
+.card-top{min-height:22px}
+.cm-s6{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:12px;background:color-mix(in oklab,var(--tx) 4%,transparent);border:1px solid var(--line)}
+.cm-l{display:block;font-size:11px;color:var(--tx3)}
+.cm-v{display:flex;align-items:baseline;gap:7px;white-space:nowrap}.cm-v b{font-size:22px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.cm-v b small{font-size:11px;color:var(--tx3);font-weight:400;margin-left:2px}
+.cm-v .delta{font-size:11.5px}.cm-v .delta.nr{opacity:.55}
+.cm-sp{flex:1 1 auto;max-width:120px;min-width:60px}.cm-sp svg{display:block;width:100%;height:26px;overflow:visible}.cm-sp .lnc{fill:none;stroke:var(--acc);stroke-width:1.6;stroke-linecap:round}
+.cm-1{font-size:11px;color:var(--tx3);padding-bottom:3px}
+.cm-r{flex:1 1 auto;max-width:130px;min-width:70px;padding-bottom:2px}.cm-r small{display:block;font-size:10px;color:var(--tx3);margin-top:5px;text-align:right;white-space:nowrap}
+.cm-rt{position:relative;display:block;height:4px;border-radius:3px;background:linear-gradient(90deg,color-mix(in oklab,var(--ok) 55%,transparent),color-mix(in oklab,var(--warn) 55%,transparent))}
+.cm-rt i{position:absolute;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 3px var(--card)}
+.cm-soma{display:flex;align-items:center;gap:10px;margin-top:10px;min-width:0}
+.cm-soma svg.sc{flex:0 0 auto;width:34px}
+.cm-soma .soma3{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.cm-soma .soma3 small{display:inline;margin:0 0 0 8px}
 .card-mid{display:flex;align-items:center;gap:14px}
 .card-mid svg.sc{flex:0 0 auto;width:64px}
-.soma3{font-size:14px;font-weight:600;letter-spacing:-.01em}
+.soma3{font-size:13.5px;font-weight:600;letter-spacing:-.01em}
 .soma3 small{display:block;font-weight:400;color:var(--tx3);font-size:12px;margin-top:2px}
 .e1{color:var(--endo)}.e2{color:var(--meso)}.e3{color:var(--ecto)}
-.card-k{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+.card-k{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line)}
 .card-k dt{font-size:11px;color:var(--tx3)}
-.card-k dd{margin:0;font-size:17px;font-weight:500;letter-spacing:-.02em}
+.card-k dd{margin:0;font-size:15.5px;white-space:nowrap;font-weight:500;letter-spacing:-.02em}
 .card-k dd small{font-size:11px;color:var(--tx3);margin-left:2px;font-weight:400}
 .card .mas{position:absolute;right:16px;bottom:16px;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;border:1px solid var(--line);opacity:0;transform:translateX(-6px);transition:.4s var(--expo)}
 .card:hover .mas{opacity:1;transform:none}
@@ -217,7 +232,18 @@ h1,h2,h3{margin:0;font-weight:500;letter-spacing:-.02em}
 .sc .estela{fill:none;stroke-width:2;stroke-linecap:round}
 @keyframes trazo{to{stroke-dashoffset:0}}
 @keyframes halo{0%{r:7;opacity:.7}100%{r:26;opacity:0}}
-.comp3{display:grid;gap:10px}
+.comp3{display:grid;gap:10px;align-content:start}
+.g6{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}.g6 .eyebrow{margin-bottom:6px}
+.g6-r{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) 52px;gap:10px;align-items:center;padding:1.5px 4px;border-radius:6px;font-size:12px}
+.g-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}.g-tiles .tile{padding:12px 14px}.g-tiles .v{font-size:26px}
+@media (max-width:1300px){.g-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.g6-r:hover{background:color-mix(in oklab,var(--tx) 6%,transparent)}
+.g6-n{color:var(--tx2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.g6-r b{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.g6-b{height:7px;border-radius:4px;background:color-mix(in oklab,var(--tx) 6%,transparent);overflow:hidden}.g6-b i{display:block;height:100%;border-radius:4px;background:var(--f)}.g6-b i.sx-M{background:var(--m)}
+.c3b{padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card)}.c3b .eyebrow{margin-bottom:8px}
+.c3b-r{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;align-items:center;margin:7px 0}.c3b-r>span{font-size:12.5px;font-weight:600}
+.c3b-bb{display:grid;gap:3px}.c3b-bb div{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--tx2);font-variant-numeric:tabular-nums}
+.c3b-bb i{display:block;height:8px;border-radius:4px;min-width:2px}
 .comp{padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card)}
 .comp-h{display:flex;align-items:baseline;gap:10px}
 .comp-h b{font-size:28px;font-weight:400;letter-spacing:-.03em;line-height:1}
@@ -370,6 +396,8 @@ h1,h2,h3{margin:0;font-weight:500;letter-spacing:-.02em}
 .pg-bien{border-color:color-mix(in oklab,var(--ok) 45%,transparent);background:color-mix(in oklab,var(--ok) 8%,var(--card))}.pg-bien .pg-v{color:var(--ok)}
 .pg-mal{border-color:color-mix(in oklab,var(--warn) 45%,transparent);background:color-mix(in oklab,var(--warn) 7%,var(--card))}.pg-mal .pg-v{color:var(--warn)}
 .pg-nada{border-style:dashed;background:transparent}.pg-nada .pg-v{color:var(--tx3)}.pg-nada .pg-s{line-height:1.4}
+.pg-graf{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}.pg-graf svg{display:block;width:100%;height:clamp(72px,calc(100vh - 708px),210px);margin-top:4px;overflow:visible}
+.pg-graf .ln{fill:none;stroke:var(--acc);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}.in .pg-graf .ln{animation:trazo 1.4s var(--expo) .3s forwards}
 .pg-falta{margin:12px 0 0;font-size:13px;line-height:1.5;color:var(--tx2)}.ctl .tabla{width:100%}
 @media (max-width:480px){.ctl .tabla th,.ctl .tabla td{padding-left:5px;padding-right:5px}.ctl .tabla th{white-space:normal;letter-spacing:.02em;font-size:10.5px}.ctl .tabla td{font-size:13px}}
 .delta.sube{color:var(--endo)}.delta.baja{color:var(--acc2)}.delta.igual{color:var(--tx3)}
@@ -504,6 +532,7 @@ main{padding-top:14px;padding-bottom:24px}
 .sc-box{display:flex;justify-content:center}
 .sc-box .sc{height:280px;width:auto;max-width:100%}
 .sc-box.alto .sc{height:300px}
+#csc .sc{height:clamp(270px,calc(100vh - 496px),440px)}
 .pane.grid{align-items:start}
 .tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px;text-align:center}
 .tri b{display:block;font-size:26px;font-weight:400;letter-spacing:-.03em;line-height:1.1}
@@ -579,6 +608,7 @@ main{padding-top:14px;padding-bottom:24px}
 .pane .sc-box{flex:1;align-items:center}
 .pane .dks{flex:1;display:flex;flex-direction:column;justify-content:space-between}
 .pane .comp3{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.pane .comp3.cmp3{justify-content:flex-start}
 .pie-prop{margin-top:auto}
 /* ---------- información al pasar el cursor ---------- */
 .tip{max-width:330px;padding:12px 14px;border-radius:14px;z-index:95}
@@ -641,6 +671,15 @@ main{padding-top:14px;padding-bottom:24px}
 /* ---------- Anotar (hoja de campo: 3 tomas por medida, para pasar a ISAKMetry; no entra al panel) ---------- */
 .an-grid{columns:2 470px;column-gap:16px;margin-top:16px}  /* columnas que se apilan: sin huecos bajo los cuadros cortos */
 .an-grid>.panel{break-inside:avoid;margin:0 0 16px;display:block}
+.an-codigo{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:8px 0 0}.an-codigo span{font-size:12px;color:var(--tx3)}
+.an-codigo b{font-size:18px;letter-spacing:.14em;font-variant-numeric:tabular-nums;color:var(--acc);user-select:all}
+.an-cl{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px}
+.an-ct{display:flex;align-items:center;gap:12px;padding:9px 12px;border:1px solid var(--line);border-radius:13px}
+.an-ct .n{flex:1;min-width:0}.an-ct .n b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.an-ct .n small{color:var(--tx3);font-size:12px}
+.an-ct .btn{padding:6px 11px;font-size:12.5px;flex:none}
+.an-nuevos{margin:12px 0 0;font-size:13.5px;color:var(--tx2)}.an-nuevos span{display:block;margin-bottom:6px;color:var(--tx3);font-size:12.5px}
+.an-nuevos i{font-style:normal;display:inline-block;margin:0 4px 4px 0;padding:3px 10px;border-radius:99px;border:1px solid var(--line)}
+.an-delcel .an-acc{margin-top:12px}
 .an-datos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px}
 .an-datos label{display:flex;flex-direction:column;gap:5px;font-size:12.5px;color:var(--tx2)}
 .an-datos .an-ancho{grid-column:span 2}
@@ -735,6 +774,13 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 .ap-buscar{width:100%;font:inherit;font-size:16px;color:var(--tx);background:var(--card);border:1px solid var(--line2);border-radius:12px;padding:10px 12px;margin:0 0 6px}
 .ap-agregar{margin-top:12px;width:100%;justify-content:center}.ap-agregar svg,.btn svg{width:16px;height:16px}
 .ap-vacio{margin:8px 0}.ap-pie{text-align:center;font-size:12.5px;margin:18px 0 0}
+.ap-sync{margin-top:12px}.ap-sync .muted{margin:0 0 10px;font-size:13.5px}.ap-cod{text-transform:uppercase;letter-spacing:.12em;font-variant-numeric:tabular-nums;text-align:center}
+.ap-sync-on{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:12px 14px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.ap-sync-on .ap-est{flex:1 1 160px;font-size:13.5px;font-weight:600;line-height:1.25}.ap-sync-on .ap-est small{display:block;font-weight:400;color:var(--tx3);font-size:11.5px;margin-top:2px}
+.ap-sync-on .btn{padding:7px 11px;font-size:12.5px}
+.ap-dot{width:9px;height:9px;border-radius:50%;background:var(--ok,#5bd18b);box-shadow:0 0 0 3px color-mix(in srgb,var(--ok,#5bd18b) 22%,transparent);flex:none}
+.ap-dot.off{background:var(--tx3);box-shadow:none}.ap-dot.run{background:var(--acc);animation:apLate 1s ease-in-out infinite}
+@keyframes apLate{50%{opacity:.35}}@media (prefers-reduced-motion:reduce){.ap-dot.run{animation:none}}
 .ap-sexo{display:flex;gap:6px}.ap-sexo button{flex:1;padding:10px;border-radius:12px;border:1px solid var(--line2);background:var(--card);color:var(--tx2);font:inherit;font-size:15px;cursor:pointer}
 .ap-sexo button.on{border-color:#c8f36d;color:var(--tx);background:color-mix(in oklab,#c8f36d 16%,var(--card))}
 .ap-form{margin-top:12px}.ap-form input{font-size:16px!important}
@@ -923,21 +969,24 @@ function vAnotar(r,m){
   if($('#anCompartir',m))$('#anCompartir',m).onclick=()=>navigator.share({title:'Medidas ISAK',text:anTexto(S).txt}).catch(()=>{});
   $('#anTraer',m).onclick=()=>{const b=$('#anTraerBox',m);b.hidden=!b.hidden;if(!b.hidden)$('#anPegar',m).focus()};
   $('#anTraerNo',m).onclick=()=>{$('#anTraerBox',m).hidden=true;$('#anPegar',m).value=''};
-  $('#anCargar',m).onclick=()=>{const N2=anLeer($('#anPegar',m).value);
-    if(!N2){toast('No reconozco ese texto: pegá el resumen completo, tal como lo copia «Copiar resumen».',{tipo:'warn'});return}
-    const poner=()=>{N2.d.fecha=N2.d.fecha||anHoy();S=N2;guardar();cargar();$('#anTraerBox',m).hidden=true;$('#anPegar',m).value='';
+  const ponerHoja=N2=>{const poner=()=>{N2.d.fecha=N2.d.fecha||anHoy();S=N2;guardar();cargar();$('#anTraerBox',m).hidden=true;$('#anPegar',m).value='';
       toast('Listo: '+AN_ORD.filter(o=>anFin((S.v[o.k]||[]).map(anNum))!=null).length+' medidas cargadas en la hoja.',{ms:3500})};
     if(anVacia(S))poner();else toast('<b>¿Reemplazar la hoja?</b> Lo que tiene ahora se pierde.',{ms:0,acciones:[{t:'Cancelar',fn(){}},{t:'Reemplazar',pri:1,fn:poner}]})};
+  $('#anCargar',m).onclick=()=>{const N2=anLeer($('#anPegar',m).value);
+    if(!N2){toast('No reconozco ese texto: pegá el resumen completo, tal como lo copia «Copiar resumen».',{tipo:'warn'});return}
+    ponerHoja(N2)};
   $('#anBorrar',m).onclick=()=>toast('<b>¿Borrar la hoja?</b> Se pierden las medidas anotadas. Si todavía no las pasaste a ISAKMetry, copiá antes el resumen.',{ms:0,acciones:[
     {t:'Cancelar',fn(){}},{t:'Borrar hoja',pri:1,fn(){S={v:{},d:{fecha:anHoy()}};guardar();cargar();toast('Hoja nueva.',{ms:2500})}}]});
   if(!S.d.fecha){S.d.fecha=anHoy();guardar()}
   cargar();
+  if(!window.AN_CEL&&typeof anDelCel==='function')anDelCel(m,ponerHoja,()=>S);
 }
 /* =====================================================================
    Antropo · app del celular (20 dic 2026, pedido de Ricky)
    Flujo: Nueva toma → ¿qué tomás? (seguimiento · perfil restringido · perfil completo) → ¿a quién? (elegir o agregar
    cliente) → hoja con 3 tomas por medida (ISAK: mediana de 3 o promedio de 2, tolerancia 5 % pliegues / 1 % el resto).
-   Todo queda en este teléfono (localStorage «antropo.app»): clientes y tomas. Nada se manda a ningún lado.
+   Clientes y tomas quedan en el teléfono (localStorage «antropo.app») y, con el código de Ricky, se sincronizan en privado
+   con el panel por su Google Drive (ver «sincronización privada» al final). En la página pública no va ningún dato.
    El resumen usa las mismas etiquetas que la pestaña «Anotar» del panel de la compu, así «Traer medidas» lo lee.
    Usa las utilidades del panel ($, LS, esc, toast, animar…) que armar.py copia de fuente/plantilla.html.
    ===================================================================== */
@@ -1001,7 +1050,7 @@ function apCargar(){let o=LS.get(AP_K,null);if(!o||!Array.isArray(o.clientes)||!
     o.migrado=1;LS.set(AP_K,o)}
   return o}
 let DB=apCargar();
-function apGuardar(){if(!LS.set(AP_K,DB))toast('No pude guardar en el teléfono: copiá el resumen por las dudas.',{tipo:'warn'})}
+let apGuardar=function(){if(!LS.set(AP_K,DB))toast('No pude guardar en el teléfono: copiá el resumen por las dudas.',{tipo:'warn'})}
 const apCli=id=>DB.clientes.find(c=>c.id===id);
 /* ---------- clientes del panel ----------
    20/12/2026: Ricky decidió que NADA de clientes vaya en la página pública, ni cifrado. La app ya no trae clientes adentro.
@@ -1068,8 +1117,8 @@ function vInicio(r,m){
      <div class="ap-lista" id="apCli">${DB.clientes.length?apOrdenCli().map(apFilaCli).join(''):'<p class="dim ap-vacio">Todavía no agregaste clientes. Se agregan al hacer la primera toma.</p>'}</div>
      <a class="btn ap-agregar" href="#/alta">${AP_ICO.mas}Agregar cliente</a>
 </section>
-   <p class="dim ap-pie rv" style="--d:4">Todo queda en este teléfono. No se manda a ningún lado.</p>`;
-  $('#apNueva',m).onclick=()=>apIr('#/nueva');
+   ${apSyncHtml()}`;
+  $('#apNueva',m).onclick=()=>apIr('#/nueva');apSyncAtar($('#apSyncBox',m));
   const q=$('#apQ',m);if(q)q.oninput=()=>{const s=norm(q.value);$('#apCli',m).innerHTML=apOrdenCli().filter(c=>!s||norm(c.nombre).includes(s)).map(apFilaCli).join('')||'<p class="dim ap-vacio">No hay clientes con ese nombre.</p>'};
 }
 /* ---------- 1 · ¿Qué tomás? ---------- */
@@ -1191,7 +1240,87 @@ function vToma(r,m){const t=apToma(r[0]);if(!t){apIr('#/');return}
     DB.tomas=DB.tomas.filter(x=>x.id!==t.id);apGuardar();toast('Toma borrada.',{ms:2500});apIr(c.id?'#/cliente/'+c.id:'#/')});
 }
 
-apMostrar();
+/* ---------- sincronización privada con el panel (20/12/2026) ----------
+   Ricky: «que no quede publico nada, todo sea privado, y al agregar un cliente ya sea en el panel o en la app, lo mismo».
+   La app habla sólo con un Apps Script de SU cuenta de Google, que guarda todo en SU Drive (antropo-sync.json).
+   En esta página pública no hay ningún dato: sin el código de sincronización (que Ricky pone una vez y queda sólo en
+   este teléfono, «antropo.sync») el script no devuelve nada. Sin señal se sigue trabajando igual: lo pendiente se
+   manda solo cuando vuelve la conexión.
+   Cada cliente viaja con «sid»: p:<persona> si es del panel, su id si se creó en la app. Cada uno manda sólo sus
+   campos, así el panel no pisa lo que anotás acá ni al revés. Lo ya mandado se recuerda con una huella (DB.hs). */
+const AP_SYNC_URL='https://script.google.com/macros/s/AKfycbx7QrV2NWWfGKirPSBy21kP0kbDAf8P7v38YoZdd71cCE6mFsG4vncKFElf6ydZ2Ev8/exec';
+const apCod=()=>LS.get('antropo.sync',null);
+const apSid=c=>c.pid?'p:'+c.pid:c.id;
+const apHuella=o=>{const s=JSON.stringify(o);let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return (h>>>0).toString(36)};
+function apCliSync(c){const o={sid:apSid(c),idApp:c.id,nac:c.nac||'',deporte:c.deporte||'',actividad:c.actividad||''};
+  if(!c.pid)Object.assign(o,{nombre:c.nombre,sexo:c.sexo||'',origen:c.origen||'app',creado:c.creado||0});return o}
+function apTomaSync(t){const c=apCli(t.cid);return {id:t.id,sid:c?apSid(c):'',nombre:c?c.nombre:'',sexo:c?c.sexo||'':'',nac:c?c.nac||'':'',
+  deporte:c?c.deporte||'':'',actividad:c?c.actividad||'':'',tipo:t.tipo,fecha:t.fecha,v:t.v||{},creada:t.creada||0,editada:t.editada||0}}
+const apSyncEst={corriendo:false,error:'',cuando:LS.get('antropo.sync.cuando',0)};
+function apPendientes(){const hs=DB.hs||{},cl=[],tm=[],vivos={};
+  DB.clientes.forEach(c=>{const o=apCliSync(c),k='c:'+o.sid,h=apHuella(o);vivos[k]=1;if(hs[k]!==h)cl.push([k,h,o])});
+  DB.tomas.forEach(t=>{const o=apTomaSync(t),k='t:'+o.id,h=apHuella(o);vivos[k]=1;if(hs[k]!==h)tm.push([k,h,o])});
+  Object.keys(hs).forEach(k=>{if(vivos[k])return;if(k.startsWith('c:'))cl.push([k,null,{sid:k.slice(2),borrado:true}]);else tm.push([k,null,{id:k.slice(2),borrado:true}])});
+  return {cl,tm}}
+const apNPend=()=>{const p=apPendientes();return p.cl.length+p.tm.length};
+function apPanelU(s){const u={fecha:(s.u&&s.u.fecha)||'',v:{}};Object.entries((s.u&&s.u.v)||{}).forEach(([k,n])=>{if(typeof n==='number')u.v[k]=[String(n).replace('.',',')]});return u}
+/* mezcla lo que vino del Drive en este teléfono */
+function apTraer(r){let nuevos=0;DB.hs=DB.hs||{};
+  (r.clientes||[]).forEach(s=>{if(!s||!s.sid||s.borrado)return;
+    if(s.sid.startsWith('p:')){const pid=s.sid.slice(2);
+      let c=DB.clientes.find(y=>y.pid===pid)||DB.clientes.find(y=>!y.pid&&norm(y.nombre)===norm(s.nombre));
+      if(!c){c={id:apUid(),creado:Date.now(),nombre:s.nombre||'Sin nombre',nac:'',deporte:'',actividad:''};DB.clientes.push(c);nuevos++}
+      Object.assign(c,{pid,nombre:s.nombre||c.nombre,gym:!!s.gym,edad:s.edad,ef:s.ef,u:apPanelU(s),nPanel:s.n||0});
+      if(!c.sexo&&s.sexo)c.sexo=s.sexo;if(!c.deporte&&(s.deporte||s.dep))c.deporte=s.deporte||s.dep;if(!c.nac&&s.nac)c.nac=s.nac;if(!c.actividad&&s.actividad)c.actividad=s.actividad}
+    else{if(DB.clientes.some(y=>y.id===s.sid||(s.idApp&&y.id===s.idApp)))return;
+      if(DB.clientes.some(y=>norm(y.nombre)===norm(s.nombre)))return;
+      const c={id:s.sid,creado:s.creado||Date.now(),nombre:s.nombre||'Sin nombre',sexo:s.sexo||'',nac:s.nac||'',deporte:s.deporte||'',actividad:s.actividad||'',origen:s.origen||'app'};
+      DB.clientes.push(c);DB.hs['c:'+c.id]=apHuella(apCliSync(c));nuevos++}});
+  (r.tomas||[]).forEach(s=>{if(!s||!s.id||s.borrado||DB.tomas.some(t=>t.id===s.id))return;
+    const c=DB.clientes.find(y=>apSid(y)===s.sid||y.id===s.sid);if(!c)return;
+    const t={id:s.id,cid:c.id,tipo:AP_TIPOS[s.tipo]?s.tipo:'res',fecha:s.fecha||apHoy(),v:s.v||{},creada:s.creada||Date.now(),editada:s.editada||0};
+    DB.tomas.push(t);DB.hs['t:'+t.id]=apHuella(apTomaSync(t))});
+  return nuevos}
+async function apSync({avisar=false}={}){const cod=apCod();if(!cod||apSyncEst.corriendo)return;
+  if(navigator.onLine===false){apSyncEst.error='sin señal';apSyncPintar();return}
+  apSyncEst.corriendo=true;apSyncPintar();
+  try{const p=apPendientes();
+    const res=await fetch(AP_SYNC_URL,{method:'POST',body:JSON.stringify({c:cod,op:'subir',clientes:p.cl.map(x=>x[2]),tomas:p.tm.map(x=>x[2])})});
+    const r=await res.json();
+    if(!r.ok){apSyncEst.error=r.error==='código'?'código':'servidor';if(r.error==='código')toast('El código de sincronización no es correcto.',{tipo:'warn'});return}
+    DB.hs=DB.hs||{};p.cl.concat(p.tm).forEach(([k,h])=>{if(h)DB.hs[k]=h;else delete DB.hs[k]});
+    const n=apTraer(r);apGuardar();
+    apSyncEst.error='';apSyncEst.cuando=Date.now();LS.set('antropo.sync.cuando',apSyncEst.cuando);
+    if(n)toast(`<b>${n} cliente${n>1?'s':''} nuevo${n>1?'s':''}</b> desde el panel.`,{ms:3500});else if(avisar)toast('Sincronizado.',{ms:2000});
+    if(n&&(location.hash||'#/')==='#/')apMostrar()}
+  catch(e){apSyncEst.error='sin señal'}
+  finally{apSyncEst.corriendo=false;apSyncPintar()}}
+function apHace(ms){const s=Math.round((Date.now()-ms)/1000);return s<60?'recién':s<3600?'hace '+Math.round(s/60)+' min':s<86400?'hace '+Math.round(s/3600)+' h':'el '+apFecha(new Date(ms).toISOString().slice(0,10))}
+function apSyncHtml(){const cod=apCod();
+  if(!cod)return `<section class="panel ap-sync rv" style="--d:4" id="apSyncBox"><div class="an-h"><h2>Conectar con el panel</h2></div>
+    <p class="muted">Poné una sola vez el código de sincronización que muestra el panel de la compu (pestaña <b>Anotar</b>). Los clientes y las tomas pasan de un lado al otro por tu Google Drive, en privado.</p>
+    <form id="apCodF" autocomplete="off"><input class="ap-buscar ap-cod" id="apCod" placeholder="XXXX-XXXX-XXXX-XXXX" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="done">
+    <div class="an-acc"><button class="btn pri" type="submit" id="apCodOk">Conectar</button></div></form></section>`;
+  const n=apNPend(),e=apSyncEst;
+  const est=e.corriendo?'Sincronizando…':e.error==='código'?'El código no es válido':e.error?(n?`Sin señal: ${n} cambio${n>1?'s':''} se manda${n>1?'n':''} al volver`:'Sin señal'):e.cuando?'Sincronizado '+apHace(e.cuando):'Conectado';
+  return `<section class="ap-sync ap-sync-on rv" style="--d:4" id="apSyncBox"><span class="ap-dot ${e.error?'off':e.corriendo?'run':''}"></span><span class="ap-est">${esc(est)}<small>Panel ↔ app por tu Google Drive, en privado</small></span>
+    <button class="btn" id="apSyncYa" type="button">Sincronizar</button><button class="btn" id="apOlvidar" type="button">Olvidar código</button></section>`}
+function apSyncPintar(){const b=$('#apSyncBox');if(!b)return;const w=document.createElement('div');w.innerHTML=apSyncHtml();const nb=w.firstElementChild;nb.classList.remove('rv');b.replaceWith(nb);apSyncAtar(nb)}
+function apSyncAtar(box){if(!box)return;
+  const f=$('#apCodF',box);if(f)f.onsubmit=async e=>{e.preventDefault();const v=$('#apCod',box).value.toUpperCase().replace(/[^A-Z0-9]/g,'');
+    if(v.length!==16){toast('El código tiene 16 letras y números.',{tipo:'warn'});return}
+    LS.set('antropo.sync',v.match(/.{4}/g).join('-'));$('#apCodOk',box).disabled=true;await apSync({avisar:true});
+    if(apSyncEst.error==='código'){LS.set('antropo.sync',null);try{localStorage.removeItem('antropo.sync')}catch(_){}}apSyncPintar()};
+  const ya=$('#apSyncYa',box);if(ya)ya.onclick=()=>apSync({avisar:true});
+  const ol=$('#apOlvidar',box);if(ol)ol.onclick=()=>apConfirmar('<b>¿Olvidar el código?</b> Este teléfono deja de sincronizar con el panel. Los clientes y las tomas siguen acá.','Olvidar',()=>{
+    try{localStorage.removeItem('antropo.sync');localStorage.removeItem('antropo.sync.cuando')}catch(_){}apSyncEst.cuando=0;apSyncPintar();toast('Código olvidado.',{ms:2500})})}
+/* cuándo sincroniza: al abrir, al volver la señal, al volver a la app y unos segundos después de cada cambio */
+let apSyncT=0;const apSyncLuego=()=>{clearTimeout(apSyncT);apSyncT=setTimeout(()=>apSync(),4000)};
+const _apGuardar=apGuardar;apGuardar=function(){_apGuardar();if(apCod())apSyncLuego()};
+addEventListener('online',()=>apSync());
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')apSync()});
+
+apMostrar();apSync();
 /* presentación: se va sola o con un toque */
 (function(){const sp=$('#splash');if(!sp)return;let ya=false;const salir=()=>{if(ya)return;ya=true;sp.classList.add('out');setTimeout(()=>sp.remove(),500)};sp.addEventListener('click',salir);setTimeout(salir,1700)})();
 /* instalarla como app: aviso sólo si se abrió en el navegador (no instalada) */
