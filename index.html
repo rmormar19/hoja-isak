@@ -578,24 +578,38 @@ main{padding-top:14px;padding-bottom:24px}
 .db{padding:3px 4px}
 .db-g{margin:10px 4px 2px}
 .evo4{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
-.gf-s6{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:20px;align-items:center;padding:14px 18px;border-radius:18px;border:1px solid color-mix(in oklab,var(--acc) 30%,var(--line));background:linear-gradient(160deg,color-mix(in oklab,var(--acc) 6%,var(--card2)),var(--card));margin:4px 0 8px}
-.gf-big{font-size:44px;font-weight:650;letter-spacing:-.04em;line-height:1;margin:6px 0}.gf-big .u{font-size:16px;color:var(--tx3);margin-left:6px;letter-spacing:0}
-.gf-d{font-weight:600;font-size:15px;color:var(--tx2)}.gf-d.baja{color:var(--ok)}.gf-d.sube{color:var(--warn)}
-.gf-s6t p{margin:8px 0 0;font-size:13px;line-height:1.5}
-.gf-s6g svg{width:100%;height:auto;display:block;overflow:visible}
-.gf-s6g .ln{fill:none;stroke:var(--acc);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
-.in .gf-s6g .ln{animation:trazo 1.6s var(--expo) .3s forwards}
-.gf-lay{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr);gap:20px;align-items:start}
-.gf-lay .gf-s6{grid-template-columns:minmax(0,1fr);margin:0;gap:6px}
-.gf-cols{display:grid;grid-template-columns:1fr 1fr;gap:4px 22px}
-.gf-g{margin:2px 0 2px;font-size:10.5px}.gf-cols>div>.gf-g:not(:first-child){margin-top:10px}
-.gf-r{display:grid;grid-template-columns:minmax(0,1.25fr) 74px minmax(0,.9fr) 62px;align-items:center;gap:8px;padding:3px 0;border-bottom:1px solid var(--line);font-size:13px}
-.gf-r .n{color:var(--tx2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gf-r b{font-weight:600;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.gf-r b .u{color:var(--tx3);font-weight:400;font-size:11px}
-.gf-r .sp svg{width:74px;height:20px;display:block;overflow:visible}.gf-r .delta{font-size:11.5px;text-align:right;white-space:nowrap}.gf-1{font-size:11px;text-align:right}
-.gf-r .lnc{fill:none;stroke:var(--acc);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-@media (max-width:1100px){.gf-lay{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:620px){.gf-cols{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:720px){.gf-s6{grid-template-columns:minmax(0,1fr)}}
+.gf-seg{display:flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:12px;background:var(--card);flex-wrap:wrap}
+.gf-seg button{padding:6px 12px;border-radius:9px;font-size:13px;color:var(--tx2);transition:color .25s,background .25s}
+.gf-seg button:hover{color:var(--tx)}.gf-seg button.on{background:var(--card3);color:var(--tx);box-shadow:inset 0 0 0 1px var(--line2)}
+.gfw{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:18px;align-items:start}
+.gfx{padding:16px 18px 14px;border-radius:18px;border:1px solid color-mix(in oklab,var(--acc) 30%,var(--line));background:linear-gradient(180deg,color-mix(in oklab,var(--acc) 7%,var(--card)),var(--card))}
+.gfx-h{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.gfx-big{display:flex;align-items:baseline;gap:7px;margin:6px 0 6px;line-height:.95}
+.gfx-big span{font-size:62px;font-weight:650;letter-spacing:-.05em;font-variant-numeric:tabular-nums}.gfx-big small{font-size:18px;color:var(--tx3)}
+.gfx-d{font-weight:650;font-size:14.5px}.gfx-d span{font-weight:400;color:var(--tx3)}
+.gfx-d.bien,.gfc-v em.bien{color:var(--ok)}.gfx-d.mal,.gfc-v em.mal{color:var(--warn)}.gfx-d.neutro,.gfc-v em.neutro{color:var(--tx2)}
+.gfx-k{display:grid;grid-template-columns:repeat(2,minmax(64px,auto));gap:8px 18px;margin:4px 0 0;text-align:right}
+.gfx-k dt{font-size:10.5px;color:var(--tx3)}.gfx-k dd{margin:1px 0 0;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+.gfx-g svg{width:100%;height:auto;max-height:clamp(150px,calc(100vh - 560px),330px);display:block;overflow:visible;margin-top:6px}
+.gfx-g .ln{fill:none;stroke:var(--acc);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:trazo 1.3s var(--expo) .15s forwards}
+.gfx-g .ar{opacity:0;animation:gfAparece .9s ease .45s forwards}
+.gfx-g .gp{opacity:0;animation:gfAparece .45s ease forwards;animation-delay:calc(.25s + var(--i)*.08s)}
+@keyframes gfAparece{to{opacity:1}}
+.gfx-in .gfx-big span{animation:gfSube .55s var(--expo)}
+@keyframes gfSube{from{opacity:0;transform:translateY(8px)}}
+.gfx-p{font-size:12.5px;line-height:1.5;color:var(--tx2);margin:6px 0 0}.gfx-p b{color:var(--tx)}
+.gfcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.gfc{display:flex;flex-direction:column;text-align:left;padding:10px 12px 8px;border-radius:14px;border:1px solid var(--line);background:var(--card);cursor:pointer;min-width:0;
+  transition:border-color .25s,transform .35s var(--expo),box-shadow .3s}
+.gfc:hover{border-color:var(--line2);transform:translateY(-2px)}
+.gfc.on{border-color:color-mix(in oklab,var(--acc) 60%,transparent);box-shadow:0 0 0 3px color-mix(in oklab,var(--acc) 14%,transparent)}
+.gfc-n{font-size:12px;color:var(--tx2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gfc-v{display:flex;align-items:baseline;gap:4px;margin-top:2px;white-space:nowrap}.gfc-v b{font-size:23px;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.gfc-v small{font-size:11px;color:var(--tx3)}.gfc-v em{margin-left:auto;font-style:normal;font-size:11.5px;font-weight:600}
+.gfc-sp svg{width:100%;height:30px;display:block;margin-top:5px;overflow:visible}.gfc-sp .lnc{fill:none;stroke:var(--acc);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.gfc-sp i{display:block;height:30px;line-height:30px;margin-top:5px;font-size:11px;font-style:normal;color:var(--tx3)}
+@media (max-width:1100px){.gfw{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:620px){.gfcs{grid-template-columns:repeat(2,minmax(0,1fr))}.gfx-big span{font-size:48px}.gfx-h{flex-direction:column}.gfx-k{grid-template-columns:repeat(4,auto);text-align:left}}
 .evo4 .ev-c svg{height:60px}
 
 /* ---------- tarjetas simétricas ---------- */
@@ -822,6 +836,23 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 .an-f.dif .an-av{color:var(--warn);font-size:12.5px}
 .ap-f3 b{color:var(--warn)}
 .an-f.dif .an-n i{display:inline;height:auto;border-radius:0;background:none}  /* .dif i es de otra parte del panel (barras) */
+/* ---- ficha del cliente (la del panel, adaptada al celular) ---- */
+.fcel .fh{margin-bottom:10px;gap:10px}.fcel .fh-main{gap:10px}
+.fcel .nm{font-size:clamp(36px,10.5vw,46px);line-height:1.02}
+.fcel .meta{gap:6px;margin-top:10px;font-size:12.5px}.fcel .meta span+span::before{content:none}
+.fcel .meta>span{padding:4px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--tx2)}
+.fcel .meta>span:empty{display:none}.fcel .meta>.fc-tag{position:static;border:0;padding:4px 10px}
+.fcel .fh-act{width:100%;margin:0}.fcel .fechas{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding:2px 14px}
+.fcel .fechas::-webkit-scrollbar{display:none}.fcel .fechas a{flex:none;padding:7px 12px}
+.fcel .fc-nueva{margin:2px 0 12px;padding:12px 14px;border-radius:16px;gap:12px}.fcel .fc-nueva b{font-size:16.5px}.fcel .fc-nueva small{font-size:12.5px;margin-top:0}
+.fcel .fc-nueva>svg{width:30px;height:30px;padding:5px;border-radius:10px}
+.fcel .ftabs{position:sticky;top:var(--toph,60px);z-index:30;width:auto;max-width:none;margin:0 -14px 14px;padding:6px 12px;border-radius:0;border-width:1px 0;
+  background:color-mix(in oklab,var(--bg) 84%,transparent);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);scroll-padding:0 12px}
+.fcel .ftabs .kn{display:none}.fcel .ftabs button{padding:9px 15px;font-size:14.5px}.fcel .ftabs>i{top:6px;bottom:6px}
+.fcel .chip{white-space:normal;max-width:100%;text-align:left}
+.fcel .pg-graf svg{height:auto}
+.fcel .fc-tomas{display:flex;flex-direction:column;gap:14px}.fcel .fc-tomas .panel{margin:0}
+.fcel .fh .aviso{font-size:13px}
 </style>
 </head>
 <body>
@@ -834,6 +865,7 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 <div id="instBox"></div>
 <main id="vista"></main>
 <div class="toasts" id="toasts" aria-live="polite"></div>
+<div class="tip" id="tip"></div>
 <script>
 'use strict';
 window.AN_CEL=true;
@@ -981,6 +1013,794 @@ function vAnotar(r,m){
   cargar();
   if(!window.AN_CEL&&typeof anDelCel==='function')anDelCel(m,ponerHoja,()=>S);
 }
+/* ---- ficha del panel (de fuente/plantilla.html, sin datos) ---- */
+
+
+/* =====================================================================
+   Catálogo de variables (etiquetas como en la ficha + qué mide cada una)
+   ===================================================================== */
+const GRUPOS={
+  basicas:{t:'Básicas',tipo:'basica',vars:[['masa','Masa corporal','kg',1],['talla_sent','Talla sentado','cm',1],['envergadura','Envergadura de brazos','cm',1]]},
+  pliegues:{t:'Pliegues',tipo:'pliegue',vars:[['triceps','Tríceps','mm',1],['subescapular','Subescapular','mm',1],['biceps','Bíceps','mm',1],['cresta','Cresta ilíaca','mm',1],['supraespinal','Supraespinal','mm',1],['abdominal','Abdominal','mm',1],['muslo_pl','Muslo','mm',1],['pierna_pl','Pierna','mm',1]]},
+  perimetros:{t:'Perímetros',tipo:'perimetro',vars:[['brazo_rel','Brazo relajado','cm',1],['brazo_flex','Brazo flexionado y contraído','cm',1],['cintura','Cintura','cm',1],['caderas','Caderas','cm',1],['muslo_per','Muslo medio','cm',1],['pierna_per','Pierna','cm',1]]},
+  diametros:{t:'Diámetros',tipo:'diametro',vars:[['humero','Húmero','cm',1],['biestiloideo','Biestiloideo','cm',1],['femur','Fémur','cm',1]]},
+  composicion:{t:'Composición',tipo:'masa',vars:[['mg','Masa grasa (Durnin-Womersley)','kg',2],['adiposo','Tejido adiposo (Kerr)','kg',2],['muscular','Tejido muscular (Lee)','kg',2],['oseo','Tejido óseo (Rocha)','kg',2]]},
+  corregidos:{t:'Corregidos',tipo:'corregido',vars:[['brazo_corr','Brazo corregido','cm',2],['muslo_corr','Muslo corregido','cm',2],['pierna_corr','Pierna corregida','cm',2]]}
+};
+const ETQ={masa:'Masa corporal',talla:'Talla',talla_sent:'Talla sentado',envergadura:'Envergadura',s6:'Σ6 pliegues',s8:'Σ8 pliegues',mg:'Masa grasa',mlg:'Masa libre de grasa',adiposo:'Tejido adiposo',muscular:'Tejido muscular',oseo:'Tejido óseo',iam:'Índice adiposo-muscular',imo:'Índice músculo/óseo',cintura:'Cintura',caderas:'Caderas',imc:'IMC',ict:'Índice cintura/talla',icc:'Índice cintura/cadera',conicidad:'Índice de conicidad',endo:'Endomorfia',meso:'Mesomorfia',ecto:'Ectomorfia',pmg:'% masa grasa',pmu:'% tejido muscular'};
+const UNI={masa:'kg',talla:'cm',talla_sent:'cm',envergadura:'cm',s6:'mm',s8:'mm',mg:'kg',mlg:'kg',adiposo:'kg',muscular:'kg',oseo:'kg',cintura:'cm',caderas:'cm',imc:'kg/m²',pmg:'%',pmu:'%'};
+const DEC={masa:1,talla:1,talla_sent:1,envergadura:1,s6:1,s8:1,mg:2,mlg:2,adiposo:2,muscular:2,oseo:2,iam:2,imo:2,cintura:1,caderas:1,imc:1,ict:2,icc:2,conicidad:2,endo:2,meso:2,ecto:2,pmg:1,pmu:1};
+const QUE={
+  basica:{masa:'más masa de la que corresponde en proporción a su talla',talla_sent:'un tronco más largo en proporción a su talla',envergadura:'brazos más largos en proporción a su talla',
+          _n:{masa:'menos masa de la que corresponde en proporción a su talla',talla_sent:'un tronco más corto en proporción a su talla',envergadura:'brazos más cortos en proporción a su talla'}},
+  pliegue:['más grasa subcutánea en este sitio de la que corresponde a su talla','menos grasa subcutánea en este sitio de la que corresponde a su talla'],
+  perimetro:['más volumen (músculo y grasa juntos) en este segmento','menos volumen (músculo y grasa juntos) en este segmento'],
+  diametro:['una estructura ósea más ancha (más robusta) en este sitio','una estructura ósea más angosta (más grácil) en este sitio'],
+  masa:['más kilos de este componente de los que corresponden a su talla','menos kilos de este componente de los que corresponden a su talla'],
+  corregido:['más músculo en este segmento (el perímetro ya sin la grasa del pliegue)','menos músculo en este segmento (el perímetro ya sin la grasa del pliegue)']
+};
+function banda(z){const a=Math.abs(z);if(a<0.5)return 'prácticamente igual que la referencia';const dir=z>0?'por encima':'por debajo';
+  if(a<1)return 'algo '+dir+' de la referencia';if(a<2)return dir+' de la referencia';if(a<3)return 'bastante '+dir+' de la referencia';return 'muy '+dir+' de la referencia'}
+// a partir de qué |Z| conviene revisar la medida: en los perímetros corregidos la referencia es chica y en gente que entrena es normal pasar de +4
+const zRevisar=tipo=>tipo==='corregido'?8:4;
+const REF='La referencia es el Phantom: un cuerpo modelo de 170 cm con el que ISAK compara a todos, después de llevar a cada persona a esa misma talla.';
+function fraseZ(tipo,k,z){
+  if(!esNum(z))return 'La ficha no trae la puntuación Z de esta variable.';
+  const b=banda(z);let q;
+  if(Math.abs(z)<0.5)q='en proporción a su talla, está en el valor de referencia';
+  else if(tipo==='basica')q=z>0?QUE.basica[k]:QUE.basica._n[k];
+  else q=QUE[tipo][z>0?0:1];
+  let s=`Z ${zf(z)}: ${b}. Quiere decir que tiene ${q}.`;
+  if(Math.abs(z)<0.5)s=`Z ${zf(z)}: ${b}; ${q}.`;
+  if(tipo==='corregido'&&z>=2)s+=' Es normal en quien entrena fuerza: el perímetro corregido de la referencia es chico (el de brazo, 22,05 cm), así que el músculo desarrollado da Z altas.';
+  if(Math.abs(z)>=zRevisar(tipo))s+=' Es un valor muy extremo: conviene revisar la medida en la próxima evaluación.';
+  return s+' '+REF;
+}
+
+/* =====================================================================
+   Datos: evaluaciones de la ficha + las agregadas desde el panel
+   ===================================================================== */
+/* =====================================================================
+   Información al pasar el cursor: qué decirle al cliente
+   data-tip="título|para decirle al cliente|dato técnico"
+   ===================================================================== */
+let TIP_NOMBRE=null;
+const tipTxt=(t,c,x)=>[t||'',c||'',x||''].join('|');
+const dt=(t,c,x)=>` data-tip="${esc(tipTxt(t,c,x))}"`;
+const SITIO={triceps:'la parte de atrás del brazo',subescapular:'la espalda, debajo del omóplato',biceps:'la parte de adelante del brazo',cresta:'el costado de la cintura, sobre el hueso de la cadera',supraespinal:'la zona de adelante, arriba del hueso de la cadera',abdominal:'el abdomen, al costado del ombligo',muslo_pl:'la parte de adelante del muslo',pierna_pl:'la cara interna de la pantorrilla'};
+const COSA={pliegue:'grasa bajo la piel en esta zona',perimetro:'volumen en esta zona (músculo y grasa juntos)',corregido:'músculo en esta zona',diametro:'estructura ósea en esta zona',
+  masa:{mg:'grasa',adiposo:'tejido adiposo',muscular:'músculo',oseo:'hueso'},basica:{masa:'peso',talla_sent:'largo de tronco',envergadura:'largo de brazos'}};
+const REFX='Referencia: Phantom, cuerpo modelo de 170 cm';
+function refZ(z,cosa){if(!esNum(z))return '';const a=Math.abs(z);
+  if(a<0.5)return `En ${cosa} estás justo en la referencia para tu altura.`;
+  const s=z>0?(a<1?'un poco más':a<2?'más':a<3?'bastante más':'mucho más'):(a<1?'un poco menos':a<2?'menos':a<3?'bastante menos':'mucho menos');
+  return `Tenés ${s} ${cosa} que la referencia para tu altura.`}
+function cosaDe(tipo,k){const c=COSA[tipo];return typeof c==='string'?c:(c&&c[k])||'esto'}
+function msgZ(tipo,k,z){let c=refZ(z,cosaDe(tipo,k));
+  if(tipo==='corregido'&&esNum(z)&&z>=2)c+=' Es una señal de buen desarrollo muscular.';
+  if(tipo==='pliegue'&&esNum(z)&&z<=-1)c+=' Es una zona donde tenés poca grasa.';
+  return c||'La ficha no trae la comparación con la referencia para esta medida.'}
+const PLANO={endo:'la grasa',meso:'el músculo',ecto:'la linealidad (qué tan alargado y liviano es el cuerpo)'};
+function msgSoma(d){const c=[['endo',d.endo],['meso',d.meso],['ecto',d.ecto]].sort((a,b)=>b[1]-a[1]);const [A,B,C]=c;
+  if(A[1]-C[1]<=1)return 'Tu forma corporal es equilibrada: grasa, músculo y linealidad están parejos.';
+  if(A[1]-B[1]<=0.5)return `En tu forma corporal ${PLANO[A[0]]} y ${PLANO[B[0]]} están parejos y por encima de ${PLANO[C[0]]}.`;
+  const base={meso:'Tu cuerpo es predominantemente muscular: tenés buen desarrollo de músculo y hueso para tu altura.',endo:'En tu forma corporal hoy lo que más pesa es la grasa en relación a tu altura.',ecto:'Tu cuerpo es más bien alargado y liviano para tu altura.'}[A[0]];
+  return `${base} Le sigue ${PLANO[B[0]]}; lo más bajo es ${PLANO[C[0]]}.`}
+const QUEMIDE={endo:'cuánta grasa tenés en relación a tu altura',meso:'tu desarrollo de músculo y hueso en relación a tu altura',ecto:'qué tan alargado y liviano es tu cuerpo'};
+const tipComp=(k,v)=>dt(`${NOMC[k][0].toUpperCase()+NOMC[k].slice(1)} · ${nf(v,2)}`,`Mide ${QUEMIDE[k]}. La tuya es ${nivelComp(v)} (la escala suele ir de 1 a 7).`,'Somatotipo Heath-Carter');
+const tipSoma=d=>`${categoria(d).nom}|${msgSoma(d)}|${nf(d.endo,2)} – ${nf(d.meso,2)} – ${nf(d.ecto,2)} · X ${nf(somX(d),2)} · Y ${nf(somY(d),2)}`;
+function msgSalud(k,d){
+  const v=d[k],st=estadoSalud(v,d[k+'_r'],d[k+'_i']),r=d[k+'_r'],ok=st==='ok';
+  const dentro=r?(ok?` Está dentro de lo saludable (${r}).`:` Está fuera de lo saludable (${r}).`):'';
+  if(k==='icc')return `Tu cintura dividida por tu cadera da ${nf(v,2)}.${dentro}`;
+  if(k==='conicidad')return `Compara tu cintura con la de un cuerpo de tu mismo peso y altura con forma de cilindro: ${nf(v,2)}. Cuanto más alto, más grasa en la panza.${dentro}`;
+  if(k==='ict')return v<0.5?`Tu cintura mide menos de la mitad de tu altura (${nf(v,2)}): es lo saludable.`:`Tu cintura mide la mitad de tu altura o un poco más (${nf(v,2)}): es la señal a trabajar. Bajar unos centímetros de cintura reduce el riesgo para la salud.`;
+  if(k==='imc'){let s=`Tu IMC es ${nf(v,1)} (${d.imc_i||''}). Ojo: el IMC no distingue músculo de grasa.`;
+    if(esNum(d.muscular_z)&&d.muscular_z>=1&&v>=24)s+=' En tu caso, buena parte del peso es músculo.';return s}
+  if(k==='dist_grasa')return v<1?`Acumulás más grasa en el tronco que en brazos y piernas (${nf(v,2)}).`:`Tu grasa está más en brazos y piernas que en el tronco (${nf(v,2)}).`;
+  return '';
+}
+// mostrar / mover / ocultar (mouse y toque)
+const TIP=$('#tip');let tipEl=null;
+function tipMostrar(el,x,y){const raw=el.getAttribute('data-tip');if(!raw)return;const [t,c,xx]=raw.split('|');
+  TIP.innerHTML=`${t?`<div class="tt">${esc(t)}</div>`:''}${c?`<div class="tk">Para decirle ${TIP_NOMBRE?'a '+esc(TIP_NOMBRE):'al cliente'}</div><div class="tc">${esc(c)}</div>`:''}${xx?`<div class="tx">${esc(xx)}</div>`:''}`;
+  tipEl=el;TIP.classList.add('on');tipMover(x,y)}
+function tipMover(x,y){const w=TIP.offsetWidth,h=TIP.offsetHeight;let l=x+18,t=y+18;if(l+w>innerWidth-10)l=x-w-18;if(t+h>innerHeight-10)t=y-h-18;TIP.style.left=Math.max(10,l)+'px';TIP.style.top=Math.max(10,t)+'px'}
+function tipOcultar(){TIP.classList.remove('on');tipEl=null}
+document.addEventListener('pointerover',e=>{const el=e.target.closest?e.target.closest('[data-tip]'):null;if(el&&el!==tipEl)tipMostrar(el,e.clientX,e.clientY)});
+document.addEventListener('pointerout',e=>{if(!tipEl||e.pointerType==='touch')return;const to=e.relatedTarget;if(!to||!tipEl.contains(to))tipOcultar()});
+document.addEventListener('pointermove',e=>{if(tipEl&&e.pointerType!=='touch')tipMover(e.clientX,e.clientY)});
+document.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'){const el=e.target.closest?e.target.closest('[data-tip]'):null;if(!el)tipOcultar();else tipMostrar(el,e.clientX,e.clientY)}});
+addEventListener('scroll',()=>{if(tipEl)tipOcultar()},{passive:true});
+addEventListener('hashchange',tipOcultar);
+
+let EXTRAS=LS.get('antropo.extras',[]);
+let PERS=[],PMAP={};
+const pct=(d,k)=>esNum(d[k])&&esNum(d.masa)?d[k]/d.masa*100:null;
+function val(d,k){if(k==='pmg')return pct(d,'mg');if(k==='pmu')return pct(d,'muscular');return d[k]}
+const sexoL=s=>s==='F'?'Mujer':'Varón';
+/* =====================================================================
+   Somatotipo
+   ===================================================================== */
+const somX=d=>d.ecto-d.endo, somY=d=>2*d.meso-(d.endo+d.ecto);
+const NOMC={endo:'endomorfia',meso:'mesomorfia',ecto:'ectomorfia'};
+const RASGO={endo:'la adiposidad relativa',meso:'el desarrollo músculo-esquelético relativo',ecto:'la linealidad relativa'};
+const PREF={endo:'Endo',meso:'Meso',ecto:'Ecto'},SUST={endo:'endomorfo',meso:'mesomorfo',ecto:'ectomorfo'};
+function categoria(d){
+  const c=[['endo',d.endo],['meso',d.meso],['ecto',d.ecto]].sort((a,b)=>b[1]-a[1]);
+  const [A,B,C]=c;
+  if(A[1]-C[1]<=1)return {nom:'Central',desc:'Los tres componentes están parejos: ninguno se aleja más de un punto de los otros dos.'};
+  if(A[1]-B[1]<=0.5){
+    const par=[A[0],B[0]].sort().join('-');
+    const nom={'endo-meso':'Mesomorfo-endomorfo','ecto-meso':'Mesomorfo-ectomorfo','ecto-endo':'Endomorfo-ectomorfo'}[par];
+    return {nom,desc:`La ${NOMC[A[0]]} y la ${NOMC[B[0]]} están parejas (menos de medio punto de diferencia) y por encima de la ${NOMC[C[0]]}.`};
+  }
+  if(B[1]-C[1]<=0.5)return {nom:SUST[A[0]][0].toUpperCase()+SUST[A[0]].slice(1)+' balanceado',desc:`Domina la ${NOMC[A[0]]} (${RASGO[A[0]]}); los otros dos componentes están parejos y más bajos.`};
+  return {nom:PREF[B[0]]+'-'+SUST[A[0]],desc:`Domina la ${NOMC[A[0]]} (${RASGO[A[0]]}), seguida de la ${NOMC[B[0]]}; la ${NOMC[C[0]]} es la más baja.`};
+}
+const nivelComp=v=>v<2.75?'baja':v<5.25?'moderada':v<7.25?'alta':'muy alta';
+const medidos=(n,s)=>`${n} ${s==='F'?'mujeres medidas':'varones medidos'}`;
+const sad=(a,b)=>Math.sqrt((a.endo-b.endo)**2+(a.meso-b.meso)**2+(a.ecto-b.ecto)**2);
+
+let ULT_PUNTO=null; // posición del último punto dibujado: el próximo viaja desde ahí
+
+function somatocarta(puntos,{mini=false,w=420,id='sc',grupo=[]}={}){
+  const todos=puntos.concat(grupo);
+  let x0=-7.2,x1=7.2,y0=-9.8,y1=13.2;
+  todos.forEach(p=>{x0=Math.min(x0,p.x-1.2);x1=Math.max(x1,p.x+1.2);y0=Math.min(y0,p.y-1.4);y1=Math.max(y1,p.y+1.6)});
+  const u=w/(x1-x0), h=(y1-y0)*u/SQ3;
+  const X=x=>(x-x0)*u, Y=y=>(y1-y)*u/SQ3;
+  const A=[X(-6),Y(-6)],B=[X(0),Y(12)],C=[X(6),Y(-6)],s=12*u;
+  const reu=`M${A} A${s},${s} 0 0 1 ${B} A${s},${s} 0 0 1 ${C} A${s},${s} 0 0 1 ${A} Z`;
+  const O=[X(0),Y(0)];
+  if(mini){
+    const p=puntos[0];
+    return `<svg class="sc" viewBox="0 0 ${w} ${h.toFixed(1)}" width="64" height="${(64*h/w).toFixed(0)}" aria-hidden="true"><path class="reu" d="${reu}"/><line class="eje" x1="${B[0]}" y1="${B[1]}" x2="${O[0]}" y2="${O[1]}"/><line class="eje" x1="${A[0]}" y1="${A[1]}" x2="${O[0]}" y2="${O[1]}"/><line class="eje" x1="${C[0]}" y1="${C[1]}" x2="${O[0]}" y2="${O[1]}"/><circle cx="${X(p.x)}" cy="${Y(p.y)}" r="${w/18}" fill="${p.color||'var(--acc)'}"/></svg>`;
+  }
+  // ejes: de cada vértice al centro y hasta el arco opuesto
+  const ejeA=(v,c)=>{const dx=O[0]-v[0],dy=O[1]-v[1],L=Math.hypot(dx,dy);return [v[0]+dx/L*s,v[1]+dy/L*s]};
+  const eA=ejeA(A),eB=ejeA(B),eC=ejeA(C);
+  const g=grupo.map(p=>`<g class="pt-g" data-clave="${esc(p.clave||'')}" ${p.tip?`data-tip="${esc(p.tip)}"`:''}><circle class="pt" cx="${X(p.x).toFixed(1)}" cy="${Y(p.y).toFixed(1)}" r="${p.r||5}" fill="${p.color||'var(--tx3)'}" fill-opacity="${p.op||.55}" ${p.ring?`stroke="${p.ring}" stroke-width="2"`:''}/></g>`).join('');
+  const pts=puntos.map((p,i)=>`<g class="pt-g" data-i="${i}" data-clave="${esc(p.clave||'')}" ${p.tip?`data-tip="${esc(p.tip)}"`:''}>
+     <path class="estela" d="" stroke="${p.color||'var(--acc)'}" stroke-opacity=".45"/>
+     <circle class="halo" cx="${X(p.x).toFixed(1)}" cy="${Y(p.y).toFixed(1)}" r="7" fill="none" stroke="${p.color||'var(--acc)'}" stroke-width="1.5"/>
+     <circle class="pt" cx="${X(p.x).toFixed(1)}" cy="${Y(p.y).toFixed(1)}" r="${p.r||7}" fill="${p.color||'var(--acc)'}" stroke="var(--card)" stroke-width="2.5" data-x="${X(p.x).toFixed(1)}" data-y="${Y(p.y).toFixed(1)}"/>
+     ${p.label?`<text x="${(X(p.x)+12).toFixed(1)}" y="${(Y(p.y)-10).toFixed(1)}" font-size="12" font-weight="600" fill="${p.color}">${esc(p.label)}</text>`:''}</g>`).join('');
+  const ticks=[-6,-4,-2,0,2,4,6].map(t=>`<text x="${X(t)}" y="${(h-2).toFixed(1)}" font-size="9" fill="var(--tx3)" text-anchor="middle">${t}</text>`).join('');
+  return `<svg class="sc" id="${id}" viewBox="0 0 ${w} ${h.toFixed(1)}" role="img" aria-label="Somatocarta">
+    <defs><radialGradient id="${id}-rg"><stop offset="0" stop-color="var(--meso)" stop-opacity=".12"/><stop offset="1" stop-color="var(--meso)" stop-opacity="0"/></radialGradient></defs>
+    <path class="reu" d="${reu}"/><path class="reu-d" d="${reu}" pathLength="1"/>
+    <line class="eje" x1="${A[0]}" y1="${A[1]}" x2="${eA[0].toFixed(1)}" y2="${eA[1].toFixed(1)}"/>
+    <line class="eje" x1="${B[0]}" y1="${B[1]}" x2="${eB[0].toFixed(1)}" y2="${eB[1].toFixed(1)}"/>
+    <line class="eje" x1="${C[0]}" y1="${C[1]}" x2="${eC[0].toFixed(1)}" y2="${eC[1].toFixed(1)}"/>
+    <text class="lb" x="${B[0]}" y="${(B[1]-10).toFixed(1)}" text-anchor="middle" fill="var(--meso)" style="fill:var(--meso)">Mesomorfia</text>
+    <text class="lb" x="${(A[0]+8).toFixed(1)}" y="${(A[1]-10).toFixed(1)}" text-anchor="start" style="fill:var(--endo)">Endomorfia</text>
+    <text class="lb" x="${(C[0]-8).toFixed(1)}" y="${(C[1]-10).toFixed(1)}" text-anchor="end" style="fill:var(--ecto)">Ectomorfia</text>
+    ${ticks}${g}${pts}</svg>`;
+}
+// el punto viaja (en curva) desde la posición anterior
+function viajar(svg){
+  if(!svg)return;
+  $$('.pt-g[data-i]',svg).forEach(gr=>{
+    const pt=$('.pt',gr),halo=$('.halo',gr),est=$('.estela',gr);
+    const tx=+pt.dataset.x,ty=+pt.dataset.y;
+    const desde=gr.dataset.i==='0'&&ULT_PUNTO&&ULT_PUNTO.w===svg.viewBox.baseVal.width?ULT_PUNTO:null;
+    if(gr.dataset.i==='0')ULT_PUNTO={x:tx,y:ty,w:svg.viewBox.baseVal.width};
+    if(!movimiento())return;
+    const fx=desde?desde.x:tx, fy=desde?desde.y:svg.viewBox.baseVal.height+20;
+    if(Math.hypot(fx-tx,fy-ty)<1)return;
+    const cx=(fx+tx)/2+(ty-fy)*.25, cy=(fy+ty)/2-(tx-fx)*.25-30;
+    const dur=desde?1100:1300,t0=performance.now()+(+gr.dataset.i)*180;
+    halo.style.opacity=0;
+    const paso=now=>{
+      let t=clamp((now-t0)/dur,0,1),e=easeOut(t);
+      const q=(a,b,c)=>(1-e)*(1-e)*a+2*(1-e)*e*b+e*e*c;
+      const x=q(fx,cx,tx),y=q(fy,cy,ty);
+      pt.setAttribute('cx',x.toFixed(1));pt.setAttribute('cy',y.toFixed(1));
+      if(desde){ // estela que se borra
+        const pts=[];for(let i=0;i<=16;i++){const ee=e*i/16;const qq=(a,b,c)=>(1-ee)*(1-ee)*a+2*(1-ee)*ee*b+ee*ee*c;pts.push(qq(fx,cx,tx).toFixed(1)+','+qq(fy,cy,ty).toFixed(1))}
+        est.setAttribute('d','M'+pts.join(' L'));est.style.opacity=String(1-t);
+      }
+      if(t<1)requestAnimationFrame(paso);else{halo.style.opacity='';est.setAttribute('d','')}
+    };
+    requestAnimationFrame(paso);
+  });
+}
+
+/* =====================================================================
+   Animaciones: aparición por scroll, números que cuentan
+   ===================================================================== */
+
+
+/* =====================================================================
+   Barra superior, tema, avisos
+   ===================================================================== */
+function moverPill(cont,pill,activo){if(!activo||!pill){if(pill)pill.style.width='0';return}
+  pill.style.left=activo.offsetLeft+'px';pill.style.width=activo.offsetWidth+'px'}
+/* =====================================================================
+   Router y vistas
+   ===================================================================== */
+/* ---------- Personas (galería) ---------- */
+const ultimaF=p=>p.evs.concat(p.ctl).map(e=>e.fecha).sort().pop();
+const ultS6=p=>{const t=grafSerie(p,'s6');return t.length?t[t.length-1].v:null};
+const diasDesde=f=>Math.max(0,Math.round((Date.now()-new Date(f+'T12:00:00'))/864e5));
+/* ---------- Ficha de una persona (en pestañas: cada una entra en una pantalla) ---------- */
+const FTABS=[['resumen','Resumen'],['progreso','Progreso'],['graficos','Gráficos'],['medidas','Medidas'],['composicion','Composición'],['distribucion','Distribución'],['somatotipo','Somatotipo'],['salud','Salud'],['lectura','Lectura'],['evolucion','Evolución']];
+let PEST=null,FICHA_CTL=null; // pestañas de la vista actual (para el teclado)
+function vFicha(r,m){
+  const p=PMAP[r[0]];
+  if(!p){m.innerHTML=`<div class="vacio">No encuentro a esa persona. <a href="#/personas" style="color:var(--acc)">Volver a Personas</a></div>`;return}
+  TIP_NOMBRE=p.nombre.split(' ')[0];
+  const ev=r[1]?(p.evs.find(e=>e.fecha===r[1])||p.ev):p.ev;
+  const iEv=p.evs.indexOf(ev),prev=iEv>0?p.evs[iEv-1]:null;
+  const d=ev.d,pd=prev?prev.d:null;
+  const pos=PERS.indexOf(p),ant=PERS[(pos-1+PERS.length)%PERS.length],sig=PERS[(pos+1)%PERS.length];
+  const cat=categoria(d),lec=lecturaSecciones(p,ev,pd);
+  const ctlHtml=bloqueCtl(p,ev),progHtml=bloqueProg(p,ev);
+  const tabs=FTABS.filter(([k])=>(k!=='evolucion'||p.evs.length+p.ctl.length>1)&&(k!=='progreso'||progHtml));
+  const grupoPts=PERS.filter(q=>q!==p).map(q=>({x:somX(q.ev.d),y:somY(q.ev.d),r:4,op:.28,color:'var(--tx3)',clave:q.clave,tip:`${q.nombre}||${nf(q.ev.d.endo,1)} – ${nf(q.ev.d.meso,1)} – ${nf(q.ev.d.ecto,1)} · ${categoria(q.ev.d).nom}`}));
+  const yo=[{x:somX(d),y:somY(d),color:'var(--acc)',clave:p.clave,tip:tipSoma(d)}];
+  m.innerHTML=`
+  <section class="fh">
+    <div class="fh-main">
+      <div class="fh-id rv"><a class="ib" href="#/personas" aria-label="Volver a Personas" title="Volver a Personas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></a>
+        <div><h1 class="nm" style="view-transition-name:nm-${p.clave}">${esc(p.nombre)}</h1>
+        <div class="meta"><span>${esNum(ev.edad)?ev.edad+' años':''}</span><span><span class="sx sx-${p.sexo}">${p.sexo}</span> ${sexoL(p.sexo)}</span><span>Medido el ${fechaL(ev.fecha)}</span><span>${p.evs.length>1?`Evaluación ${iEv+1} de ${p.evs.length}`:'Primera evaluación'}</span>${p.ctl.length?`<span>Último control de pliegues: ${fechaL(p.ctl[p.ctl.length-1].fecha)}</span>`:''}</div></div></div>
+      <div class="fh-act rv" style="--d:1">
+        ${p.evs.length>1?`<div class="fechas">${p.evs.map(e=>`<a href="#/p/${p.clave}/${e.fecha}" class="${e===ev?'on':''}">${fechaL(e.fecha)}</a>`).join('')}</div>`:''}
+        <label class="sw"><input type="checkbox" id="swC" ${p.cliente?'checked':''}><span class="sw-t"></span>Cliente</label>
+        <a class="btn" href="#/comparar/${p.clave}/grupo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 3 4 7l4 4M4 7h16M16 21l4-4-4-4M20 17H4"/></svg>Comparar</a>
+        <a class="ib" href="#/p/${ant.clave}" title="Anterior: ${esc(ant.nombre)} (←)" aria-label="Persona anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></a>
+        <a class="ib" href="#/p/${sig.clave}" title="Siguiente: ${esc(sig.nombre)} (→)" aria-label="Persona siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+    ${ev.origen==='panel'?`<div class="aviso rv" style="--d:2">Esta evaluación la agregaste arrastrando el PDF: vive sólo en este navegador. Para dejarla fija, guardá el PDF en la carpeta de fichas y corré <b>importar.py</b>. <button id="quitarEv">Quitarla del panel</button></div>`:''}
+  </section>
+  <nav class="ftabs rv" id="ftabs" role="tablist" style="--d:2"><i></i>${tabs.map(([k,l],i)=>`<button data-t="${k}" role="tab" title="${l} (tecla ${i+1})"><span class="kn">${i+1}</span>${l}</button>`).join('')}</nav>
+  <div id="panes">
+    <div class="pane grid" data-t="resumen">
+      <section class="panel c4 rv" id="pS6">${bloqueS6(p,ev,pd)}</section>
+      <section class="panel c4 rv" id="pSomaR">
+        <div class="ph"><div><div class="eyebrow">Somatotipo Heath-Carter</div><h3>${esc(cat.nom)}</h3></div><button class="chip lnk" data-ir="somatotipo">Ver detalle →</button></div>
+        <div class="sc-box">${somatocarta(yo,{id:'scR',grupo:grupoPts})}</div>
+        <div class="tri">${['endo','meso','ecto'].map((k,i)=>`<div${tipComp(k,d[k])}><b class="e${i+1}">${N(d[k],2)}</b><span>${NOMC[k]} · ${nivelComp(d[k])}</span></div>`).join('')}</div>
+      </section>
+      <section class="panel c4 rv" id="pClave"><div class="ph"><div><div class="eyebrow">De un vistazo</div><h3>Datos clave</h3></div></div>${datosClave(p,ev,pd,lec)}</section>
+    </div>
+    ${progHtml?`<div class="pane grid" data-t="progreso" hidden>${progHtml}${ctlHtml}</div>`:''}
+    <div class="pane grid" data-t="graficos" hidden><section class="panel c12 rv" id="pGraf">${bloqueGraf(p)}</section></div>
+    <div class="pane grid" data-t="medidas" hidden>
+      <section class="panel c7 rv" id="pZ">
+        <div class="ph"><div><div class="eyebrow">Proporcionalidad · Phantom</div><h3>Puntuaciones Z</h3></div>
+          <div class="tabs" id="ztabs"><i></i>${Object.entries(GRUPOS).map(([k,g])=>`<button data-g="${k}">${g.t}</button>`).join('')}</div></div>
+        <p class="zinfo"><b>Z</b>: distancia a la referencia (<b>Phantom</b>, cuerpo modelo de 170 cm) a igual talla · gris = −1 a +1 · tocá una fila</p>
+        <div class="zb" id="zb"></div>
+        <div class="ley-z"><span><i style="background:var(--endo)"></i>Z positiva (más que el Phantom)</span><span><i style="background:var(--acc2)"></i>Z negativa (menos)</span>${pd?'<span>◇ evaluación anterior</span>':''}</div>
+      </section>
+      <div class="c5 col">
+        <section class="panel rv"><div class="ph"><div><div class="eyebrow">Medidas básicas</div><h3>Masa, talla y proporciones</h3></div></div>
+          <div class="tiles t2">
+            ${tile('Masa corporal',d.masa,'kg',1,d.masa_z,pd&&pd.masa,null,dt('Masa corporal',`Pesás ${nf(d.masa,1)} kg. ${refZ(d.masa_z,'peso')}`,`Z ${zf(d.masa_z)} · ${REFX}`))}
+            ${tile('Talla',d.talla,'cm',1,null,pd&&pd.talla,'referencia del Phantom: sin Z',dt('Talla',`Medís ${nf(d.talla,1)} cm. Es la base con la que se compara todo lo demás.`,'La referencia se ajusta a esta talla'))}
+            ${tile('Talla sentado',d.talla_sent,'cm',1,d.talla_sent_z,pd&&pd.talla_sent,null,dt('Talla sentado',`Sentado medís ${nf(d.talla_sent,1)} cm: es el largo de tu tronco y cabeza. ${refZ(d.talla_sent_z,'largo de tronco')}`,`Z ${zf(d.talla_sent_z)} · ${REFX}`))}
+            ${tile('Envergadura de brazos',d.envergadura,'cm',1,d.envergadura_z,pd&&pd.envergadura,null,dt('Envergadura de brazos',`Con los brazos abiertos medís ${nf(d.envergadura,1)} cm, ${d.envergadura>d.talla?'un poco más que':d.envergadura<d.talla?'un poco menos que':'lo mismo que'} tu altura. ${refZ(d.envergadura_z,'largo de brazos')}`,`Z ${zf(d.envergadura_z)} · ${REFX}`))}
+          </div>
+          <div class="pie-prop"><div class="eyebrow" style="margin:16px 0 10px">Proporciones óseas</div>
+          <div class="tiles t3">
+            ${tileC('Índice córmico',d.cormico,2,d.cormico_c,'talla sentado / talla',dt('Índice córmico',`Compara el largo de tu tronco con tu altura: ${d.cormico_c||''}.`,'talla sentado / talla'))}
+            ${tileC('Manouvrier',d.manouvrier,0,d.manouvrier_c,'piernas / tronco × 100',dt('Índice de Manouvrier',`Compara el largo de tus piernas con el de tu tronco: ${d.manouvrier_c||''}.`,'(talla − talla sentado) / talla sentado × 100'))}
+            ${tileC('Envergadura relativa',d.env_rel,2,d.env_rel_c,'envergadura / talla',dt('Envergadura relativa',`Compara tus brazos abiertos con tu altura: ${d.env_rel_c||''}.`,'envergadura / talla'))}
+          </div></div></section>
+      </div>
+    </div>
+    <div class="pane grid" data-t="composicion" hidden><section class="panel c12 rv">${bloqueComp(d,pd,p.sexo)}</section></div>
+    <div class="pane grid" data-t="distribucion" hidden><section class="panel c12 rv" id="pSil">${bloqueDist(p,d)}</section></div>
+    <div class="pane grid" data-t="somatotipo" hidden>
+      <section class="panel c6 rv" id="pSoma">
+        <div class="ph"><div><div class="eyebrow">Somatotipo Heath-Carter · con el resto del grupo de fondo</div><h3>Somatocarta</h3></div><span class="chip">X = ecto − endo · Y = 2·meso − (endo + ecto)</span></div>
+        <div class="sc-box alto" id="scF">${somatocarta(yo,{id:'scF',grupo:grupoPts})}</div>
+        <div class="cat">Categoría (Carter): <b>${esc(cat.nom)}</b><span class="dim">X = ${nf(somX(d),2)} · Y = ${nf(somY(d),2)}</span></div>
+      </section>
+      <section class="panel c6 rv"><div class="ph"><div><div class="eyebrow">Los tres componentes</div><h3>${esc(cat.desc)}</h3></div></div>
+        <div class="comp3">${['endo','meso','ecto'].map((k,i)=>`<div class="comp"${tipComp(k,d[k])}><div class="comp-h"><b class="e${i+1}">${N(d[k],2)}</b><span>${NOMC[k]}</span><em>${nivelComp(d[k])}</em></div><p>${esc(d[k+'_i']||'')}</p></div>`).join('')}</div>
+      </section>
+    </div>
+    <div class="pane grid" data-t="salud" hidden>
+      <section class="panel c12 rv"><div class="ph"><div><div class="eyebrow">Salud</div><h3>Índices de salud</h3></div><span class="chip">semáforo según el rango y la interpretación de la ficha</span></div>
+        <div class="salud">${bloqueSalud(d)}</div></section>
+    </div>
+    <div class="pane grid" data-t="lectura" hidden>
+      <section class="panel c12 rv" id="pLec"><div class="ph"><div><div class="eyebrow">Qué dicen los números de ${esc(p.nombre.split(' ')[0])}</div><h3>Lectura de la ficha</h3></div><a class="chip" href="#/guia">Cómo se lee cada valor →</a></div>
+        <div class="lector"><div class="lector-nav" role="tablist">${lec.map((s,i)=>`<button data-i="${i}" role="tab"><i style="background:${s.c}"></i><span><b>${s.t}</b><small>${s.res}</small></span></button>`).join('')}</div>
+        <div class="lector-txt">${lec.map((s,i)=>`<article class="lec" data-i="${i}" ${i?'hidden':''}>${s.html}</article>`).join('')}</div></div>
+      </section>
+    </div>
+    ${p.evs.length+p.ctl.length>1?`<div class="pane grid" data-t="evolucion" hidden><section class="panel c12 rv" id="pEvo">${bloqueEvo(p,ev)}</section></div>`:''}
+  </div>`;
+
+  // interacciones
+  $('#swC').onchange=e=>marcarCliente(p,e.target.checked);
+  const q=$('#quitarEv');if(q)q.onclick=()=>{EXTRAS=EXTRAS.filter(x=>x.id!==ev.id);LS.set('antropo.extras',EXTRAS);armar();toast('Quité esa evaluación del panel.');if(PMAP[p.clave]){if(location.hash==='#/p/'+p.clave)mostrar();else location.hash='#/p/'+p.clave}else location.hash='#/personas'};
+  // somatocartas: el punto viaja desde la persona anterior
+  alEntrar($('#pSomaR'),el=>viajar($('svg.sc',el)));
+  alEntrar($('#pSoma'),el=>viajar($('svg.sc',el)));
+  enlazarPuntos($('#pSomaR'));enlazarPuntos($('#scF'));
+  // Z
+  const zt=$('#ztabs'),zb=$('#zb');let gAct=LS.get('antropo.ztab','pliegues');if(!GRUPOS[gAct])gAct='pliegues';
+  const ponerZ=(g,anim)=>{gAct=g;LS.set('antropo.ztab',g);$$('button',zt).forEach(b=>b.classList.toggle('on',b.dataset.g===g));moverPill(zt,$('i',zt),$('button.on',zt));
+    let h=zFilas(g,d,pd);
+    if(g==='corregidos'&&esNum(d.dif_brazo))h+=`<p class="zinfo" style="margin:10px 8px 0">Brazo contraído − relajado: <b>${nf(d.dif_brazo,1)} cm</b>${d.dif_brazo<0?' <span style="color:var(--warn)">· el contraído midió menos que el relajado: conviene repetir la medida</span>':''}</p>`;
+    zb.innerHTML=h;zb.classList.remove('in');if(anim||$('#pZ').classList.contains('in'))requestAnimationFrame(()=>requestAnimationFrame(()=>zb.classList.add('in')));abrirFilas(zb)};
+  $$('button',zt).forEach(b=>b.onclick=()=>ponerZ(b.dataset.g,true));
+  ponerZ(gAct,false);
+  alEntrar($('#pZ'),()=>{zb.classList.add('in');moverPill(zt,$('i',zt),$('button.on',zt))});
+  // silueta
+  armarSilueta(d);
+  // lector de la lectura
+  const ln=$$('.lector-nav button'),la=$$('.lector-txt .lec');
+  const leer=(i,anim)=>{ln.forEach(b=>b.classList.toggle('on',+b.dataset.i===i));la.forEach(a=>{const on=+a.dataset.i===i;a.hidden=!on;if(on&&anim&&movimiento()){a.classList.remove('entra');void a.offsetWidth;a.classList.add('entra')}})};
+  ln.forEach(b=>b.onclick=()=>leer(+b.dataset.i,true));leer(0,false);
+  // composición, medidores
+  $$('.panel',m).forEach(pn=>alEntrar(pn,el=>{$$('[data-da]',el).forEach(a=>a.style.strokeDasharray=a.dataset.da);$$('[data-l]',el).forEach(k=>k.style.left=k.dataset.l)}));
+  // pestañas
+  // si lo más nuevo de la persona es un control de pliegues, la ficha abre en esa pestaña
+  if(ctlHtml&&ev===p.ev&&p.ctl[p.ctl.length-1].fecha>ev.fecha&&FICHA_CTL!==p.clave){FICHA_CTL=p.clave;LS.set('antropo.fichatab','progreso')}
+  PEST=armarPestanas($('#ftabs'),$('#panes'),'antropo.fichatab','resumen');
+  $$('[data-ir]',m).forEach(b=>b.onclick=()=>{PEST.ir(b.dataset.ir);if(b.dataset.lec!=null)leer(+b.dataset.lec,true)});
+}
+// pestañas genéricas: muestra una sola, con dirección y animaciones que se repiten
+function armarPestanas(nav,cont,lsKey,def){
+  const bs=$$('button',nav),ps=$$(':scope>.pane',cont);
+  let act=LS.get(lsKey,def);if(!bs.some(b=>b.dataset.t===act))act=def;
+  const ver=(t,anim)=>{
+    const i0=bs.findIndex(b=>b.dataset.t===act),i1=bs.findIndex(b=>b.dataset.t===t);act=t;LS.set(lsKey,t);
+    bs.forEach(b=>{const on=b.dataset.t===t;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
+    moverPill(nav,$('i',nav),bs[i1]);
+    const pn=ps.find(x=>x.dataset.t===t);ps.forEach(x=>x.hidden=x!==pn);
+    if(anim&&movimiento()){pn.style.setProperty('--dx',(i1>=i0?36:-36)+'px');pn.classList.remove('entra');void pn.offsetWidth;pn.classList.add('entra')}
+    repetir(pn);
+  };
+  bs.forEach(b=>b.onclick=()=>{if(b.dataset.t!==act)ver(b.dataset.t,true)});
+  ver(act,false);requestAnimationFrame(()=>moverPill(nav,$('i',nav),bs.find(b=>b.classList.contains('on'))));
+  return {ir:t=>{if(t!==act&&bs.some(b=>b.dataset.t===t))ver(t,true)},n:i=>bs[i]&&bs[i].dataset.t!==act&&ver(bs[i].dataset.t,true),
+          sig:s=>{const i=bs.findIndex(b=>b.dataset.t===act);const j=(i+s+bs.length)%bs.length;ver(bs[j].dataset.t,true)}};
+}
+function repetir(pn){
+  const rvs=$$('.rv',pn);pn.classList.add('reset');
+  $$('.in',pn).forEach(e=>e.classList.remove('in'));$$('[data-l]',pn).forEach(k=>k.style.left='0');$$('[data-da]',pn).forEach(a=>a.style.strokeDasharray='0 999');
+  rvs.forEach((el,i)=>el.style.setProperty('--d',i));void pn.offsetWidth;pn.classList.remove('reset');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>rvs.forEach(entrar)));
+}
+function datosClave(p,ev,pd,lec){
+  const d=ev.d;
+  const fila=(l,v,extra,col,tip)=>`<div class="dk"${tip||''}><span>${l}</span><b ${col?`style="color:${col}"`:''}>${v}</b>${extra?`<em>${extra}</em>`:''}</div>`;
+  const sem=k=>{const s=estadoSalud(d[k],d[k+'_r'],d[k+'_i']);return s?`var(--${s})`:null};
+  const iamCol=/excelente|bueno/i.test(d.iam_c||'')?'var(--ok)':/aceptable/i.test(d.iam_c||'')?'var(--warn)':'var(--bad)';
+  const qc=lec.find(s=>s.k==='qc');
+  return `<div class="dks">
+    ${fila('Masa corporal',`${N(d.masa,1)}<small>kg</small>`,`Z ${Zc(d.masa_z)}`,null,dt('Masa corporal',`Pesás ${nf(d.masa,1)} kg. El peso solo no dice si es músculo o grasa: por eso medimos pliegues y perímetros.`,`Z ${zf(d.masa_z)} · ${REFX}`))}
+    ${fila('Talla',`${N(d.talla,1)}<small>cm</small>`,'',null,dt('Talla',`Medís ${nf(d.talla,1)} cm. La altura es la base con la que se compara todo lo demás.`,''))}
+    ${fila('% masa grasa',`${N(pct(d,'mg'),1)}<small>%</small>`,'Durnin-Womersley',null,dt('% masa grasa',`El ${nf(pct(d,'mg'),1)} % de tu peso es grasa (${nf(d.mg,1)} kg). Lo importante es cómo cambia de una medición a la otra.`,'Ecuación de Durnin-Womersley (1974)'))}
+    ${fila('Tejido muscular',`${N(d.muscular,1)}<small>kg</small>`,`Z ${Zc(d.muscular_z)}`,null,dt('Tejido muscular',`Tenés ${nf(d.muscular,1)} kg de músculo, el ${nf(pct(d,'muscular'),0)} % de tu peso. ${refZ(d.muscular_z,'músculo')}`,`Lee (2000) · Z ${zf(d.muscular_z)}`))}
+    ${fila('Adiposo-muscular',N(d.iam,2),esc(d.iam_c||''),iamCol,dt('Índice adiposo-muscular',`Por cada kilo de músculo cargás ${nf(d.iam,2)} kg de tejido adiposo (${d.iam_c||''}). Cuanto más bajo, mejor: baja si ganás músculo o perdés grasa.`,'tejido adiposo / tejido muscular'))}
+    ${fila('Cintura/talla',N(d.ict,2),esc(d.ict_r?'rango '+d.ict_r:''),sem('ict'),dt('Índice cintura/talla',msgSalud('ict',d),d.ict_i||''))}
+    ${fila('IMC',N(d.imc,1),esc(d.imc_i||''),sem('imc'),dt('IMC',msgSalud('imc',d)+(esNum(ev.edad)&&ev.edad<18?' A tu edad se lee con las curvas de IMC para la edad.':''),`Rango de la ficha ${d.imc_r||'—'}`))}
+  </div>
+  ${qc?`<button class="dk-alerta" data-ir="lectura" data-lec="${lec.indexOf(qc)}"><i></i>${qc.res} para revisar →</button>`:''}`;
+}
+function bloqueDist(p,d){
+  return `<div class="ph"><div><div class="eyebrow">Distribución por regiones · silueta ${p.sexo==='F'?'femenina':'masculina'}</div><h3>Dónde está el tejido adiposo y el muscular</h3></div>
+      <div class="seg" id="silSeg"><i></i><button data-m="ad">Adiposo</button><button data-m="mu">Muscular</button></div></div>
+    <div class="dist3"><div class="sil-ley" id="leyAd" data-m="ad"></div><div class="sil-c">${silueta(p.sexo,d)}</div><div class="sil-ley" id="leyMu" data-m="mu"></div></div>`;
+}
+function tile(l,v,u,dec,z,prev,nota,tip){
+  let dl='';if(esNum(prev)&&esNum(v)){const df=v-prev;dl=`<span class="delta ${Math.abs(df)<1e-9?'igual':df>0?'sube':'baja'}">${df>0?'▲':df<0?'▼':'='} ${nf(Math.abs(df),dec)} ${u}</span>`}
+  return `<div class="tile"${tip||''}><div class="lbl">${l}</div><div class="v">${N(v,dec)}<span class="u">${u}</span></div><div class="s">${esNum(z)?`Z ${Zc(z)}`:`<span class="dim">${nota||''}</span>`}${dl}</div></div>`;
+}
+function tileC(l,v,dec,c,fx,tip){return `<div class="tile"${tip||''}><div class="lbl">${l}</div><div class="v">${N(v,dec)}</div><div class="s" style="color:var(--tx)">${esc(c||'')}</div><div class="s dim" style="margin-top:4px;font-size:11.5px">${fx}</div></div>`}
+
+function bloqueS6(p,ev,pd){
+  const d=ev.d;
+  const seis=[['triceps','Tríceps','var(--acc2)'],['subescapular','Subescapular','var(--meso)'],['supraespinal','Supraespinal','var(--endo)'],['abdominal','Abdominal','color-mix(in oklab,var(--endo) 60%,var(--bad))'],['muslo_pl','Muslo','var(--ecto)'],['pierna_pl','Pierna','color-mix(in oklab,var(--ecto) 55%,var(--acc2))']];
+  const tot=seis.reduce((s,[k])=>s+(d[k]||0),0)||1;
+  const mismos=PERS.filter(q=>q.sexo===p.sexo&&esNum(q.ev.d.s6));
+  const vals=mismos.map(q=>q.ev.d.s6);const mn=Math.min(...vals),mx=Math.max(...vals);
+  const pos=x=>mx===mn?50:4+(x-mn)/(mx-mn)*92;
+  const orden=[...vals].sort((a,b)=>a-b);const puesto=orden.indexOf(d.s6)+1;
+  const tipPl=(k,l)=>dt(`${l} · ${nf(d[k],1)} mm`,`Pliegue medido en ${SITIO[k]}. ${refZ(d[k+'_z'],'grasa bajo la piel en esta zona')} Es el ${nf(d[k]/tot*100,0)} % de tu suma de pliegues.`,`Z ${zf(d[k+'_z'])} · ${REFX}`);
+  let dl='';if(pd&&esNum(pd.s6)){const df=d.s6-pd.s6;dl=`<span class="delta ${df>0?'sube':df<0?'baja':'igual'}">${df>0?'▲':df<0?'▼':'='} ${nf(Math.abs(df),1)} mm desde la anterior</span>`}
+  const grupoTxt=p.sexo==='F'?'mujeres':'varones';
+  return `<div class="ph"><div><div class="eyebrow">Adiposidad subcutánea</div><h3>Sumatoria de 6 pliegues</h3></div>${dl}</div>
+    <div class="s6-cuerpo">
+    <div class="s6-big"${dt(`Σ6 pliegues · ${nf(d.s6,1)} mm`,`Tu suma de 6 pliegues es ${nf(d.s6,1)} mm: mide la grasa que tenés bajo la piel. Es el número que vamos a seguir: si baja en la próxima medición, bajaste grasa.`,`Σ8 pliegues ${nf(d.s8,1)} mm`)}><b>${N(d.s6,1,'data-dur="1600"')}</b><span class="u">mm</span></div>
+    <div class="s6-sub"><span${dt('Σ8 pliegues',`Suma los 6 pliegues más bíceps y cresta ilíaca: ${nf(d.s8,1)} mm.`,'')}>Σ8 pliegues <b>${nf(d.s8,1)} mm</b></span><span${dt('% masa grasa',`El ${nf(pct(d,'mg'),1)} % de tu peso es grasa (${nf(d.mg,1)} kg).`,'Durnin-Womersley')}>Masa grasa (D-W) <b>${nf(pct(d,'mg'),1)} %</b></span></div>
+    <div class="pila">${seis.map(([k,l,c],i)=>`<i style="--k:${i};width:${(d[k]/tot*100).toFixed(2)}%;background:${c}"${tipPl(k,l)}></i>`).join('')}</div>
+    <div class="pila-ley">${seis.map(([k,l,c])=>`<span${tipPl(k,l)}><i style="background:${c}"></i>${l}<b>${nf(d[k],1)}</b></span>`).join('')}</div>
+    </div>
+    ${mismos.length>1?`<div class="s6-pie"><div class="tira">${mismos.map((q,i)=>`<span class="tira-p ${q===p?'yo':''}" style="--k:${i};left:${pos(q.ev.d.s6).toFixed(1)}%"${q===p?dt(`${q.nombre} · ${nf(q.ev.d.s6,1)} mm`,`${grupoTxt==='mujeres'?`Entre las ${mismos.length} mujeres`:`Entre los ${mismos.length} varones`} que medí, estás en el puesto ${puesto} de menos a más grasa bajo la piel.`,`Rango del grupo: ${nf(mn,1)} a ${nf(mx,1)} mm`):dt(`${q.nombre} · ${nf(q.ev.d.s6,1)} mm`,'','')}></span>`).join('')}<span class="tira-l"></span></div>
+    <div class="tira-t">Entre ${medidos(mismos.length,p.sexo)}: ${ordinal(puesto)} Σ6 más bajo · de ${nf(mn,1)} a ${nf(mx,1)} mm</div></div>`:''}`;
+}
+
+function zFilas(g,d,pd){
+  const G=GRUPOS[g];
+  const fila=([k,l,u,dec],i)=>{
+    const zk=k+'_z',z=d[zk],zp=pd?pd[zk]:null;
+    const P=v=>clamp((v+4)/8*100,0,100);
+    let bar='',dot='',over='';
+    if(esNum(z)){const a=P(Math.min(0,z)),b=P(Math.max(0,z));bar=`<span class="bar ${z>=0?'pos':'neg'}" style="left:${a}%;width:${(b-a).toFixed(2)}%"></span>`;
+      dot=`<span class="dot" style="left:${P(z)}%;color:${z>=0?'var(--endo)':'var(--acc2)'}"></span>`;if(Math.abs(z)>4)over=`<span class="over" style="${z>0?'right:0':'left:0'}">${z>0?'▶':'◀'}</span>`}
+    const prev=esNum(zp)?`<span class="prev" style="left:${P(zp)}%"></span>`:'';
+    const tip=dt(`${l} · ${nf(d[k],dec)} ${u}`,(SITIO[k]?`Pliegue medido en ${SITIO[k]}. `:'')+msgZ(G.tipo,k,z)+(esNum(zp)?` En la medición anterior la comparación daba ${zf(zp)}.`:''),`Z ${zf(z)} · ${REFX}`);
+    return `<div class="zitem"><button class="zr" style="--k:${i}" aria-expanded="false"${tip}><span class="n">${l}</span><span class="val">${nf(d[k],dec)} <small>${u}</small></span>
+      <span class="zt"><span class="b1"></span><span class="cero"></span>${bar}${prev}${dot}${over}</span><span class="z">${Zc(z)}</span></button>
+      <div class="zexp"><div><p>${esc(l)}: <b>${nf(d[k],dec)} ${u}</b>. ${esc(fraseZ(G.tipo,k,z))}${esNum(zp)?` En la evaluación anterior: Z ${zf(zp)}.`:''}</p></div></div></div>`;
+  };
+  return `<div class="zesc"><span></span><span></span><span class="ticks"><span>−4</span><span>−2</span><span>0</span><span>+2</span><span>+4</span></span><span></span></div>`+G.vars.map(fila).join('');
+}
+function abrirFilas(root){$$('.zr',root).forEach(b=>{if(b._ok)return;b._ok=1;b.onclick=()=>{const it=b.closest('.zitem');const ab=it.classList.toggle('abierto');b.setAttribute('aria-expanded',ab)}})}
+
+/* ---------- Silueta ---------- */
+const SIL={
+  M:{head:[120,42,20,25],neck:'M110,64 L130,64 L133,84 L107,84 Z',
+     parts:[['M106,86 C90,88 76,92 68,100 C70,124 74,148 80,172 L160,172 C166,148 170,124 172,100 C164,92 150,88 134,86 Z','sup',null,0],
+            ['M80,176 L160,176 C158,196 158,214 160,232 L80,232 C82,214 82,196 80,176 Z','cen',null,0],
+            ['M80,236 L160,236 C162,248 164,258 164,268 L124,276 L116,276 L76,268 C76,258 78,248 80,236 Z','cen',null,0],
+            ['M66,102 C56,106 50,118 48,136 C46,156 44,176 44,190 L62,192 C64,176 68,158 72,140 C74,124 72,110 66,102 Z','sup','brazo',1],
+            ['M44,194 L62,196 C60,220 56,244 52,266 L40,266 C38,244 40,218 44,194 Z','sup','brazo',1],
+            ['M76,272 L116,280 C114,310 110,340 108,366 L84,366 C80,340 76,306 76,272 Z','inf','muslo',1],
+            ['M84,370 L108,370 C108,398 106,428 104,458 L90,458 C86,428 82,398 84,370 Z','inf','pierna',1]],
+     neu:['M40,270 L52,270 C54,282 52,292 46,294 C40,292 38,282 40,270 Z','M90,462 L104,462 L109,478 L84,478 Z']},
+  F:{head:[120,42,18,24],neck:'M112,64 L128,64 L131,84 L109,84 Z',
+     parts:[['M108,86 C94,88 82,92 76,100 C76,122 80,146 86,172 L154,172 C160,146 164,122 164,100 C158,92 146,88 132,86 Z','sup',null,0],
+            ['M86,176 L154,176 C150,196 150,214 156,232 L84,232 C90,214 90,196 86,176 Z','cen',null,0],
+            ['M84,236 L156,236 C164,248 170,260 170,272 L124,280 L116,280 L70,272 C70,260 76,248 84,236 Z','cen',null,0],
+            ['M74,102 C64,106 58,118 56,136 C54,156 52,174 52,188 L68,190 C70,174 74,156 78,140 C80,124 80,110 74,102 Z','sup','brazo',1],
+            ['M52,192 L68,194 C66,218 62,242 58,262 L46,262 C44,240 46,216 52,192 Z','sup','brazo',1],
+            ['M70,276 L116,284 C114,314 110,342 108,368 L84,368 C78,340 70,308 70,276 Z','inf','muslo',1],
+            ['M84,372 L108,372 C108,400 106,430 104,458 L90,458 C86,430 82,400 84,372 Z','inf','pierna',1]],
+     neu:['M46,266 L58,266 C60,278 58,288 52,290 C46,288 44,278 46,266 Z','M90,462 L104,462 L109,478 L84,478 Z']}
+};
+const AD={sup:'ad_sup',cen:'ad_cen',inf:'ad_inf'},MU={brazo:'mu_brazo',muslo:'mu_muslo',pierna:'mu_pierna'};
+function silueta(sexo,d){
+  const S=SIL[sexo]||SIL.M;
+  const maxA=Math.max(d.ad_sup||0,d.ad_cen||0,d.ad_inf||0)||1,maxM=Math.max(d.mu_brazo||0,d.mu_muslo||0,d.mu_pierna||0)||1;
+  const op=(v,mx)=>(0.18+0.82*(v||0)/mx).toFixed(2);
+  const pz=([dd,ad,mu,esp])=>{const y=+dd.match(/,(\d+)/)[1];const st=`--oa:${op(d[AD[ad]],maxA)};--om:${mu?op(d[MU[mu]],maxM):0};--dy:${(y/480*0.9).toFixed(2)}s`;
+    const a=`<path class="z" d="${dd}" data-ad="${ad}" ${mu?`data-mu="${mu}"`:''} style="${st}"/>`;
+    return esp?a+`<path class="z" d="${dd}" transform="matrix(-1 0 0 1 240 0)" data-ad="${ad}" ${mu?`data-mu="${mu}"`:''} style="${st}"/>`:a};
+  const [hx,hy,rx,ry]=S.head;
+  return `<svg class="sil ad" id="sil" viewBox="0 0 240 490" role="img" aria-label="Silueta ${sexo==='F'?'femenina':'masculina'} con la distribución regional">
+    <defs><linearGradient id="scanG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--acc)" stop-opacity="0"/><stop offset=".85" stop-color="var(--acc)" stop-opacity=".35"/><stop offset="1" stop-color="var(--acc)" stop-opacity="0"/></linearGradient>
+      <clipPath id="silClip"><ellipse cx="${hx}" cy="${hy}" rx="${rx}" ry="${ry}"/>${S.parts.map(([dd,,,esp])=>`<path d="${dd}"/>`+(esp?`<path d="${dd}" transform="matrix(-1 0 0 1 240 0)"/>`:'')).join('')}</clipPath></defs>
+    <ellipse class="neu" cx="${hx}" cy="${hy}" rx="${rx}" ry="${ry}"/><path class="neu" d="${S.neck}"/>
+    ${S.neu.map(n=>`<path class="neu" d="${n}"/><path class="neu" d="${n}" transform="matrix(-1 0 0 1 240 0)"/>`).join('')}
+    ${S.parts.map(pz).join('')}
+    <g clip-path="url(#silClip)"><rect class="scan" x="0" y="0" width="240" height="110"/></g>
+  </svg>`;
+}
+function armarSilueta(d){
+  const sil=$('#sil'),seg=$('#silSeg');if(!sil)return;
+  const items={ad:[['sup','Superior',d.ad_sup,'tríceps · subescapular · bíceps'],['cen','Central',d.ad_cen,'cresta ilíaca · supraespinal · abdominal'],['inf','Inferior',d.ad_inf,'muslo · pierna']],
+               mu:[['brazo','Brazo',d.mu_brazo,'brazo y antebrazo'],['muslo','Muslo',d.mu_muslo,'muslo'],['pierna','Pierna',d.mu_pierna,'pierna']]};
+  const ley={ad:$('#leyAd'),mu:$('#leyMu')};
+  const ZONA={sup:'brazos y espalda alta',cen:'abdomen y cintura',inf:'muslos y piernas',brazo:'el brazo',muslo:'el muslo',pierna:'la pierna'};
+  const tipZona=(md,z,l,v)=>md==='ad'?tipTxt(`Tejido adiposo · zona ${l.toLowerCase()} · ${nf(v,1)} %`,`El ${nf(v,0)} % de tu grasa bajo la piel está en ${ZONA[z]}.`,'Distribución regional de la ficha'):tipTxt(`Tejido muscular · ${l.toLowerCase()} · ${nf(v,1)} %`,`De tu músculo medido en brazo, muslo y pierna, el ${nf(v,0)} % está en ${ZONA[z]}.`,'Distribución regional de la ficha');
+  ['ad','mu'].forEach(md=>{const col=md==='ad'?'var(--endo)':'var(--meso)';
+    ley[md].innerHTML=`<div class="eyebrow" style="color:${col}">${md==='ad'?'Tejido adiposo':'Tejido muscular'}</div>`+items[md].map(([z,l,v,sub],i)=>`<div class="sl" data-z="${z}" data-m="${md}" data-tip="${esc(tipZona(md,z,l,v))}"><div class="sl-h"><span>${l}</span><b>${N(v,2)}<span class="u">%</span></b></div><div class="sl-b"><i style="--k:${i};width:${clamp(v||0,0,100)}%;background:${col}"></i></div><small>${sub}</small></div>`).join('')});
+  let modo=LS.get('antropo.silmodo','ad');
+  const escanear=()=>{if(!movimiento())return;sil.classList.remove('escanear');void sil.getBoundingClientRect();sil.classList.add('escanear')};
+  const poner=(md,anim)=>{if(md===modo&&anim)return;modo=md;LS.set('antropo.silmodo',md);sil.classList.toggle('ad',md==='ad');sil.classList.toggle('mu',md==='mu');
+    $$('button',seg).forEach(b=>b.classList.toggle('on',b.dataset.m===md));moverPill(seg,$('i',seg),$('button.on',seg));
+    ley.ad.classList.toggle('apagada',md!=='ad');ley.mu.classList.toggle('apagada',md!=='mu');
+    $$('.z',sil).forEach(z=>{const k=z.getAttribute('data-'+md),it=k&&items[md].find(x=>x[0]===k);if(it)z.setAttribute('data-tip',tipZona(md,k,it[1],it[2]));else z.removeAttribute('data-tip')});
+    if(anim)escanear()};
+  $$('button',seg).forEach(b=>b.onclick=()=>poner(b.dataset.m,true));
+  $$('.sl').forEach(it=>{
+    it.onmouseenter=()=>{poner(it.dataset.m,true);$$(`.z[data-${it.dataset.m}="${it.dataset.z}"]`,sil).forEach(x=>x.classList.add('hl'));it.classList.add('hl')};
+    it.onmouseleave=()=>{$$('.z.hl',sil).forEach(x=>x.classList.remove('hl'));it.classList.remove('hl')}});
+  $$('.z',sil).forEach(z=>{z.onmouseenter=()=>{const k=z.getAttribute('data-'+modo);if(!k)return;$$('.sl',ley[modo]).forEach(s=>s.classList.toggle('hl',s.dataset.z===k))};z.onmouseleave=()=>$$('.sl.hl').forEach(s=>s.classList.remove('hl'))});
+  modo=modo==='mu'?'mu':'ad';const ini=modo;modo='';poner(ini,false);
+  alEntrar($('#pSil'),()=>{moverPill(seg,$('i',seg),$('button.on',seg));escanear()});
+}
+
+/* ---------- Composición ---------- */
+function bloqueComp(d,pd,sexo){
+  const mg=d.mg,mlg=d.mlg,tot=(mg||0)+(mlg||0)||1,C=2*Math.PI*62;
+  const a1=mg/tot*C;
+  const resto=d.masa-(d.adiposo+d.muscular+d.oseo);
+  const tipMG=dt(`Masa grasa · ${nf(mg,2)} kg`,`El ${nf(pct(d,'mg'),1)} % de tu peso es grasa: ${nf(mg,1)} kg. ${refZ(d.mg_z,'grasa')}`,`Durnin-Womersley · Z ${zf(d.mg_z)}`);
+  const QUE_T={adiposo:'tejido adiposo',muscular:'músculo',oseo:'hueso'};
+  const tipTej=(k,l,a,v,z)=>dt(`${l} · ${nf(v,2)} kg`,`Tenés ${nf(v,1)} kg de ${QUE_T[k]}, el ${nf(v/d.masa*100,0)} % de tu peso. ${refZ(z,QUE_T[k])}`,`${a} · Z ${zf(z)}`);
+  const tipResto=dt(`Resto · ${nf(resto,2)} kg`,'Es lo que no se mide por separado: piel, órganos y otros tejidos.','La ficha no lo desglosa');
+  const tej=[['adiposo','Tejido adiposo','Kerr','var(--endo)',d.adiposo,d.adiposo_z],['muscular','Tejido muscular','Lee','var(--meso)',d.muscular,d.muscular_z],['oseo','Tejido óseo','Rocha','var(--ecto)',d.oseo,d.oseo_z]];
+  const iamCol=/excelente|bueno/i.test(d.iam_c||'')?'var(--ok)':/aceptable/i.test(d.iam_c||'')?'var(--warn)':'var(--bad)';
+  let imoEsc='';
+  if([1,2,3,4].every(i=>esNum(d['imo_e'+i]))){
+    const e=[1,2,3,4].map(i=>d['imo_e'+i]);const span=e[3]-e[0],lo=e[0]-span*.45,hi=e[3]+span*.45;
+    const P=v=>clamp((v-lo)/(hi-lo)*100,1,99);
+    const cortes=[lo,...e,hi];const cols=['var(--bad)','var(--warn)','var(--ok)','var(--acc2)','var(--meso)'];
+    imoEsc=`<div class="esc">${cols.map((c,i)=>`<i style="flex:0 0 ${(P(cortes[i+1])-P(cortes[i])).toFixed(2)}%;background:${c}"></i>`).join('')}<span class="mk" data-l="${P(d.imo).toFixed(1)}%"></span></div>
+      <div class="esc-l"><span>Muy bajo</span><span>Bajo</span><span>Medio</span><span>Alto</span><span>Muy alto</span></div>
+      <div class="esc-l"><span></span><span>${nf(e[0],2)}</span><span>${nf(e[1],2)}–${nf(e[2],2)}</span><span>${nf(e[3],2)}</span><span></span></div>`;
+  }
+  return `<div class="ph" id="pComp"><div><div class="eyebrow">Composición corporal</div><h3>Cómo se arma la masa</h3></div><span class="chip">masa total ${nf(d.masa,1)} kg</span></div>
+  <div class="comp-g">
+    <div><div class="eyebrow" style="margin-bottom:10px">Fraccionamiento molecular</div>
+      <div class="dona"><svg viewBox="0 0 160 160"><circle cx="80" cy="80" r="62" stroke="var(--line)"/>
+        <circle class="arc" cx="80" cy="80" r="62" stroke="var(--ecto)" data-da="${(C-a1-3).toFixed(1)} ${C}" style="stroke-dashoffset:${(-a1-1.5).toFixed(1)}"${dt(`Masa libre de grasa · ${nf(mlg,2)} kg`,`Los otros ${nf(mlg,1)} kg de tu peso son masa libre de grasa: músculo, huesos, órganos y agua.`,'')}/>
+        <circle class="arc" cx="80" cy="80" r="62" stroke="var(--endo)" data-da="${(a1-3).toFixed(1)} ${C}" style="stroke-dashoffset:-1.5"${tipMG}/></svg>
+        <div class="dona-c"${tipMG}><div><b>${N(pct(d,'mg'),1)}<span class="u">%</span></b><span>masa grasa</span></div></div></div>
+      <div class="mini-ley"><div><i style="background:var(--endo)"></i>Masa grasa <span class="dim">(D-W)</span><b>${nf(mg,2)} kg</b></div><div><i style="background:var(--ecto)"></i>Masa libre de grasa<b>${nf(mlg,2)} kg</b></div><div class="dim" style="font-size:12px">Z de la masa grasa: ${Zc(d.mg_z)}</div></div>
+    </div>
+    <div><div class="eyebrow" style="margin-bottom:10px">Fraccionamiento tisular</div>
+      <div class="tej">${tej.map(([k,l,a,c,v,z],i)=>`<div style="--k:${i};flex:${v} 1 0;background:${c}"${tipTej(k,l,a,v,z)}>${nf(v/d.masa*100,0)}%</div>`).join('')}${resto>0.05?`<div style="--k:3;flex:${resto} 1 0;background:var(--card3);color:var(--tx3)"${tipResto}>${nf(resto/d.masa*100,0)}%</div>`:''}</div>
+      <div class="tej-l">${tej.map(([k,l,a,c,v,z])=>`<div class="tej-i"${tipTej(k,l,a,v,z)}><div class="h"><i style="background:${c}"></i>${l} <span class="dim">(${a})</span></div><b>${N(v,2)}<span class="u">kg</span></b><small>${nf(v/d.masa*100,1)} % de la masa · Z ${Zc(z)}</small></div>`).join('')}
+        ${resto>0.05?`<div class="tej-i"${tipResto}><div class="h"><i style="background:var(--card3);border:1px solid var(--line2)"></i>Resto hasta la masa total</div><b>${nf(resto,2)}<span class="u">kg</span></b><small>la ficha no lo desglosa (piel, residual)</small></div>`:''}</div>
+    </div>
+    <div>
+      <div class="idx"${dt('Índice adiposo-muscular',`Por cada kilo de músculo cargás ${nf(d.iam,2)} kg de tejido adiposo (${d.iam_c||''}). Cuanto más bajo, mejor: baja si ganás músculo o perdés grasa.`,'tejido adiposo / tejido muscular')}><div class="h"><span>Índice adiposo-muscular</span><b>${N(d.iam,2)}</b></div><div class="cl" style="color:${iamCol}">${esc(d.iam_c||'')}</div><p>kg de tejido adiposo que carga cada kg de músculo. Cuanto más bajo, más eficiente para moverse.</p></div>
+      <div class="idx"${dt('Índice músculo/óseo',`Por cada kilo de hueso tenés ${nf(d.imo,2)} kg de músculo (${d.imo_c||''}). Cuanto más alto, más músculo sobre tu estructura.`,'tejido muscular / tejido óseo')}><div class="h"><span>Índice músculo/óseo</span><b>${N(d.imo,2)}</b></div><div class="cl">${esc(d.imo_c||'')}</div><p>kg de músculo por cada kg de hueso. Escala de la ficha para ${sexo==='F'?'mujeres':'varones'}:</p>${imoEsc}</div>
+    </div>
+  </div>`;
+}
+
+/* ---------- Salud ---------- */
+function rango(r){if(!r)return null;const t=String(r).replace(/\s/g,'').replace(/,/g,'.');let m;
+  if((m=t.match(/^<(-?[\d.]+)$/)))return {max:+m[1]};if((m=t.match(/^>(-?[\d.]+)$/)))return {min:+m[1]};
+  if((m=t.match(/^(-?[\d.]+)-(-?[\d.]+)$/)))return {min:+m[1],max:+m[2]};return null}
+function estadoSalud(v,r,i){
+  const t=norm(i);
+  if(/alto riesgo|riesgo (cardiovascular |metabolico )?alto|obesidad/.test(t))return 'bad';
+  if(/sobrepeso|moderado|bajo peso|delgadez|insuficiente/.test(t))return 'warn';
+  const R=rango(r);if(R&&esNum(v)&&((R.max!=null&&v>R.max)||(R.min!=null&&v<R.min)))return 'warn';
+  return R?'ok':null;
+}
+const SALUD=[['icc','Índice cintura/cadera',2],['conicidad','Índice de conicidad',2],['ict','Índice cintura/talla',2],['imc','IMC',1],['dist_grasa','Índice de distribución grasa',2]];
+function bloqueSalud(d){
+  return SALUD.map(([k,l,dec],i)=>{
+    const v=d[k],r=d[k+'_r'],it=d[k+'_i'],st=estadoSalud(v,r,it),R=rango(r);
+    let gauge='';
+    if(R&&esNum(v)){let lo,hi;if(R.min!=null&&R.max!=null){const s=R.max-R.min;lo=R.min-s*.5;hi=R.max+s*.5}else if(R.max!=null){lo=R.max*.6;hi=R.max*1.35}else{lo=R.min*.65;hi=R.min*1.4}
+      lo=Math.min(lo,v-(hi-lo)*.05);hi=Math.max(hi,v+(hi-lo)*.05);const P=x=>clamp((x-lo)/(hi-lo)*100,0,100);
+      const a=R.min!=null?P(R.min):0,b=R.max!=null?P(R.max):100;
+      gauge=`<div class="gauge"><span class="ok" style="left:${a}%;width:${b-a}%"></span><span class="mk" data-l="${P(v).toFixed(1)}%"></span></div>`}
+    const sc=st?`var(--${st})`:'var(--tx3)';
+    const exp=k==='dist_grasa'?'(tríceps + muslo + pierna) / (subescapular + supraespinal + abdominal): por debajo de 1, acumula más en el tronco que en las extremidades.':'';
+    return `<div class="sa" style="--k:${i};--sc:${sc}"${dt(`${l} · ${nf(v,dec)}`,msgSalud(k,d),it||'')}><div class="h">${l}</div>
+      <div class="sem" aria-label="${st==='ok'?'verde':st==='warn'?'ámbar':st==='bad'?'rojo':'sin rango'}"><i class="${st==='ok'?'on ok':''}"></i><i class="${st==='warn'?'on warn':''}"></i><i class="${st==='bad'?'on bad':''}"></i></div>
+      <div class="v">${N(v,dec)}</div><div class="rg">${r?'Rango saludable: '+esc(r):'La ficha no da rango'}</div>${gauge}
+      <p>${esc(k==='dist_grasa'?exp:it||'')}</p></div>`;
+  }).join('');
+}
+
+/* ---------- Evolución ---------- */
+/* ---------- Progreso: lo que cambió, en palabras para el cliente (primera medición → última) ---------- */
+const PROG=[ // clave, título, unidad, decimales, qué es bueno (−1 bajar · +1 subir · 0 neutro), error de medición en % (null = sin veredicto)
+  ['adiposo','Grasa total','kg',1,-1,null,'tejido adiposo (Kerr): toda la grasa del cuerpo'],
+  ['s6','Grasa bajo la piel','mm',1,-1,7.5,'suma de 6 pliegues'],
+  ['muscular','Músculo','kg',1,1,2,'tejido muscular (Lee): sale de los perímetros corregidos, con su error (~2 %)'],
+  ['masa','Peso','kg',1,0,null,'masa corporal'],
+  ['brazo_rel','Brazo','cm',1,0,1.5,'perímetro del brazo relajado'],
+  ['cintura','Cintura','cm',1,-1,1.5,'perímetro de cintura'],
+  ['pmg','% de grasa','%',1,-1,null,'masa grasa (Durnin-Womersley) sobre el peso']];
+function bloqueProg(p,ev){
+  const fin=(p.evs[p.evs.indexOf(ev)+1]||{fecha:'9999'}).fecha;
+  const serie=p.evs.filter(e=>e.fecha<=ev.fecha).concat(p.ctl.filter(c=>c.fecha<fin)).sort((a,b)=>a.fecha<b.fecha?-1:1);
+  if(serie.length<2)return '';
+  const nom=esc(p.nombre.split(' ')[0]),f0=serie[0].fecha,f1=serie[serie.length-1].fecha;
+  const filas=PROG.map(([k,t,u,dec,bueno,etm,qué])=>{
+    const pts=serie.map(e=>({f:e.fecha,v:val(e.d,k)})).filter(x=>esNum(x.v));
+    if(pts.length<2||pts[pts.length-1].f!==f1)return {k,t,u,falta:true}; // sólo lo medido también en la última: nada viejo como si fuera nuevo
+    const a=pts[0],z=pts[pts.length-1],df=z.v-a.v,r=Math.round(df*Math.pow(10,dec))/Math.pow(10,dec);
+    const real=etm==null?null:Math.abs(df)>Math.abs(a.v)*etm/100;
+    const tono=!r||!bueno||real===false?'neutro':(r*bueno>0?'bien':'mal');
+    const verbo=!r?'Sin cambios':bueno===-1?(r<0?'Bajó':'Subió'):bueno===1?(r>0?'Subió':'Bajó'):(r<0?'Bajó':'Subió');
+    return {k,t,u,dec,a,z,r,real,tono,verbo,qué};
+  });
+  { const s6f=filas.find(x=>x.k==='s6'&&!x.falta); // tejido adiposo y % de grasa salen de los pliegues: siguen el veredicto del Σ6
+    if(s6f&&s6f.real!=null)filas.forEach(x=>{if(!x.falta&&(x.k==='adiposo'||x.k==='pmg')){x.real=s6f.real;if(s6f.real===false)x.tono='neutro'}}); }
+  const ok=filas.filter(x=>!x.falta),faltan=filas.filter(x=>x.falta&&['muscular','adiposo','s6'].includes(x.k));
+  const card=x=>`<div class="pg pg-${x.tono}"${dt(`${x.t} · ${fechaL(x.a.f)} → ${fechaL(x.z.f)}`,`${x.verbo}${x.r?` ${nf(Math.abs(x.r),x.dec)} ${x.u}`:''}: de ${nf(x.a.v,x.dec)} a ${nf(x.z.v,x.dec)} ${x.u}.${x.real===true?' Es un cambio real: supera el error de medición.':x.real===false?' Todavía está dentro del error de medición.':''}`,x.qué)}>
+      <div class="pg-t">${x.t}</div><div class="pg-v">${x.r>0?'+':x.r<0?'−':''}${nf(Math.abs(x.r),x.dec)}<span class="u">${x.u}</span></div>
+      <div class="pg-s">${nf(x.a.v,x.dec)} → <b>${nf(x.z.v,x.dec)}</b> ${x.u}${x.real===true?' · <span class="pg-ok">cambio real</span>':x.real===false?' · <span class="dim">dentro del error</span>':''}</div></div>`;
+  const s6=ok.find(x=>x.k==='s6'),grasa0=ok.find(x=>x.k==='adiposo')||s6,mus0=ok.find(x=>x.k==='muscular');
+  const grasa=grasa0&&!(s6&&s6.real===false)?grasa0:null,mus=mus0&&mus0.real!==false?mus0:null; // el titular sólo dice lo que supera el error
+  const frase=[grasa&&grasa.r?`${grasa.r<0?'bajó':'subió'} <b>${nf(Math.abs(grasa.r),grasa.dec)} ${grasa.u}</b> de ${grasa.k==='s6'?'grasa bajo la piel':'grasa'}`:'',
+               mus&&mus.r?`${mus.r>0?'ganó':'perdió'} <b>${nf(Math.abs(mus.r),1)} kg</b> de músculo`:''].filter(Boolean);
+  return `<section class="panel ${p.ctl.some(c=>c.fecha>ev.fecha&&c.fecha<fin)?'c6':'c12'} rv" id="pProg"><div class="ph"><div><div class="eyebrow">Progreso de ${nom} · ${fechaL(f0)} → ${fechaL(f1)}</div><h3>${frase.length?`${nom} ${frase.join(' y ')}`:'Qué cambió'}</h3></div><span class="chip">${serie.length} mediciones</span></div>
+    <div class="pgs">${ok.map(card).join('')}${faltan.map(x=>`<div class="pg pg-nada"><div class="pg-t">${x.t}</div><div class="pg-v">—</div><div class="pg-s">${x.k==='muscular'?`se calcula midiendo ${['brazo_rel','muslo_per','pierna_per'].filter(k=>!esNum(serie[serie.length-1].d[k])).map(k=>({brazo_rel:'brazo relajado',muslo_per:'muslo medio',pierna_per:'pantorrilla'})[k]).join(', ').replace(/, ([^,]*)$/,' y $1')}`:'sin dato en la última medición'}</div></div>`).join('')}</div>
+    ${frase.length?'':`<p class="pg-falta">Los cambios todavía están dentro del error de medición: hay que esperar al próximo control para sacar conclusiones.</p>`}
+    ${(()=>{const t=serie.map(e=>({f:e.fecha,v:val(e.d,'s6'),c:e.origen==='manual'})).filter(x=>esNum(x.v));if(t.length<2)return '';const lim=t[0].v*ETM_PL/100;
+      return `<div class="pg-graf"><div class="eyebrow">Σ6 pliegues · la franja es el error de medición (±${nf(lim,1)} mm)</div>${grafLinea(t,{W:640,H:70,banda:[t[0].v-lim,t[0].v+lim],dec:1,u:'mm',etq:'Σ6 pliegues',grande:true})}</div>`})()}
+  </section>`;
+}
+
+/* ---------- Control parcial (sólo pliegues), comparado con la ficha completa anterior ---------- */
+const ETM_PL=7.5; // error técnico intra-evaluador de pliegues, post-curso (%)
+function bloqueCtl(p,ev){
+  const sig=p.evs[p.evs.indexOf(ev)+1];
+  const cs=p.ctl.filter(c=>c.fecha>ev.fecha&&(!sig||c.fecha<sig.fecha));
+  if(!cs.length)return '';
+  const c=cs[cs.length-1],d=c.d,b=ev.d,nom=esc(p.nombre.split(' ')[0]);
+  const seis=[['triceps','Tríceps'],['subescapular','Subescapular'],['supraespinal','Supraespinal'],['abdominal','Abdominal'],['muslo_pl','Muslo'],['pierna_pl','Pierna']];
+  const dlt=(a,x,dec,u)=>{if(!esNum(a)||!esNum(x))return '<span class="delta igual">—</span>';const df=a-x;return `<span class="delta ${Math.abs(df)<1e-9?'igual':df>0?'sube':'baja'}">${df>0?'▲':df<0?'▼':'='} ${nf(Math.abs(df),dec)}${u?' '+u:''}</span>`};
+  let veredicto='';
+  if(esNum(d.s6)&&esNum(b.s6)){
+    const df=d.s6-b.s6,um=b.s6*ETM_PL/100;
+    veredicto=Math.abs(df)>um?`<b>${df<0?'Bajó':'Subió'} ${nf(Math.abs(df),1)} mm: es un cambio real</b>, más grande que el error de medición (${nf(ETM_PL,1)} % ≈ ${nf(um,1)} mm).`
+      :`Cambió ${nf(Math.abs(df),1)} mm: <b>todavía dentro del error de medición</b> (${nf(ETM_PL,1)} % ≈ ${nf(um,1)} mm). Esperá al próximo control para sacar conclusiones.`;
+  }
+  const midio=[esNum(d.masa)&&'peso',esNum(d.muscular)&&'perímetros'].filter(Boolean);
+  return `<section class="panel c6 rv" id="pCtl"><div class="ph"><div><div class="eyebrow">Control de seguimiento · ${fechaL(c.fecha)}${cs.length>1?` · ${cs.length} controles desde esta ficha`:''}</div><h3>Pliegues frente a la ficha del ${fechaL(ev.fecha)}</h3></div><span class="chip">${midio.length?'pliegues + '+midio.join(' y '):'sólo pliegues'}</span></div>
+    <div class="ctl">
+      <div class="ctl-t"><div class="scrollx"><table class="tabla compacta"><thead><tr><th>Pliegue</th><th>${fechaL(ev.fecha)}</th><th>${fechaL(c.fecha)}</th><th>Cambio</th></tr></thead><tbody>
+        ${seis.map(([k,l])=>`<tr><td>${l}</td><td>${nf(b[k],1)}</td><td><b>${nf(d[k],1)}</b></td><td>${dlt(d[k],b[k],1,'mm')}</td></tr>`).join('')}
+      </tbody></table></div>
+      <p class="ctl-p">${veredicto} Cada pliegue por separado tiene más margen de error que la suma: mirá el total, no un pliegue suelto.${c.nota?` <span class="dim">${esc(c.nota)}</span>`:''}</p></div>
+    </div></section>`;
+}
+/* ---------- Gráficos: la historia de cada medida (pedido de Ricky, 20 dic 2026) ----------
+   Todas las fichas y controles de la persona. El Σ6 va grande, con la franja del error de medición (7,5 %) alrededor
+   de la primera medida: si el punto sale de la franja, el cambio es real. Con una sola medida se ve el punto y el aviso. */
+const GRAF_G=[['pl','Pliegues',[['s6','Σ6 pliegues'],['triceps','Tríceps'],['subescapular','Subescapular'],['supraespinal','Supraespinal'],['abdominal','Abdominal'],['muslo_pl','Muslo frontal'],['pierna_pl','Pierna medial'],['biceps','Bíceps'],['cresta','Cresta ilíaca']],'mm'],
+  ['pe','Perímetros',[['brazo_rel','Brazo relajado'],['brazo_flex','Brazo flexionado'],['cintura','Cintura'],['caderas','Caderas'],['muslo_per','Muslo medio'],['pierna_per','Pantorrilla']],'cm'],
+  ['co','Peso y composición',[['masa','Peso','kg'],['pmg','% de grasa','%'],['muscular','Tejido muscular','kg'],['adiposo','Tejido adiposo','kg'],['imc','IMC','kg/m²'],['ict','Cintura / talla','']],'']];
+// hacia dónde es bueno el cambio (−1 bajar, +1 subir, 0 neutro) y error de medición (%) para la franja
+const GRAF_BUENO={s6:-1,triceps:-1,subescapular:-1,supraespinal:-1,abdominal:-1,muslo_pl:-1,pierna_pl:-1,biceps:-1,cresta:-1,pmg:-1,adiposo:-1,cintura:-1,ict:-1,muscular:1};
+const grafETM=(g,k)=>g==='pl'?ETM_PL:g==='pe'||k==='masa'?1:null;
+let GRAF_SEL=LS.get('antropo.graf',{g:'pl',k:'s6'});
+function grafSerie(p,k){return p.evs.concat(p.ctl).filter(e=>e&&e.d).map(e=>({f:e.fecha,v:val(e.d,k),c:e.origen==='manual'})).filter(x=>esNum(x.v)).sort((a,b)=>a.f<b.f?-1:a.f>b.f?1:0)}
+// área con degradé: grande (eje, valores y fechas) o mini (tarjeta)
+function grafArea(pts,{W=640,H=190,banda=null,dec=1,u='',etq='',id='ga',mini=false}={}){
+  if(mini){W=120;H=34}else if(innerWidth<620){W=330;H=150}
+  const vs=pts.map(x=>x.v);let mn=Math.min(...vs),mx=Math.max(...vs);if(banda){mn=Math.min(mn,banda[0]);mx=Math.max(mx,banda[1])}
+  const pad=(mx-mn)*(mini?.12:.22)||Math.abs(mx)*.04||1,lo=mn-pad,hi=mx+pad;
+  const t=pts.map(x=>new Date(x.f+'T12:00').getTime()),t0=t[0],t1=t[t.length-1];
+  const X=i=>pts.length===1?W/2:(t1===t0?i/(pts.length-1):(t[i]-t0)/(t1-t0))*W,Y=v=>H-((v-lo)/(hi-lo))*H;
+  const d=pts.map((x,i)=>`${i?'L':'M'}${X(i).toFixed(1)},${Y(x.v).toFixed(1)}`).join(' ');
+  const area=pts.length>1?`${d} L${X(pts.length-1).toFixed(1)},${H} L${X(0).toFixed(1)},${H} Z`:'';
+  const grad=`<defs><linearGradient id="${id}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="var(--acc)" stop-opacity="${mini?.32:.38}"/><stop offset="1" stop-color="var(--acc)" stop-opacity="0"/></linearGradient></defs>`;
+  if(mini)return `<svg viewBox="-3 -3 ${W+6} ${H+6}" preserveAspectRatio="none" aria-hidden="true">${grad}${area?`<path d="${area}" fill="url(#${id})"/><path class="lnc" d="${d}" vector-effect="non-scaling-stroke"/>`:''}<circle cx="${X(pts.length-1).toFixed(1)}" cy="${Y(pts[pts.length-1].v).toFixed(1)}" r="3" fill="var(--acc)"/></svg>`;
+  const lin=[.15,.5,.85].map(f=>lo+(hi-lo)*f);
+  const muchas=pts.length>8;
+  return `<svg viewBox="-46 -30 ${W+70} ${H+56}" preserveAspectRatio="xMidYMid meet">${grad}
+    ${lin.map(v=>`<line x1="0" x2="${W}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" stroke="var(--line)" vector-effect="non-scaling-stroke"/><text x="-10" y="${(Y(v)+4).toFixed(1)}" text-anchor="end" font-size="11" fill="var(--tx3)">${nf(v,dec)}</text>`).join('')}
+    ${banda?`<rect x="0" width="${W}" y="${Y(banda[1]).toFixed(1)}" height="${Math.max(0,Y(banda[0])-Y(banda[1])).toFixed(1)}" fill="var(--tx)" fill-opacity=".05" rx="5"/><text x="${W}" y="${(Y(banda[1])-5).toFixed(1)}" text-anchor="end" font-size="10.5" fill="var(--tx3)">error de medición</text>`:''}
+    ${area?`<path class="ar" d="${area}" fill="url(#${id})"/><path class="ln" d="${d}" pathLength="1" vector-effect="non-scaling-stroke"/>`:''}
+    ${pts.map((x,i)=>{const ult=i===pts.length-1,ver=!muchas||ult||i===0;return `<g class="gp" style="--i:${i}"><circle cx="${X(i).toFixed(1)}" cy="${Y(x.v).toFixed(1)}" r="${ult?6.5:5}" fill="${ult?'var(--acc)':'var(--card)'}" stroke="var(--acc)" stroke-width="2.2" vector-effect="non-scaling-stroke"${dt(`${etq} · ${fechaL(x.f)}`,`${nf(x.v,dec)} ${u}${x.c?' (control de seguimiento)':''}`)}/>${ver?`<text x="${X(i).toFixed(1)}" y="${(Y(x.v)-13).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="650" fill="var(--tx)">${nf(x.v,dec)}</text>`:''}${ver||pts.length<=6?`<text x="${X(i).toFixed(1)}" y="${H+20}" text-anchor="middle" font-size="11" fill="var(--tx3)">${fechaL(x.f)}</text>`:''}</g>`}).join('')}
+  </svg>`}
+function grafLinea(pts,{W=220,H=70,banda=null,dec=1,u='',etq='',grande=false}={}){
+  const vs=pts.map(x=>x.v);let mn=Math.min(...vs),mx=Math.max(...vs);if(banda){mn=Math.min(mn,banda[0]);mx=Math.max(mx,banda[1])}
+  const pad=(mx-mn)*.18||Math.abs(mx)*.05||1,lo=mn-pad,hi=mx+pad,chico=H<40;
+  // eje de tiempo real (no equidistante): se ve cuánto pasó entre medidas
+  const t=pts.map(x=>new Date(x.f+'T12:00').getTime()),t0=t[0],t1=t[t.length-1];
+  const X=i=>pts.length===1?W/2:(t1===t0?i/(pts.length-1):(t[i]-t0)/(t1-t0))*W,Y=v=>H-((v-lo)/(hi-lo))*H;
+  const d=pts.map((x,i)=>`${i?'L':'M'}${X(i).toFixed(1)},${Y(x.v).toFixed(1)}`).join(' ');
+  const r=grande?5.5:chico?2.6:3.6;
+  return `<svg viewBox="${grande?'-14 -26 '+(W+28)+' '+(H+44):'-4 -4 '+(W+8)+' '+(H+8)}" preserveAspectRatio="${grande?'xMidYMid meet':'none'}">
+    ${banda?`<rect x="-14" width="${W+28}" y="${Y(banda[1]).toFixed(1)}" height="${(Y(banda[0])-Y(banda[1])).toFixed(1)}" fill="var(--acc)" fill-opacity=".09" rx="6"/><line x1="-14" x2="${W+14}" y1="${Y((banda[0]+banda[1])/2).toFixed(1)}" y2="${Y((banda[0]+banda[1])/2).toFixed(1)}" stroke="var(--acc)" stroke-opacity=".35" stroke-dasharray="3 4" vector-effect="non-scaling-stroke"/>`:''}
+    ${pts.length>1?`<path class="${grande?'ln':'lnc'}" d="${d}" pathLength="1" vector-effect="non-scaling-stroke"/>`:''}
+    ${pts.map((x,i)=>`<circle cx="${X(i).toFixed(1)}" cy="${Y(x.v).toFixed(1)}" r="${r}" fill="${i===pts.length-1?'var(--acc)':'var(--card)'}" stroke="var(--acc)" stroke-width="2" vector-effect="non-scaling-stroke"${dt(`${etq} · ${fechaL(x.f)}`,`${nf(x.v,dec)} ${u}${x.c?' (control de seguimiento)':''}`)}/>${grande?`<text x="${X(i).toFixed(1)}" y="${(Y(x.v)-12).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--tx)">${nf(x.v,dec)}</text><text x="${X(i).toFixed(1)}" y="${H+16}" text-anchor="middle" font-size="10.5" fill="var(--tx3)">${fechaL(x.f)}</text>`:''}`).join('')}
+  </svg>`}
+function grafTono(k,df,real){const b=GRAF_BUENO[k]||0;return Math.abs(df)<1e-9||real===false||!b?'neutro':(df*b>0?'bien':'mal')}
+function grafElegir(p){ // la medida elegida, o la primera con datos del grupo
+  let G=GRAF_G.find(g=>g[0]===GRAF_SEL.g)||GRAF_G[0];
+  if(!G[2].some(([k])=>grafSerie(p,k).length))G=GRAF_G.find(g=>g[2].some(([k])=>grafSerie(p,k).length))||G;
+  let it=G[2].find(([k])=>k===GRAF_SEL.k&&grafSerie(p,k).length)||G[2].find(([k])=>grafSerie(p,k).length)||G[2][0];
+  return {G,it}}
+function grafDest(p,G,[k,l,uu]){
+  const pts=grafSerie(p,k),u=uu||G[3]||UNI[k]||'',dec=DEC[k]??1;
+  if(!pts.length)return `<div class="vacio">Todavía no hay medidas de ${esc(l.toLowerCase())}.</div>`;
+  const a=pts[0],z=pts[pts.length-1],df=z.v-a.v,e=grafETM(G[0],k),lim=e!=null?Math.abs(a.v)*e/100:null,real=lim!=null?Math.abs(df)>lim:null;
+  const deriv=k==='pmg'||k==='adiposo',s6=grafSerie(p,'s6'),r6=s6.length>1?Math.abs(s6[s6.length-1].v-s6[0].v)>s6[0].v*ETM_PL/100:null;
+  const tono=grafTono(k,df,deriv?r6:real),vs=pts.map(x=>x.v);
+  return `<div class="gfx-h"><div class="gfx-t"><div class="eyebrow">${esc(l)}${G[0]==='pl'&&k==='s6'?' · seguimiento':''}</div>
+      <div class="gfx-big"><span>${nf(z.v,dec)}</span><small>${u}</small></div>
+      ${pts.length>1?`<div class="gfx-d ${tono}">${df>0?'▲':df<0?'▼':'='} ${nf(Math.abs(df),dec)}${u?' '+u:''}<span> desde el ${fechaL(a.f)}</span></div>`:`<div class="gfx-d neutro"><span>Medido el ${fechaL(z.f)}</span></div>`}</div>
+    <dl class="gfx-k"><div><dt>Primera</dt><dd>${nf(a.v,dec)}</dd></div><div><dt>Mínimo</dt><dd>${nf(Math.min(...vs),dec)}</dd></div><div><dt>Máximo</dt><dd>${nf(Math.max(...vs),dec)}</dd></div><div><dt>Medidas</dt><dd>${pts.length}</dd></div></dl></div>
+    <div class="gfx-g">${grafArea(pts,{banda:lim!=null&&pts.length>1?[a.v-lim,a.v+lim]:null,dec,u,etq:l,id:'gx-'+k})}</div>
+    <p class="gfx-p">${pts.length<2?`Una sola medida. Con el próximo control se dibuja la línea${lim!=null?' y la franja gris dice si el cambio es real':''}.`
+      :lim!=null?(real?`<b>Cambio real:</b> sale de la franja del error de medición (±${nf(lim,dec)} ${u}).`:`Todavía <b>dentro del error de medición</b> (±${nf(lim,dec)} ${u}): hay que esperar al próximo control.`)
+      :deriv?`Sale de los pliegues: ${r6===true?'la Σ6 muestra un <b>cambio real</b>.':r6===false?'la Σ6 todavía está <b>dentro del error</b>, así que este cambio tampoco es seguro.':'sigue a la Σ6.'}`
+      :'Calculado a partir de las medidas de cada ficha.'}</p>`}
+function grafCartas(p,G,sel){
+  return G[2].map(([k,l,uu])=>{const pts=grafSerie(p,k);if(!pts.length)return '';const u=uu||G[3]||UNI[k]||'',dec=DEC[k]??1,a=pts[0],z=pts[pts.length-1],df=z.v-a.v;
+    return `<button class="gfc${k===sel?' on':''}" data-k="${k}" onclick="grafVer('${p.clave}','${k}')" title="Ver ${esc(l)} en grande">
+      <span class="gfc-n">${esc(l)}</span>
+      <span class="gfc-v"><b>${nf(z.v,dec)}</b><small>${u}</small>${pts.length>1?`<em class="${grafTono(k,df)}">${df>0?'▲':df<0?'▼':'='} ${nf(Math.abs(df),dec)}</em>`:''}</span>
+      <span class="gfc-sp">${pts.length>1?grafArea(pts,{mini:true,id:'gm-'+k}):'<i>una sola medida</i>'}</span></button>`}).join('')}
+function bloqueGraf(p){
+  const nom=esc(p.nombre.split(' ')[0]),fechas=[...new Set(p.evs.concat(p.ctl).map(e=>e.fecha))].sort(),n=fechas.length;
+  const {G,it}=grafElegir(p);
+  return `<div class="ph"><div><div class="eyebrow">Gráficos</div><h3>${n>1?`${n} medidas de ${nom} · ${fechaL(fechas[0])} → ${fechaL(fechas[n-1])}`:`Primera medida de ${nom}`}</h3></div>
+      <div class="gf-seg" role="tablist">${GRAF_G.map(g=>`<button role="tab" class="${g===G?'on':''}" onclick="grafGrupo('${p.clave}','${g[0]}')">${g[1]}</button>`).join('')}</div></div>
+    <div class="gfw"><div class="gfx" id="gfx">${grafDest(p,G,it)}</div><div class="gfcs" id="gfcs">${grafCartas(p,G,it[0])}</div></div>`}
+function grafVer(clave,k){const p=PMAP[clave];if(!p)return;tipOcultar&&tipOcultar();GRAF_SEL={...GRAF_SEL,k};LS.set('antropo.graf',GRAF_SEL);
+  const {G,it}=grafElegir(p);const x=$('#gfx');if(x){x.innerHTML=grafDest(p,G,it);x.classList.remove('gfx-in');void x.offsetWidth;x.classList.add('gfx-in')}
+  $$('#gfcs .gfc').forEach(b=>b.classList.toggle('on',b.dataset.k===it[0]));
+  if(x&&innerWidth<1100&&x.getBoundingClientRect().top<70)x.scrollIntoView({behavior:movimiento()?'smooth':'instant',block:'start'})}
+function grafGrupo(clave,g){const p=PMAP[clave];if(!p)return;GRAF_SEL={g,k:null};const {G,it}=grafElegir(p);GRAF_SEL={g:G[0],k:it[0]};LS.set('antropo.graf',GRAF_SEL);
+  const s=$('#pGraf');if(s){s.innerHTML=bloqueGraf(p);const x=$('#gfx');if(x)x.classList.add('gfx-in')}}
+function bloqueEvo(p,ev){
+  if(p.evs.length+p.ctl.length<2)return `<div class="primera"><svg viewBox="0 0 54 54"><circle cx="27" cy="27" r="25" fill="none" stroke="var(--line2)"/><circle cx="27" cy="27" r="6" fill="var(--acc)"><animate attributeName="r" values="6;9;6" dur="2.4s" repeatCount="indefinite"/></circle></svg>
+    <div><div class="eyebrow">Evolución</div><b>Primera evaluación</b><span>${fechaL(p.evs[0].fecha)}. Cuando agregues una re-evaluación de ${esc(p.nombre.split(' ')[0])}, acá aparece cómo cambió cada valor.</span></div></div>`;
+  const evs=p.evs.slice(0,p.evs.indexOf(ev)+1).length>1?p.evs.slice(0,p.evs.indexOf(ev)+1):p.evs;
+  const fin=evs===p.evs?'9999':(p.evs[p.evs.indexOf(ev)+1]||{fecha:'9999'}).fecha;
+  const ctl=p.ctl.filter(c=>c.fecha<fin),serie=evs.concat(ctl).sort((a,b)=>a.fecha<b.fecha?-1:1);
+  const claves=['masa','s6','pmg','muscular','adiposo','cintura','ict','imc'];
+  const carta=k=>{
+    const pts=serie.map(e=>({f:e.fecha,v:val(e.d,k)})).filter(x=>esNum(x.v));if(pts.length<2)return '';
+    const vs=pts.map(x=>x.v),mn=Math.min(...vs),mx=Math.max(...vs),pad=(mx-mn)*.2||Math.abs(mx)*.05||1;
+    const W=220,H=70,X=i=>pts.length===1?W/2:i/(pts.length-1)*W,Y=v=>H-((v-(mn-pad))/((mx+pad)-(mn-pad)))*H;
+    const dd=pts.map((x,i)=>`${i?'L':'M'}${X(i).toFixed(1)},${Y(x.v).toFixed(1)}`).join(' ');
+    const df=vs[vs.length-1]-vs[0],dec=DEC[k]??1;
+    return `<div class="ev-c"><div class="h"><span>${ETQ[k]}</span><span class="delta ${Math.abs(df)<1e-9?'igual':df>0?'sube':'baja'}">${df>0?'▲':df<0?'▼':'='} ${nf(Math.abs(df),dec)}${UNI[k]?' '+UNI[k]:''}</span></div>
+      <div class="v">${nf(vs[vs.length-1],dec)}<span class="u">${UNI[k]||''}</span></div>
+      <svg viewBox="0 -8 220 92" preserveAspectRatio="none"><path class="ln" d="${dd}" pathLength="1" vector-effect="non-scaling-stroke"/>${pts.map((x,i)=>`<circle cx="${X(i).toFixed(1)}" cy="${Y(x.v).toFixed(1)}" r="10" fill="transparent"${dt(`${ETQ[k]} · ${fechaL(x.f)}`,`${nf(x.v,dec)}${UNI[k]?' '+UNI[k]:''}${i?(x.v>pts[i-1].v?` · subió ${nf(x.v-pts[i-1].v,dec)} desde la medición anterior`:x.v<pts[i-1].v?` · bajó ${nf(pts[i-1].v-x.v,dec)} desde la medición anterior`:' · sin cambios desde la medición anterior'):' · primera medición'}.`,'')}/><circle cx="${X(i).toFixed(1)}" cy="${Y(x.v).toFixed(1)}" r="3.5" fill="var(--acc)" pointer-events="none"/>`).join('')}</svg>
+      <div class="h dim" style="font-size:11px"><span>${fechaL(pts[0].f)}</span><span>${fechaL(pts[pts.length-1].f)}</span></div></div>`;
+  };
+  const tray=evs.map((e,i)=>({x:somX(e.d),y:somY(e.d),color:i===evs.length-1?'var(--acc)':'var(--tx2)',r:i===evs.length-1?7:5,tip:fechaL(e.fecha)}));
+  const tit=`${evs.length} ${evs.length>1?'evaluaciones':'evaluación'}${ctl.length?` + ${ctl.length} ${ctl.length>1?'controles':'control'} de pliegues`:''} · ${fechaL(serie[0].fecha)} → ${fechaL(serie[serie.length-1].fecha)}`;
+  return `<div class="ph"><div><div class="eyebrow">Evolución</div><h3>${tit}</h3></div><span class="chip">▲ ▼ cambio entre la primera y la última${ctl.length?' · los controles de pliegues sólo suman Σ6 y tejido adiposo':''}</span></div>
+    <div class="grid"><div class="c8"><div class="evo evo4">${claves.map(carta).join('')}</div></div>
+    <div class="c4"><div class="eyebrow" style="margin-bottom:8px">Recorrido del somatotipo</div><div class="sc-box">${somatoTray(tray)}</div>
+      ${evs.length>1?`<div class="dim" style="font-size:12.5px;margin-top:8px">Distancia somatotípica (SAD) entre la primera y la última: <b style="color:var(--tx)">${nf(sad(evs[0].d,evs[evs.length-1].d),2)}</b></div>`:`<div class="dim" style="font-size:12.5px;margin-top:8px">El somatotipo necesita una ficha completa: con un control de pliegues no se recalcula.</div>`}</div></div>`;
+}
+function somatoTray(pts){
+  const svg=somatocarta([],{id:'scT',grupo:pts.map(p=>({...p,op:1}))});
+  // línea de recorrido
+  const w=420;let x0=-7.2,x1=7.2,y1=13.2,y0=-9.8;pts.forEach(p=>{x0=Math.min(x0,p.x-1.2);x1=Math.max(x1,p.x+1.2);y0=Math.min(y0,p.y-1.4);y1=Math.max(y1,p.y+1.6)});
+  const u=w/(x1-x0),X=x=>(x-x0)*u,Y=y=>(y1-y)*u/SQ3;
+  const d='M'+pts.map(p=>X(p.x).toFixed(1)+','+Y(p.y).toFixed(1)).join(' L');
+  return svg.replace('</svg>',`<path d="${d}" fill="none" stroke="var(--acc)" stroke-width="1.6" stroke-dasharray="4 4" opacity=".7"/></svg>`);
+}
+
+/* ---------- Lectura de la ficha (todo sale de sus números) ---------- */
+function lecturaSecciones(p,ev,pd){
+  const d=ev.d,cat=categoria(d);
+  const S=[];const sec=(k,c,t,res,html)=>S.push({k,c,t,res,html:`<h4><i style="background:${c}"></i>${t}</h4>${html}`});
+  // somatotipo
+  sec('soma','var(--meso)','Somatotipo',esc(cat.nom),`<p><b>${nf(d.endo,2)} – ${nf(d.meso,2)} – ${nf(d.ecto,2)}</b> (endo – meso – ecto): <b>${esc(cat.nom)}</b>. ${esc(cat.desc)}</p>
+    <p>Endomorfia ${nivelComp(d.endo)}, mesomorfia ${nivelComp(d.meso)} y ectomorfia ${nivelComp(d.ecto)}. En la somatocarta queda en X = ${nf(somX(d),2)}, Y = ${nf(somY(d),2)}.</p>`);
+  // adiposidad
+  const pl=GRUPOS.pliegues.vars.map(v=>[v[0],v[1],d[v[0]+'_z']]).filter(x=>esNum(x[2])).sort((a,b)=>b[2]-a[2]);
+  const mismos=PERS.filter(q=>q.sexo===p.sexo&&esNum(q.ev.d.s6)).map(q=>q.ev.d.s6).sort((a,b)=>a-b);
+  const regA=[['superior',d.ad_sup],['central',d.ad_cen],['inferior',d.ad_inf]].sort((a,b)=>b[1]-a[1]);
+  sec('adip','var(--endo)','Adiposidad',`Σ6 ${nf(d.s6,1)} mm · ${nf(pct(d,'mg'),1)} % grasa`,`<p>Σ6 pliegues <b>${nf(d.s6,1)} mm</b> (Σ8 ${nf(d.s8,1)} mm)${mismos.length>1?`: el ${ordinal(mismos.indexOf(d.s6)+1)} más bajo entre ${medidos(mismos.length,p.sexo)}`:''}. Es el mejor número para seguir la grasa subcutánea en el tiempo, porque no depende de ninguna ecuación.</p>
+    <p>Masa grasa (Durnin-Womersley): <b>${nf(d.mg,2)} kg</b>, el ${nf(pct(d,'mg'),1)} % de la masa; Z ${zf(d.mg_z)}, ${banda(d.mg_z)}.</p>
+    <p>El pliegue más alto respecto de la referencia es <b>${pl[0][1].toLowerCase()}</b> (Z ${zf(pl[0][2])}); el más bajo, <b>${pl[pl.length-1][1].toLowerCase()}</b> (Z ${zf(pl[pl.length-1][2])}). El tejido adiposo se concentra en la región <b>${regA[0][0]}</b> (${nf(regA[0][1],1)} %). Índice de distribución grasa ${nf(d.dist_grasa,2)}: ${d.dist_grasa<1?'acumula más grasa en el tronco que en las extremidades':'acumula más grasa en las extremidades que en el tronco'}.</p>`);
+  // músculo
+  const cor=GRUPOS.corregidos.vars.map(v=>[v[1],d[v[0]+'_z']]).filter(x=>esNum(x[1])).sort((a,b)=>b[1]-a[1]);
+  sec('musc','var(--ecto)','Músculo',`${nf(d.muscular,1)} kg · IAM ${nf(d.iam,2)}`,`<p>Tejido muscular (Lee): <b>${nf(d.muscular,2)} kg</b>, el ${nf(pct(d,'muscular'),1)} % de la masa; Z ${zf(d.muscular_z)}, ${banda(d.muscular_z)}.</p>
+    <p>Índice adiposo-muscular <b>${nf(d.iam,2)}</b> (${esc(d.iam_c)}): carga ${nf(d.iam,2)} kg de tejido adiposo por cada kg de músculo. Índice músculo/óseo <b>${nf(d.imo,2)}</b> (${esc(d.imo_c)}): ${nf(d.imo,2)} kg de músculo por cada kg de hueso.</p>
+    ${cor.length?`<p>Perímetros corregidos (músculo sin la grasa del pliegue): el más desarrollado es <b>${cor[0][0].toLowerCase()}</b> (Z ${zf(cor[0][1])})${cor.length>1?`; el menos, ${cor[cor.length-1][0].toLowerCase()} (Z ${zf(cor[cor.length-1][1])})`:''}.</p>`:''}`);
+  // estructura y proporciones
+  const dz=GRUPOS.diametros.vars.map(v=>d[v[0]+'_z']).filter(esNum),mz=media(dz);
+  sec('estr','var(--acc2)','Estructura y proporciones',esc(String(d.cormico_c||'').replace(/\s*\(.*\)/,'')),`<p>Diámetros óseos: Z promedio ${zf(mz)} (${banda(mz)}), o sea una estructura ${Math.abs(mz)<0.5?'de robustez media':mz>0?'más robusta':'más grácil'} que la referencia. Tejido óseo (Rocha) ${nf(d.oseo,2)} kg.</p>
+    <p>Índice córmico ${nf(d.cormico,2)}: ${esc(d.cormico_c)}. Manouvrier ${nf(d.manouvrier,0)}: ${esc(d.manouvrier_c)}. Envergadura relativa ${nf(d.env_rel,2)}: ${esc(d.env_rel_c)}.</p>`);
+  // salud
+  const sal=SALUD.slice(0,4).map(([k,l,dec])=>({l,v:d[k],dec,r:d[k+'_r'],i:d[k+'_i'],st:estadoSalud(d[k],d[k+'_r'],d[k+'_i'])}));
+  const fuera=sal.filter(s=>s.st&&s.st!=='ok');
+  sec('salud','var(--ok)','Salud',`${sal.length-fuera.length} de ${sal.length} en verde`,`<p><b>${sal.length-fuera.length} de ${sal.length}</b> índices en verde según la ficha.</p>${esNum(ev.edad)&&ev.edad<18?`<p><b>Tiene ${ev.edad} años:</b> los rangos de la ficha son de adultos. En menores de 18 el IMC se lee con las curvas de IMC para la edad (OMS), no con 18,5–24,9.</p>`:''}<ul>${sal.map(s=>`<li><span style="color:var(--${s.st||'tx3'})">●</span> ${s.l} ${nf(s.v,s.dec)} (rango ${esc(s.r||'—')}): ${esc(s.i||'')}.</li>`).join('')}</ul>`);
+  // desde la anterior
+  if(pd){const df=(k,dec,u)=>{const x=d[k]-pd[k];return `${ETQ[k]} ${x>0?'+':x<0?'−':''}${nf(Math.abs(x),dec)} ${u}`};
+    sec('evo','var(--acc)','Desde la evaluación anterior',`SAD ${nf(sad(pd,d),2)}`,`<p>${[df('masa',1,'kg'),df('s6',1,'mm'),df('muscular',2,'kg'),df('adiposo',2,'kg'),df('cintura',1,'cm')].join(' · ')}.</p><p>Distancia somatotípica (SAD) entre las dos: ${nf(sad(pd,d),2)}.</p>`)}
+  // control de calidad
+  const qc=[];
+  if(esNum(d.dif_brazo)&&d.dif_brazo<0)qc.push(`El brazo flexionado y contraído (${nf(d.brazo_flex,1)} cm) midió menos que el relajado (${nf(d.brazo_rel,1)} cm). Conviene repetir esa medida en la próxima evaluación.`);
+  if(esNum(d.pierna_per)&&esNum(d.muslo_per)&&d.pierna_per>=d.muslo_per)qc.push(`Error seguro: el perímetro de pierna (${nf(d.pierna_per,1)} cm) es mayor que el de muslo medio (${nf(d.muslo_per,1)} cm), algo anatómicamente imposible. Afecta la mesomorfia, el tejido muscular (Lee) y la distribución muscular.`);
+  if(esNum(d.humero)&&esNum(d.femur)&&d.humero>=d.femur)qc.push(`Error seguro: el diámetro de húmero (${nf(d.humero,1)} cm) es mayor que el de fémur (${nf(d.femur,1)} cm), algo anatómicamente imposible. Afecta la mesomorfia.`);
+  Object.values(GRUPOS).forEach(G=>G.vars.forEach(([k,l])=>{const z=d[k+'_z'];if(esNum(z)&&Math.abs(z)>=zRevisar(G.tipo))qc.push(`${l}: Z ${zf(z)}, un valor muy extremo para la referencia; vale la pena revisarlo.`)}));
+  (ev.avisos||[]).forEach(a=>qc.push('Control interno: '+a+'.'));
+  (ev.ausentes||[]).forEach(a=>qc.push(`La ficha no trae ${a.replace(/_z$/,'').replace('_',' ')}${a.endsWith('_z')?' (su Z)':''}.`));
+  if(qc.length)S.push({k:'qc',c:'var(--warn)',t:'Para revisar',res:`${qc.length} ${qc.length>1?'puntos':'punto'}`,html:`<h4><i style="background:var(--warn)"></i>Para revisar en la próxima medición</h4><ul>${qc.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`});
+  return S;
+}
+
+function enlazarPuntos(cont){
+  if(!cont)return;
+  $$('.pt-g',cont).forEach(g=>{if(!g.dataset.i&&g.dataset.clave&&PMAP[g.dataset.clave])g.onclick=()=>{tipOcultar();location.hash='#/p/'+g.dataset.clave}});
+}
 /* =====================================================================
    Antropo · app del celular (20 dic 2026, pedido de Ricky)
    Flujo: Nueva toma → ¿qué tomás? (seguimiento · perfil restringido · perfil completo) → ¿a quién? (elegir o agregar
@@ -1093,8 +1913,8 @@ function apConfirmar(html,si,fn){toast(html,{ms:0,acciones:[{t:'Cancelar',fn(){}
 function apRuta(){const h=decodeURIComponent(location.hash.replace(/^#\/?/,''));const [v,...r]=h.split('/');return {v:v||'inicio',r}}
 function apIr(h){if(location.hash===h)apMostrar();else location.hash=h}
 function apMostrar(){const {v,r}=apRuta(),m=$('#vista');
-  const fn={inicio:vInicio,nueva:vNueva,elegir:vElegir,toma:vToma,cliente:vCliente,alta:vAlta}[v]||vInicio;
-  m.innerHTML='';m.oninput=m.onkeydown=null;fn(r,m);$('#atras').hidden=(v==='inicio');scrollTo({top:0,behavior:'instant'});animar(m)}
+  const fn={inicio:vInicio,nueva:vNueva,elegir:vElegir,toma:vToma,cliente:vCliente,alta:vAlta,p:vP}[v]||vInicio;
+  m.innerHTML='';m.classList.remove('fcel');m.oninput=m.onkeydown=null;fn(r,m);$('#atras').hidden=(v==='inicio');scrollTo({top:0,behavior:'instant'});animar(m)}
 addEventListener('hashchange',apMostrar);
 $('#atras').onclick=()=>{if(history.length>1)history.back();else apIr('#/')};
 
@@ -1174,8 +1994,58 @@ function vAlta(r,m){const c=r[0]&&apCli(r[0]);
   $('#cf-ok',m).onclick=()=>{if(c){if(!apLeerForm(m,c))return;apGuardar();toast('Cliente guardado.',{ms:2500});apIr('#/cliente/'+c.id)}
     else{const n=apLeerForm(m,{id:apUid(),creado:Date.now()});if(!n)return;DB.clientes.push(n);apGuardar();apIr('#/cliente/'+n.id)}};
 }
-/* ---------- ficha del cliente ---------- */
+/* ---------- ficha del cliente: la MISMA del panel, adaptada al celular (20/12/2026) ----------
+   Ricky: «quiero que se vean las medidas de cada cliente, con su gráfico de tendencia, somatotipo, etc. o sea, lo mismo
+   que el panel de computadora pero en la app, optimizada y rediseñada para celular». El código de la ficha (vFicha y sus
+   bloques) lo copia armar.py de fuente/plantilla.html; acá se arman sus personas con el historial que el panel manda
+   por la sincronización privada (c.h) y se adapta la vista: sin navegación del panel, con «Nueva toma», las tomas del
+   teléfono en su pestaña y deslizar para pasar de pestaña. */
+function apPersonas(){const porF=(a,b)=>a.fecha<b.fecha?-1:a.fecha>b.fecha?1:0,ok=e=>e&&e.d&&e.fecha;
+  PERS=DB.clientes.filter(c=>c.pid&&Array.isArray(c.h)&&c.h.some(e=>ok(e)&&e.origen!=='manual')).map(c=>{
+    const evs=c.h.filter(e=>ok(e)&&e.origen!=='manual').sort(porF),ctl=c.h.filter(e=>ok(e)&&e.origen==='manual').sort(porF),u=evs[evs.length-1];
+    return {clave:c.pid,nombre:c.nombre,sexo:u.sexo||c.sexo||'M',edad:u.edad,evs,ev:u,ctl,cliente:!!c.gym,cid:c.id}})
+    .sort((a,b)=>norm(a.nombre).localeCompare(norm(b.nombre)));
+  PMAP=Object.fromEntries(PERS.map(p=>[p.clave,p]))}
+function apTieneFicha(c){if(!c||!c.pid)return false;apPersonas();return !!PMAP[c.pid]}
+function vP(r,m){const c=DB.clientes.find(x=>x.pid===r[0]);if(!c){apIr('#/');return}if(!apTieneFicha(c)){apIr('#/cliente/'+c.id);return}vFichaCel(c,r[1]||'',m)}
+function apTomasHtml(c){const ts=apTomasDe(c.id),serie=ts.filter(t=>apSuma(t,AP_SEIS)!=null).slice().reverse();
+  return `${serie.length>1?`<section class="panel"><div class="an-h"><h2>Σ 6 pliegues en el teléfono</h2><small>${serie.length} tomas</small></div><div class="ap-barras">${(()=>{const mx=Math.max(...serie.map(t=>apSuma(t,AP_SEIS)));return serie.map(t=>{const v=apSuma(t,AP_SEIS);return `<div><span>${esc(apFecha(t.fecha))}</span><i style="width:${(v/mx*100).toFixed(1)}%"></i><b>${apF(v)}</b></div>`}).join('')})()}</div></section>`:''}
+   <section class="panel"><div class="an-h"><h2>Tomas en el teléfono</h2><small>${ts.length}</small></div><div class="ap-lista">${ts.length?ts.map(t=>apFilaToma(t,false)).join(''):'<p class="dim ap-vacio">Todavía no tiene tomas en este teléfono.</p>'}</div>
+     <p class="dim ap-ayuda" style="margin-top:10px">Las tomas terminadas (6 pliegues completos) pasan solas al panel como control y aparecen en Progreso y Gráficos después de la próxima importación.</p></section>
+   <div class="an-acc"><a class="btn" href="#/alta/${esc(c.id)}">Editar datos</a><button class="btn" id="apBorrarCli" type="button">Borrar cliente</button></div>`}
+function apBorrarCliAtar(c,m){const b=$('#apBorrarCli',m);if(!b)return;const n=apTomasDe(c.id).length;
+  b.onclick=()=>apConfirmar(`<b>¿Borrar a ${esc(c.nombre)}?</b> Se borran también sus ${n} toma${n===1?'':'s'} de este teléfono.`,'Borrar',()=>{
+    DB.tomas=DB.tomas.filter(t=>t.cid!==c.id);DB.clientes=DB.clientes.filter(x=>x.id!==c.id);apGuardar();toast('Cliente borrado.',{ms:2500});apIr('#/')})}
+function vFichaCel(c,fecha,m){
+  vFicha([c.pid,fecha],m);
+  if(!$('#panes',m))return;
+  m.classList.add('fcel');m.style.setProperty('--toph',(($('header.top')||{}).offsetHeight||60)+'px');
+  /* lo que es del panel de la compu: volver a Personas, marca «Cliente», Comparar, anterior/siguiente, la Guía */
+  $$('.fh-id>a.ib, .fh-act .sw, .fh-act a[href^="#/comparar"], .fh-act>a.ib, a[href="#/guia"], #quitarEv',m).forEach(x=>(x.id==='quitarEv'?x.closest('.aviso'):x).remove());
+  if(c.gym)$('.fh .meta',m).insertAdjacentHTML('afterbegin','<span class="ap-tag fc-tag">Cliente</span>');
+  $('.fh',m).insertAdjacentHTML('afterend',`<button class="ap-grande fc-nueva" id="apNueva" type="button">${AP_ICO.mas}<span><b>Nueva toma</b><small>para ${esc(c.nombre.split(' ')[0])}</small></span></button>`);
+  $('#apNueva',m).onclick=()=>apIr('#/nueva/'+c.id);
+  /* pestaña «Tomas» con lo anotado en este teléfono */
+  const nav=$('#ftabs',m),n=$$('button',nav).length;
+  nav.insertAdjacentHTML('beforeend',`<button data-t="tomas" role="tab"><span class="kn">${n+1}</span>Tomas</button>`);
+  $('#panes',m).insertAdjacentHTML('beforeend',`<div class="pane fc-tomas" data-t="tomas" hidden>${apTomasHtml(c)}</div>`);
+  apBorrarCliAtar(c,m);
+  PEST=armarPestanas(nav,$('#panes',m),'antropo.fichatab','resumen');
+  /* la pestaña elegida queda a la vista en la tira, y se pasa de una a otra deslizando */
+  const centrar=()=>{const b=$('button.on',nav);if(b)nav.scrollTo({left:b.offsetLeft-nav.clientWidth/2+b.offsetWidth/2,behavior:'smooth'})};
+  $$('[data-ir]',m).forEach(b=>{const f=b.onclick;b.onclick=e=>{f&&f(e);centrar();nav.scrollIntoView({block:'start',behavior:'smooth'})}});
+  /* al cambiar de pestaña con la tira pegada arriba, la nueva empieza desde su principio */
+  const alPrincipio=()=>{const top=parseFloat(getComputedStyle(m).getPropertyValue('--toph'))||60,y=$('#panes',m).getBoundingClientRect().top+scrollY-top-nav.offsetHeight-14;
+    if(scrollY>y+1)scrollTo({top:y,behavior:'instant'})};
+  $$('button',nav).forEach(b=>b.addEventListener('click',()=>{alPrincipio();setTimeout(centrar,30)}));setTimeout(centrar,60);
+  let x0=null,y0=0,t0=0;const panes=$('#panes',m);
+  panes.addEventListener('touchstart',e=>{const t=e.target;if(e.touches.length!==1||t.closest('.scrollx,.gfcs,.gf-seg,.fechas,.tabs,.seg,input,textarea,svg.sc')){x0=null;return}
+    x0=e.touches[0].clientX;y0=e.touches[0].clientY;t0=Date.now()},{passive:true});
+  panes.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;
+    if(Math.abs(dx)>70&&Math.abs(dy)<Math.abs(dx)*.6&&Date.now()-t0<700){alPrincipio();PEST.sig(dx<0?1:-1);centrar()}},{passive:true});
+}
 function vCliente(r,m){const c=apCli(r[0]);if(!c){apIr('#/');return}
+  if(apTieneFicha(c)){vFichaCel(c,'',m);return}
   const ts=apTomasDe(c.id),e=apEdadC(c);
   const serie=ts.filter(t=>apSuma(t,AP_SEIS)!=null).slice().reverse();
   m.innerHTML=`<section class="hero ap-hero"><div class="rv"><div class="eyebrow">Cliente</div><h1>${esc(c.nombre)}</h1>
@@ -1271,6 +2141,7 @@ function apTraer(r){let nuevos=0;DB.hs=DB.hs||{};
       let c=DB.clientes.find(y=>y.pid===pid)||DB.clientes.find(y=>!y.pid&&norm(y.nombre)===norm(s.nombre));
       if(!c){c={id:apUid(),creado:Date.now(),nombre:s.nombre||'Sin nombre',nac:'',deporte:'',actividad:''};DB.clientes.push(c);nuevos++}
       Object.assign(c,{pid,nombre:s.nombre||c.nombre,gym:!!s.gym,edad:s.edad,ef:s.ef,u:apPanelU(s),nPanel:s.n||0});
+      if(Array.isArray(s.h))c.h=s.h;   /* historial del panel (fichas y controles) para la ficha */
       if(!c.sexo&&s.sexo)c.sexo=s.sexo;if(!c.deporte&&(s.deporte||s.dep))c.deporte=s.deporte||s.dep;if(!c.nac&&s.nac)c.nac=s.nac;if(!c.actividad&&s.actividad)c.actividad=s.actividad}
     else{if(DB.clientes.some(y=>y.id===s.sid||(s.idApp&&y.id===s.idApp)))return;
       if(DB.clientes.some(y=>norm(y.nombre)===norm(s.nombre)))return;
