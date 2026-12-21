@@ -2172,6 +2172,49 @@ function vToma(r,m){const t=apToma(r[0]);if(!t){apIr('#/');return}
     DB.tomas=DB.tomas.filter(x=>x.id!==t.id);apGuardar();toast('Toma borrada.',{ms:2500});apIr(c.id?'#/cliente/'+c.id:'#/')});
 }
 
+/* ---------- Gráficos: fechas y valores sin pisarse ni cortarse (21/12/2026) ----------
+   Ricky aprobó: «Sí, arreglalas» (en Gráficos, con muchas tomas las fechas de abajo se pisaban; además la última se
+   cortaba en el borde). El gráfico lo dibuja grafArea del panel; acá, después de dibujarlo, se rehacen las fechas:
+   cortas («14 dic», con el año sólo si las tomas abarcan más de uno), siempre la primera y la última, y las del medio
+   que entren sin pisarse. Los valores de arriba de los puntos, igual. Nada queda fuera del recuadro. Tocando un punto
+   se sigue viendo su fecha completa. */
+const apAncho=(()=>{let cx=null;return (t,px,peso)=>{cx=cx||document.createElement('canvas').getContext('2d');
+  cx.font=`${peso||400} ${px}px "Inter Tight",system-ui,sans-serif`;return cx.measureText(t).width}})();
+function apRaleo(L,izq,der,sep){ /* L: [{x,w}] en orden; siempre la primera y la última, y las del medio que entren */
+  L.forEach(o=>{o.x=Math.min(Math.max(o.x,izq+o.w/2),der-o.w/2)});
+  if(L.length<2)return L;
+  const pisa=(a,b)=>Math.abs(a.x-b.x)<(a.w+b.w)/2+sep,pri=L[0],ult=L[L.length-1];
+  if(pisa(pri,ult))return [ult];
+  const ok=[pri];L.slice(1,-1).forEach(o=>{if(!pisa(ok[ok.length-1],o)&&!pisa(o,ult))ok.push(o)});ok.push(ult);return ok}
+function apEje(svg){if(!svg||svg._eje)return;svg._eje=1;
+  const vb=(svg.getAttribute('viewBox')||'').trim().split(/\s+/).map(Number);if(vb.length<4||vb.some(isNaN))return;
+  const izq=vb[0]+2,der=vb[0]+vb[2]-2,gs=$$('g.gp',svg);if(!gs.length)return;
+  /* fechas: de cada punto (de su explicación al tocarlo), en un solo renglón abajo */
+  const puntos=gs.map(g=>{const c=$('circle',g),tip=(c&&c.getAttribute('data-tip'))||'',f=tip.split('|')[0].split(' · ')[0].trim();
+    return {g,c,x:c?+c.getAttribute('cx'):0,f}}).filter(o=>o.c&&/^\d{1,2} [a-z]{3} \d{4}$/.test(o.f));
+  const viejas=gs.map(g=>$$('text',g).find(t=>/^\d{1,2} [a-z]{3} \d{4}$/.test(t.textContent.trim()))).filter(Boolean);
+  const y=viejas.length?viejas[0].getAttribute('y'):String(vb[1]+vb[3]-16);
+  if(puntos.length){
+    const anios=new Set(puntos.map(o=>o.f.slice(-4))),corta=f=>{const [d,m,a]=f.split(' ');return anios.size>1?`${m} ’${a.slice(2)}`:`${d} ${m}`};
+    /* si hay años distintos y dos tomas caen en el mismo mes, va el día también */
+    const txt=puntos.map(o=>corta(o.f)),dup=txt.some((t,i)=>txt.indexOf(t)!==i);
+    const L=puntos.map((o,i)=>{const t=anios.size>1&&dup?o.f.replace(/ (\d{2})(\d{2})$/,' ’$2'):txt[i];return {x:o.x,w:apAncho(t,11),t,o}});
+    viejas.forEach(t=>t.remove());
+    apRaleo(L,izq,der,8).forEach(o=>{const t=document.createElementNS('http://www.w3.org/2000/svg','text');
+      t.setAttribute('x',o.x.toFixed(1));t.setAttribute('y',y);t.setAttribute('text-anchor','middle');t.setAttribute('font-size','11');t.setAttribute('fill','var(--tx3)');
+      t.setAttribute('class','ap-fecha');t.textContent=o.t;o.o.g.appendChild(t)})}
+  /* valores arriba de los puntos: los que se pisan se esconden (la última toma siempre se ve) */
+  const vals=gs.map(g=>$$('text',g).find(t=>t.getAttribute('font-size')==='13')).filter(Boolean);
+  if(vals.length){const L=vals.map(t=>({x:+t.getAttribute('x'),y:+t.getAttribute('y'),w:apAncho(t.textContent,13,650),el:t}));
+    L.forEach(o=>{o.x=Math.min(Math.max(o.x,-4+o.w/2),der-o.w/2);o.el.setAttribute('x',o.x.toFixed(1))}); /* -4: no pisar los números del eje izquierdo (terminan en -10) */
+    const pisa=(a,b)=>Math.abs(a.x-b.x)<(a.w+b.w)/2+4&&Math.abs(a.y-b.y)<15;
+    const ult=L[L.length-1],ok=[ult];
+    L.slice(0,-1).forEach(o=>{if(!ok.some(k=>pisa(k,o)))ok.push(o)});
+    L.forEach(o=>{o.el.style.display=ok.includes(o)?'':'none'})}
+}
+function apEjes(root){$$('.gfx-g svg',root||document).forEach(apEje)}
+new MutationObserver(ms=>{if(ms.some(m=>m.addedNodes.length))apEjes($('#vista'))}).observe($('#vista'),{childList:true,subtree:true});
+
 /* ---------- sincronización privada con el panel (20/12/2026) ----------
    Ricky: «que no quede publico nada, todo sea privado, y al agregar un cliente ya sea en el panel o en la app, lo mismo».
    La app habla sólo con un Apps Script de SU cuenta de Google, que guarda todo en SU Drive (antropo-sync.json).
