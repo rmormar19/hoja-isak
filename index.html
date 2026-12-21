@@ -951,6 +951,26 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 .fcel .hoy-l small{font-size:12.5px;color:var(--tx3)}.fcel .hoy-l small.bien{color:var(--ok)}.fcel .hoy-l small.mal{color:var(--warn)}
 .fcel .hoy-v{margin-left:auto;font-size:34px;font-weight:300;letter-spacing:-.02em;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums}
 .fcel .hoy-v small{font-size:13px;color:var(--tx3);margin-left:3px;font-weight:400;letter-spacing:0}
+.fcel .hoy-it{border-top:1px solid var(--line)}.fcel .hoy-it .hoy-f{border-top:0}
+.fcel .hoy-num{display:inline-block;min-width:2ch;text-align:right}
+.fcel .hoy-ch{flex:none;width:9px;height:9px;margin:0 2px 0 4px;border-right:1.6px solid var(--tx3);border-bottom:1.6px solid var(--tx3);transform:translateY(-3px) rotate(45deg);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.fcel .hoy-it.on .hoy-ch{transform:translateY(2px) rotate(-135deg)}
+.fcel .hoy-g{display:grid;grid-template-rows:0fr;transition:grid-template-rows .34s cubic-bezier(.2,.8,.2,1)}
+.fcel .hoy-it.on .hoy-g{grid-template-rows:1fr}
+.fcel .hoy-gi{overflow:hidden;min-height:0;opacity:0;transform:translateY(-6px);transition:opacity .25s,transform .34s cubic-bezier(.2,.8,.2,1)}
+.fcel .hoy-it.on .hoy-gi{opacity:1;transform:none;padding-bottom:12px}
+.fcel .hoy-svg{display:block;width:100%;height:auto;overflow:visible}
+.fcel .hg-base{stroke:var(--line);stroke-width:1}
+.fcel .hg-lin{fill:none;stroke:var(--acc);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:stroke-dashoffset .9s cubic-bezier(.45,.05,.3,1)}
+.fcel .hg-area{opacity:0;transition:opacity .6s .35s}
+.fcel .hg-p{fill:var(--bg,#0b0d10);stroke:var(--acc);stroke-width:2;opacity:0;transform:scale(0);transform-box:fill-box;transform-origin:center;transition:opacity .2s,transform .35s cubic-bezier(.3,1.6,.5,1);transition-delay:calc(var(--i)*.75s + .08s)}
+.fcel .hg-p.hg-ult{fill:var(--acc)}
+.fcel .hg-v{fill:var(--tx);font-size:13px;font-weight:600;opacity:0;transform:translateY(4px);transition:opacity .3s .75s,transform .3s .75s}
+.fcel .hg-f{fill:var(--tx3);font-size:11px}
+.fcel .hg-ya .hg-area{opacity:1}.fcel .hg-ya .hg-p{opacity:1;transform:none}.fcel .hg-ya .hg-v{opacity:1;transform:none}
+.fcel .hoy-g1{margin:0 0 4px;font-size:13.5px;color:var(--tx3)}
+.fcel .hoy-mas{display:block;margin:8px 0 0 auto;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--tx2);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.fcel .hoy-g,.fcel .hoy-gi,.fcel .hoy-ch,.fcel .hg-lin,.fcel .hg-area,.fcel .hg-p,.fcel .hg-v{transition:none}}
 .fcel .hoy-ir{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px;margin-top:6px}
 .fcel .hoy-ir button{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1px solid var(--line);border-radius:13px;background:var(--card2,var(--card));color:inherit;font:inherit;text-align:left;cursor:pointer}
 .fcel .hoy-ir small{font-size:11px;color:var(--tx3);text-transform:uppercase;letter-spacing:.1em}.fcel .hoy-ir b{font-size:14.5px;font-weight:600}
@@ -2231,7 +2251,9 @@ function apHoyHtml(c,fecha,m){const p=PMAP[c.pid];if(!p)return '';
     const z=pts[pts.length-1],a=pts[pts.length-2],df=a?z.v-a.v:0,chico=Math.abs(df)<Math.pow(10,-dec)/2;
     const tono=!a||chico||!bueno?'':df*bueno>0?'bien':'mal';
     const cambio=!a?'primera medida':chico?`igual que el ${corta(a.f)}`:`${df>0?'▲ +':'▼ −'}${nf(Math.abs(df),dec)} ${u} desde el ${corta(a.f)}`;
-    return `<button class="hoy-f" type="button" data-va="progreso" data-k="${k}"><span class="hoy-l"><b>${t}</b><small class="${tono}">${cambio}</small></span><span class="hoy-v">${nf(z.v,dec)}<small>${u}</small></span></button>`}).join('');
+    const datos=esc(JSON.stringify({p:pts.map(x=>[x.f,x.v]),dec,u}));
+    return `<div class="hoy-it"><button class="hoy-f" type="button" data-hk="${k}" aria-expanded="false"><span class="hoy-l"><b>${t}</b><small class="${tono}">${cambio}</small></span><span class="hoy-v"><span class="hoy-num" data-v="${z.v}" data-dec="${dec}">${nf(z.v,dec)}</span><small>${u}</small></span><i class="hoy-ch" aria-hidden="true"></i></button>
+      <div class="hoy-g" data-g="${datos}"><div class="hoy-gi"></div></div></div>`}).join('');
   const frase=(($('#pProg .ph h3',m)||{}).textContent||'').trim();
   const soma=((($('#pSomaR h3',m)||$('#pSoma h3',m))||{}).textContent||'').trim();
   const nom=esc(c.nombre.split(' ')[0]);
@@ -2240,6 +2262,42 @@ function apHoyHtml(c,fecha,m){const p=PMAP[c.pid];if(!p)return '';
     <div class="hoy-n">${filas}</div>
     <div class="hoy-ir">${soma?`<button type="button" data-va="cuerpo"><small>Somatotipo</small><b>${esc(soma)}</b></button>`:''}${$('#pProg',m)?'<button type="button" data-va="progreso"><small>Progreso</small><b>Ver cómo cambió</b></button>':''}</div>
   </section>`}
+/* Hoy con movimiento (21/12/2026, Ricky): los números suben desde cero y cada uno despliega su gráfico */
+const AP_QUIETO=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+function apContar(raiz){$$('.hoy-num',raiz).forEach((el,i)=>{const v=+el.dataset.v,dec=+el.dataset.dec;
+  if(!isFinite(v)||AP_QUIETO()){el.textContent=nf(v,dec);return}
+  if(el._raf)cancelAnimationFrame(el._raf);const dur=750,ini=performance.now()+i*70;el.textContent=nf(0,dec);
+  const paso=t=>{const x=Math.min(1,Math.max(0,(t-ini)/dur)),e=1-Math.pow(1-x,3);el.textContent=nf(v*e,dec);if(x<1)el._raf=requestAnimationFrame(paso);else el._raf=0};
+  el._raf=requestAnimationFrame(paso)})}
+function apGraf(caja){const {p,dec,u}=JSON.parse(caja.dataset.g),gi=$('.hoy-gi',caja),W=Math.max(220,gi.clientWidth||300),H=128;
+  if(p.length<2){gi.innerHTML='<p class="hoy-g1">Es la primera medida: con la próxima vas a ver cómo cambia.</p>';return}
+  const L=8,R=8,T=10,B=24,vs=p.map(x=>x[1]),mn=Math.min(...vs),mx=Math.max(...vs),pad=(mx-mn||Math.abs(mx)*.05||1)*.18,y0=mn-pad,y1=mx+pad;
+  const t0=Date.parse(p[0][0]),t1=Date.parse(p[p.length-1][0]),X=f=>L+(t1>t0?(Date.parse(f)-t0)/(t1-t0):.5)*(W-L-R),Y=v=>T+(1-(v-y0)/(y1-y0))*(H-T-B);
+  const pt=p.map(([f,v])=>[X(f),Y(v)]),d=pt.map((q,i)=>(i?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1)).join(''),z=pt[pt.length-1];
+  const area=d+`L${z[0].toFixed(1)} ${H-B}L${pt[0][0].toFixed(1)} ${H-B}Z`,id='hg'+Math.random().toString(36).slice(2,7);
+  const corta=f=>fechaL(f).replace(/ \d{4}$/,'');
+  gi.innerHTML=`<svg class="hoy-svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Evolución: de ${nf(vs[0],dec)} a ${nf(vs[vs.length-1],dec)} ${u}">
+   <defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--acc)" stop-opacity=".32"/><stop offset="1" stop-color="var(--acc)" stop-opacity="0"/></linearGradient></defs>
+   <line class="hg-base" x1="${L}" x2="${W-R}" y1="${H-B}" y2="${H-B}"/>
+   <path class="hg-area" d="${area}" fill="url(#${id})"/><path class="hg-lin" d="${d}"/>
+   ${pt.map((q,i)=>`<circle class="hg-p${i===pt.length-1?' hg-ult':''}" cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="${i===pt.length-1?5:3.2}" style="--i:${(i/(pt.length-1)).toFixed(3)}"/>`).join('')}
+   <text class="hg-f" x="${L}" y="${H-6}">${esc(corta(p[0][0]))}</text><text class="hg-f" x="${W-R}" y="${H-6}" text-anchor="end">${esc(corta(p[p.length-1][0]))}</text></svg>
+   ${$('#pGraf')?'<button class="hoy-mas" type="button" data-irk="1">Ver el gráfico completo →</button>':''}`;
+  const lin=$('.hg-lin',gi),len=lin.getTotalLength?lin.getTotalLength():600;
+  if(AP_QUIETO()){gi.classList.add('hg-ya');return}
+  lin.style.strokeDasharray=len;lin.style.strokeDashoffset=len;gi.getBoundingClientRect();
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{gi.classList.add('hg-ya');lin.style.strokeDashoffset=0}))}
+function apHoyAtar(c,hoy,m,irProg){
+  const its=$$('.hoy-it',hoy);
+  its.forEach(it=>{const b=$('.hoy-f',it),g=$('.hoy-g',it);
+    b.onclick=()=>{const abrir=!it.classList.contains('on');
+      its.forEach(o=>{if(o!==it&&o.classList.contains('on')){o.classList.remove('on');$('.hoy-f',o).setAttribute('aria-expanded','false')}});
+      it.classList.toggle('on',abrir);b.setAttribute('aria-expanded',abrir);
+      if(abrir){$('.hoy-gi',g).classList.remove('hg-ya');apGraf(g);const mas=$('.hoy-mas',g);if(mas)mas.onclick=()=>irProg(b.dataset.hk);
+        setTimeout(()=>{const r=it.getBoundingClientRect();if(r.bottom>innerHeight-10)scrollBy({top:r.bottom-innerHeight+20,behavior:AP_QUIETO()?'instant':'smooth'})},260)}}});
+  /* cada vez que se entra a Hoy, los números suben desde cero */
+  let antes=hoy.hidden;new MutationObserver(()=>{if(antes&&!hoy.hidden)apContar(hoy);antes=hoy.hidden}).observe(hoy,{attributes:true,attributeFilter:['hidden']});
+  if(!hoy.hidden)apContar(hoy)}
 /* tocar un número de Hoy abre su gráfico en Progreso */
 function apVerMedida(c,k,m){const p=PMAP[c.pid];if(!p||!$('#pGraf',m))return;const G=GRAF_G.find(g=>g[2].some(([kk])=>kk===k));if(!G)return;
   grafGrupo(p.clave,G[0]);grafVer(p.clave,k);const x=$('#pGraf',m);setTimeout(()=>x&&x.scrollIntoView({block:'start',behavior:'smooth'}),60)}
@@ -2306,6 +2364,7 @@ function vFichaCel(c,fecha,m){
   const centrar=()=>{const b=$('button.on',nav);if(b)nav.scrollTo({left:b.offsetLeft-nav.clientWidth/2+b.offsetWidth/2,behavior:'smooth'})};
   $$('[data-ir]',m).forEach(b=>{const f=b.onclick;b.onclick=e=>{f&&f(e);centrar();const dst=apAbrirDe(b,m);(dst||nav).scrollIntoView({block:'start',behavior:'smooth'})}});
   $$('[data-va]',m).forEach(b=>b.onclick=()=>{PEST.ir(b.dataset.va);centrar();alPrincipio();if(b.dataset.k)apVerMedida(c,b.dataset.k,m)});
+  {const hp=$('.pane[data-t="hoy"]',m);if(hp)apHoyAtar(c,hp,m,k=>{PEST.ir('progreso');centrar();alPrincipio();apVerMedida(c,k,m)})}
   /* al cambiar de pestaña con la tira pegada arriba, la nueva empieza desde su principio */
   const alPrincipio=()=>{const top=parseFloat(getComputedStyle(m).getPropertyValue('--toph'))||60,y=$('#panes',m).getBoundingClientRect().top+scrollY-top-nav.offsetHeight-14;
     if(scrollY>y+1)scrollTo({top:y,behavior:'instant'})};
