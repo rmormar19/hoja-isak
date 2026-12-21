@@ -584,13 +584,22 @@ main{padding-top:14px;padding-bottom:24px}
 .gfw{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:18px;align-items:start}
 .gfx{padding:16px 18px 14px;border-radius:18px;border:1px solid color-mix(in oklab,var(--acc) 30%,var(--line));background:linear-gradient(180deg,color-mix(in oklab,var(--acc) 7%,var(--card)),var(--card))}
 .gfx-h{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
-.gfx-big{display:flex;align-items:baseline;gap:7px;margin:6px 0 6px;line-height:.95}
+.gfx-h h3{font-size:19px;font-weight:600;letter-spacing:-.01em}.gfx-pr{margin:3px 0 0;font-size:13.5px;color:var(--tx3)}.gfx-pr b{color:var(--tx);font-weight:600}
+.gfx-chip{flex:0 0 auto;padding:5px 11px;border-radius:999px;font-size:13px;font-weight:650;border:1px solid currentColor;background:color-mix(in oklab,currentColor 10%,transparent);white-space:nowrap}
+.gfx-chip.bien{color:var(--ok)}.gfx-chip.mal{color:var(--warn)}.gfx-chip.neutro{color:var(--tx2)}
+.gfx-s{font-size:13px;color:var(--tx3)}
+.gfx-g .gp{cursor:pointer}.gfx-g .gp.sel circle{r:7.5px}.gfx-g svg:focus-visible{outline:2px solid var(--acc);outline-offset:6px;border-radius:8px}
+.gfx-g .halo{stroke-width:9!important;opacity:.18;filter:blur(5px)}
+.gfc-no{border-style:dashed;opacity:.5;cursor:default}.gfc-no:hover{transform:none}
+.gfc-a{font-size:11.5px!important;color:var(--tx3);margin-right:2px}
+.gfc-c{font-size:11.5px;font-weight:600;color:var(--tx3);margin-top:1px}.gfc-c.bien{color:var(--ok)}.gfc-c.mal{color:var(--warn)}.gfc-c.neutro{color:var(--tx2)}
+.gfx-big{display:flex;align-items:baseline;gap:7px;margin:10px 0 4px;line-height:.95}
 .gfx-big span{font-size:62px;font-weight:650;letter-spacing:-.05em;font-variant-numeric:tabular-nums}.gfx-big small{font-size:18px;color:var(--tx3)}
 .gfx-d{font-weight:650;font-size:14.5px}.gfx-d span{font-weight:400;color:var(--tx3)}
 .gfx-d.bien,.gfc-v em.bien{color:var(--ok)}.gfx-d.mal,.gfc-v em.mal{color:var(--warn)}.gfx-d.neutro,.gfc-v em.neutro{color:var(--tx2)}
 .gfx-k{display:grid;grid-template-columns:repeat(2,minmax(64px,auto));gap:8px 18px;margin:4px 0 0;text-align:right}
 .gfx-k dt{font-size:10.5px;color:var(--tx3)}.gfx-k dd{margin:1px 0 0;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
-.gfx-g svg{width:100%;height:auto;max-height:clamp(150px,calc(100vh - 560px),330px);display:block;overflow:visible;margin-top:6px}
+.gfx-g svg{width:100%;height:auto;max-height:clamp(140px,calc(100vh - 578px),330px);display:block;overflow:visible;margin-top:6px}
 .gfx-g .ln{fill:none;stroke:var(--acc);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:trazo 1.3s var(--expo) .15s forwards}
 .gfx-g .ar{opacity:0;animation:gfAparece .9s ease .45s forwards}
 .gfx-g .gp{opacity:0;animation:gfAparece .45s ease forwards;animation-delay:calc(.25s + var(--i)*.08s)}
@@ -1642,32 +1651,35 @@ function bloqueCtl(p,ev){
 /* ---------- Gráficos: la historia de cada medida (pedido de Ricky, 20 dic 2026) ----------
    Todas las fichas y controles de la persona. El Σ6 va grande, con la franja del error de medición (7,5 %) alrededor
    de la primera medida: si el punto sale de la franja, el cambio es real. Con una sola medida se ve el punto y el aviso. */
-const GRAF_G=[['pl','Pliegues',[['s6','Σ6 pliegues'],['triceps','Tríceps'],['subescapular','Subescapular'],['supraespinal','Supraespinal'],['abdominal','Abdominal'],['muslo_pl','Muslo frontal'],['pierna_pl','Pierna medial'],['biceps','Bíceps'],['cresta','Cresta ilíaca']],'mm'],
+const GRAF_G=[['pl','Pliegues',[['s6','Suma de 6 pliegues'],['triceps','Tríceps'],['subescapular','Subescapular'],['supraespinal','Supraespinal'],['abdominal','Abdominal'],['muslo_pl','Muslo frontal'],['pierna_pl','Pierna medial'],['biceps','Bíceps'],['cresta','Cresta ilíaca']],'mm'],
   ['pe','Perímetros',[['brazo_rel','Brazo relajado'],['brazo_flex','Brazo flexionado'],['cintura','Cintura'],['caderas','Caderas'],['muslo_per','Muslo medio'],['pierna_per','Pantorrilla']],'cm'],
-  ['co','Peso y composición',[['masa','Peso','kg'],['pmg','% de grasa','%'],['muscular','Tejido muscular','kg'],['adiposo','Tejido adiposo','kg'],['imc','IMC','kg/m²'],['ict','Cintura / talla','']],'']];
-// hacia dónde es bueno el cambio (−1 bajar, +1 subir, 0 neutro) y error de medición (%) para la franja
-const GRAF_BUENO={s6:-1,triceps:-1,subescapular:-1,supraespinal:-1,abdominal:-1,muslo_pl:-1,pierna_pl:-1,biceps:-1,cresta:-1,pmg:-1,adiposo:-1,cintura:-1,ict:-1,muscular:1};
+  ['di','Diámetros',[['humero','Húmero'],['biestiloideo','Biestiloideo'],['femur','Fémur']],'cm'],
+  ['co','Masa y composición',[['masa','Masa corporal','kg'],['pmg','% de grasa','%'],['muscular','Tejido muscular','kg'],['adiposo','Tejido adiposo','kg'],['imc','IMC','kg/m²'],['ict','Cintura / talla','']],'']];
+// hacia dónde es bueno el cambio (−1 bajar, +1 subir, 0 sin juicio: peso, talla, diámetros), como Mi panel
+const GRAF_BUENO={s6:-1,triceps:-1,subescapular:-1,supraespinal:-1,abdominal:-1,muslo_pl:-1,pierna_pl:-1,biceps:-1,cresta:-1,pmg:-1,adiposo:-1,cintura:-1,caderas:-1,ict:-1,
+  muscular:1,brazo_rel:1,brazo_flex:1,muslo_per:1,pierna_per:1};
 const grafETM=(g,k)=>g==='pl'?ETM_PL:g==='pe'||k==='masa'?1:null;
 let GRAF_SEL=LS.get('antropo.graf',{g:'pl',k:'s6'});
 function grafSerie(p,k){return p.evs.concat(p.ctl).filter(e=>e&&e.d).map(e=>({f:e.fecha,v:val(e.d,k),c:e.origen==='manual'})).filter(x=>esNum(x.v)).sort((a,b)=>a.f<b.f?-1:a.f>b.f?1:0)}
 // área con degradé: grande (eje, valores y fechas) o mini (tarjeta)
 function grafArea(pts,{W=640,H=190,banda=null,dec=1,u='',etq='',id='ga',mini=false}={}){
+  const C=u==='mm'?'var(--acc2)':'var(--acc)';
   if(mini){W=120;H=34}else if(innerWidth<620){W=330;H=150}
   const vs=pts.map(x=>x.v);let mn=Math.min(...vs),mx=Math.max(...vs);if(banda){mn=Math.min(mn,banda[0]);mx=Math.max(mx,banda[1])}
-  const pad=(mx-mn)*(mini?.12:.22)||Math.abs(mx)*.04||1,lo=mn-pad,hi=mx+pad;
+  const rg=(mx-mn)||Math.abs(mx)*.08||1,lo=Math.max(0,mn-rg*(mini?.12:.14)),hi=mx+rg*(mini?.12:.32);
   const t=pts.map(x=>new Date(x.f+'T12:00').getTime()),t0=t[0],t1=t[t.length-1];
   const X=i=>pts.length===1?W/2:(t1===t0?i/(pts.length-1):(t[i]-t0)/(t1-t0))*W,Y=v=>H-((v-lo)/(hi-lo))*H;
   const d=pts.map((x,i)=>`${i?'L':'M'}${X(i).toFixed(1)},${Y(x.v).toFixed(1)}`).join(' ');
   const area=pts.length>1?`${d} L${X(pts.length-1).toFixed(1)},${H} L${X(0).toFixed(1)},${H} Z`:'';
-  const grad=`<defs><linearGradient id="${id}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="var(--acc)" stop-opacity="${mini?.32:.38}"/><stop offset="1" stop-color="var(--acc)" stop-opacity="0"/></linearGradient></defs>`;
-  if(mini)return `<svg viewBox="-3 -3 ${W+6} ${H+6}" preserveAspectRatio="none" aria-hidden="true">${grad}${area?`<path d="${area}" fill="url(#${id})"/><path class="lnc" d="${d}" vector-effect="non-scaling-stroke"/>`:''}<circle cx="${X(pts.length-1).toFixed(1)}" cy="${Y(pts[pts.length-1].v).toFixed(1)}" r="3" fill="var(--acc)"/></svg>`;
+  const grad=`<defs><linearGradient id="${id}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${C}" stop-opacity="${mini?.3:.3}"/><stop offset="1" stop-color="${C}" stop-opacity="0"/></linearGradient></defs>`;
+  if(mini)return `<svg viewBox="-3 -3 ${W+6} ${H+6}" preserveAspectRatio="none" aria-hidden="true">${grad}${area?`<path d="${area}" fill="url(#${id})"/><path class="lnc" d="${d}" style="stroke:${C}" vector-effect="non-scaling-stroke"/>`:''}<circle cx="${X(pts.length-1).toFixed(1)}" cy="${Y(pts[pts.length-1].v).toFixed(1)}" r="3" fill="${C}"/></svg>`;
   const lin=[.15,.5,.85].map(f=>lo+(hi-lo)*f);
   const muchas=pts.length>8;
-  return `<svg viewBox="-46 -30 ${W+70} ${H+56}" preserveAspectRatio="xMidYMid meet">${grad}
+  return `<svg viewBox="-46 -30 ${W+70} ${H+56}" preserveAspectRatio="xMidYMid meet" tabindex="0" aria-label="Gráfico de ${esc(etq)}: flechas para recorrer las tomas" onkeydown="grafTecla(event)">${grad}
     ${lin.map(v=>`<line x1="0" x2="${W}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" stroke="var(--line)" vector-effect="non-scaling-stroke"/><text x="-10" y="${(Y(v)+4).toFixed(1)}" text-anchor="end" font-size="11" fill="var(--tx3)">${nf(v,dec)}</text>`).join('')}
     ${banda?`<rect x="0" width="${W}" y="${Y(banda[1]).toFixed(1)}" height="${Math.max(0,Y(banda[0])-Y(banda[1])).toFixed(1)}" fill="var(--tx)" fill-opacity=".05" rx="5"/><text x="${W}" y="${(Y(banda[1])-5).toFixed(1)}" text-anchor="end" font-size="10.5" fill="var(--tx3)">error de medición</text>`:''}
-    ${area?`<path class="ar" d="${area}" fill="url(#${id})"/><path class="ln" d="${d}" pathLength="1" vector-effect="non-scaling-stroke"/>`:''}
-    ${pts.map((x,i)=>{const ult=i===pts.length-1,ver=!muchas||ult||i===0;return `<g class="gp" style="--i:${i}"><circle cx="${X(i).toFixed(1)}" cy="${Y(x.v).toFixed(1)}" r="${ult?6.5:5}" fill="${ult?'var(--acc)':'var(--card)'}" stroke="var(--acc)" stroke-width="2.2" vector-effect="non-scaling-stroke"${dt(`${etq} · ${fechaL(x.f)}`,`${nf(x.v,dec)} ${u}${x.c?' (control de seguimiento)':''}`)}/>${ver?`<text x="${X(i).toFixed(1)}" y="${(Y(x.v)-13).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="650" fill="var(--tx)">${nf(x.v,dec)}</text>`:''}${ver||pts.length<=6?`<text x="${X(i).toFixed(1)}" y="${H+20}" text-anchor="middle" font-size="11" fill="var(--tx3)">${fechaL(x.f)}</text>`:''}</g>`}).join('')}
+    ${area?`<path class="ar" d="${area}" fill="url(#${id})"/><path class="ln halo" d="${d}" pathLength="1" style="stroke:${C}" vector-effect="non-scaling-stroke"/><path class="ln" d="${d}" pathLength="1" style="stroke:${C}" vector-effect="non-scaling-stroke"/>`:''}
+    ${pts.map((x,i)=>{const ult=i===pts.length-1,ver=!muchas||ult||i===0;const ant=pts[i-1],dd=ant?x.v-ant.v:0;return `<g class="gp${ult?' sel':''}" style="--i:${i}" data-i="${i}" onclick="grafPunto(${i})"><circle cx="${X(i).toFixed(1)}" cy="${Y(x.v).toFixed(1)}" r="${ult?6.5:5}" fill="${ult?C:'var(--card)'}" stroke="${C}" stroke-width="2.2" vector-effect="non-scaling-stroke"${dt(`${fechaL(x.f)}${x.c?' · control':''}`,`<b>${nf(x.v,dec)} ${u}</b> · ${ant?`${dd>0?'▲ +':dd<0?'▼ −':'= '}${nf(Math.abs(dd),dec)} ${u} vs. ${fechaL(ant.f)}`:'la primera toma'}`)}/>${ver?`<text x="${X(i).toFixed(1)}" y="${(Y(x.v)-13).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="650" fill="var(--tx)">${nf(x.v,dec)}</text>`:''}${ver||pts.length<=6?`<text x="${X(i).toFixed(1)}" y="${H+20}" text-anchor="middle" font-size="11" fill="var(--tx3)">${fechaL(x.f)}</text>`:''}</g>`}).join('')}
   </svg>`}
 function grafLinea(pts,{W=220,H=70,banda=null,dec=1,u='',etq='',grande=false}={}){
   const vs=pts.map(x=>x.v);let mn=Math.min(...vs),mx=Math.max(...vs);if(banda){mn=Math.min(mn,banda[0]);mx=Math.max(mx,banda[1])}
@@ -1688,27 +1700,40 @@ function grafElegir(p){ // la medida elegida, o la primera con datos del grupo
   if(!G[2].some(([k])=>grafSerie(p,k).length))G=GRAF_G.find(g=>g[2].some(([k])=>grafSerie(p,k).length))||G;
   let it=G[2].find(([k])=>k===GRAF_SEL.k&&grafSerie(p,k).length)||G[2].find(([k])=>grafSerie(p,k).length)||G[2][0];
   return {G,it}}
+const grafMes=f=>fechaL(f).replace(/^\d+ /,'').replace(/ \d{4}$/,'');
+function grafSigno(df,dec,u){return `${df>0?'+':df<0?'−':'±'}${nf(Math.abs(df),dec)}${u?' '+u:''}`}
+let GRAF_CUR=null;
 function grafDest(p,G,[k,l,uu]){
   const pts=grafSerie(p,k),u=uu||G[3]||UNI[k]||'',dec=DEC[k]??1;
   if(!pts.length)return `<div class="vacio">Todavía no hay medidas de ${esc(l.toLowerCase())}.</div>`;
   const a=pts[0],z=pts[pts.length-1],df=z.v-a.v,e=grafETM(G[0],k),lim=e!=null?Math.abs(a.v)*e/100:null,real=lim!=null?Math.abs(df)>lim:null;
   const deriv=k==='pmg'||k==='adiposo',s6=grafSerie(p,'s6'),r6=s6.length>1?Math.abs(s6[s6.length-1].v-s6[0].v)>s6[0].v*ETM_PL/100:null;
-  const tono=grafTono(k,df,deriv?r6:real),vs=pts.map(x=>x.v);
-  return `<div class="gfx-h"><div class="gfx-t"><div class="eyebrow">${esc(l)}${G[0]==='pl'&&k==='s6'?' · seguimiento':''}</div>
-      <div class="gfx-big"><span>${nf(z.v,dec)}</span><small>${u}</small></div>
-      ${pts.length>1?`<div class="gfx-d ${tono}">${df>0?'▲':df<0?'▼':'='} ${nf(Math.abs(df),dec)}${u?' '+u:''}<span> desde el ${fechaL(a.f)}</span></div>`:`<div class="gfx-d neutro"><span>Medido el ${fechaL(z.f)}</span></div>`}</div>
-    <dl class="gfx-k"><div><dt>Primera</dt><dd>${nf(a.v,dec)}</dd></div><div><dt>Mínimo</dt><dd>${nf(Math.min(...vs),dec)}</dd></div><div><dt>Máximo</dt><dd>${nf(Math.max(...vs),dec)}</dd></div><div><dt>Medidas</dt><dd>${pts.length}</dd></div></dl></div>
-    <div class="gfx-g">${grafArea(pts,{banda:lim!=null&&pts.length>1?[a.v-lim,a.v+lim]:null,dec,u,etq:l,id:'gx-'+k})}</div>
-    <p class="gfx-p">${pts.length<2?`Una sola medida. Con el próximo control se dibuja la línea${lim!=null?' y la franja gris dice si el cambio es real':''}.`
-      :lim!=null?(real?`<b>Cambio real:</b> sale de la franja del error de medición (±${nf(lim,dec)} ${u}).`:`Todavía <b>dentro del error de medición</b> (±${nf(lim,dec)} ${u}): hay que esperar al próximo control.`)
-      :deriv?`Sale de los pliegues: ${r6===true?'la Σ6 muestra un <b>cambio real</b>.':r6===false?'la Σ6 todavía está <b>dentro del error</b>, así que este cambio tampoco es seguro.':'sigue a la Σ6.'}`
-      :'Calculado a partir de las medidas de cada ficha.'}</p>`}
+  const tono=grafTono(k,df,deriv?r6:real);
+  GRAF_CUR={pts,dec,u,i:pts.length-1};
+  return `<div class="gfx-h"><div class="gfx-t"><h3>${esc(l)}</h3>
+      ${pts.length>1?`<p class="gfx-pr">Primera toma (${grafMes(a.f)}): ${nf(a.v,dec)} → <b>${nf(z.v,dec)} ${u}</b> hoy</p>`:''}</div>
+      ${pts.length>1?`<span class="gfx-chip ${tono}">${grafSigno(df,dec,u)} desde ${grafMes(a.f)}</span>`:''}</div>
+    <div class="gfx-big"><span id="gfxN">${nf(z.v,dec)}</span><small>${u}</small></div>
+    <div class="gfx-s" id="gfxS">${pts.length>1?`Última toma · ${fechaL(z.f)}`:`${fechaL(z.f)} · la primera`}</div>
+    ${pts.length>1?`<div class="gfx-g">${grafArea(pts,{banda:lim!=null?[a.v-lim,a.v+lim]:null,dec,u,etq:l,id:'gx-'+k})}</div>
+      <p class="gfx-p"><span class="dim">Tocá un punto del gráfico para ver cada toma.</span> ${lim!=null?(real?`<b>Cambio real:</b> sale de la franja del error de medición (±${nf(lim,dec)} ${u}).`:`Todavía <b>dentro del error de medición</b> (±${nf(lim,dec)} ${u}).`)
+      :deriv?(r6===true?'Sale de los pliegues: la Σ6 muestra un <b>cambio real</b>.':r6===false?'Sale de los pliegues: la Σ6 todavía está <b>dentro del error</b>.':''):''}</p>`
+    :`<p class="gfx-p">Una sola toma: el gráfico aparece desde la segunda.</p>`}`}
+function grafPunto(i){const c=GRAF_CUR;if(!c||!c.pts[i])return;c.i=i;const x=c.pts[i],a=c.pts[0],ult=i===c.pts.length-1;
+  const n=$('#gfxN'),sb=$('#gfxS');if(n){n.textContent=nf(x.v,c.dec);n.style.animation='none';void n.offsetWidth;n.style.animation=''}
+  if(sb)sb.innerHTML=i===0?`Toma · ${fechaL(x.f)} · la primera`:`${ult?'Última toma':'Toma'} · ${fechaL(x.f)} · ${grafSigno(x.v-a.v,c.dec,c.u)} desde la primera`;
+  $$('#gfx .gp').forEach(g=>g.classList.toggle('sel',+g.dataset.i===i))}
+function grafTecla(e){if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;e.preventDefault();e.stopPropagation();const c=GRAF_CUR;if(!c)return;
+  grafPunto(Math.max(0,Math.min(c.pts.length-1,c.i+(e.key==='ArrowRight'?1:-1))))}
 function grafCartas(p,G,sel){
-  return G[2].map(([k,l,uu])=>{const pts=grafSerie(p,k);if(!pts.length)return '';const u=uu||G[3]||UNI[k]||'',dec=DEC[k]??1,a=pts[0],z=pts[pts.length-1],df=z.v-a.v;
+  return G[2].map(([k,l,uu])=>{const pts=grafSerie(p,k),u=uu||G[3]||UNI[k]||'',dec=DEC[k]??1;
+    if(!pts.length)return `<div class="gfc gfc-no"><span class="gfc-n">${esc(l)}</span><span class="gfc-v"><b>—</b></span><span class="gfc-c">sin medir</span></div>`;
+    const a=pts[0],z=pts[pts.length-1],df=z.v-a.v;
     return `<button class="gfc${k===sel?' on':''}" data-k="${k}" onclick="grafVer('${p.clave}','${k}')" title="Ver ${esc(l)} en grande">
       <span class="gfc-n">${esc(l)}</span>
-      <span class="gfc-v"><b>${nf(z.v,dec)}</b><small>${u}</small>${pts.length>1?`<em class="${grafTono(k,df)}">${df>0?'▲':df<0?'▼':'='} ${nf(Math.abs(df),dec)}</em>`:''}</span>
-      <span class="gfc-sp">${pts.length>1?grafArea(pts,{mini:true,id:'gm-'+k}):'<i>una sola medida</i>'}</span></button>`}).join('')}
+      <span class="gfc-v">${pts.length>1?`<small class="gfc-a">${nf(a.v,dec)} →</small>`:''}<b>${nf(z.v,dec)}</b><small>${u}</small></span>
+      <span class="gfc-c ${pts.length>1?grafTono(k,df):''}">${pts.length>1?grafSigno(df,dec,u):'una toma'}</span>
+      <span class="gfc-sp">${pts.length>1?grafArea(pts,{mini:true,u,id:'gm-'+k}):''}</span></button>`}).join('')}
 function bloqueGraf(p){
   const nom=esc(p.nombre.split(' ')[0]),fechas=[...new Set(p.evs.concat(p.ctl).map(e=>e.fecha))].sort(),n=fechas.length;
   const {G,it}=grafElegir(p);
