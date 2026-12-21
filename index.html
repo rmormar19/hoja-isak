@@ -845,23 +845,60 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 .an-f.dif .an-av{color:var(--warn);font-size:12.5px}
 .ap-f3 b{color:var(--warn)}
 .an-f.dif .an-n i{display:inline;height:auto;border-radius:0;background:none}  /* .dif i es de otra parte del panel (barras) */
-/* ---- ficha del cliente (la del panel, adaptada al celular) ---- */
-.fcel .fh{margin-bottom:10px;gap:10px}.fcel .fh-main{gap:10px}
-.fcel .nm{font-size:clamp(36px,10.5vw,46px);line-height:1.02}
-.fcel .meta{gap:6px;margin-top:10px;font-size:12.5px}.fcel .meta span+span::before{content:none}
-.fcel .meta>span{padding:4px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--tx2)}
-.fcel .meta>span:empty{display:none}.fcel .meta>.fc-tag{position:static;border:0;padding:4px 10px}
+/* ---- ficha del cliente (la del panel, adaptada al celular) ----
+   21/12/2026, Ricky: «no quiero que se tenga que bajar tanto para ver todos los datos» → todo más compacto;
+   y los botones de Gráficos (pliegues, perímetros, diámetros, masa y composición) en una sola línea. */
+.fcel .fh{margin-bottom:8px;gap:6px}.fcel .fh-main{gap:6px}
+.fcel .nm{font-size:clamp(30px,8.6vw,38px);line-height:1.02}
+.fcel .meta{gap:5px;margin:8px -14px 0;padding:0 14px;font-size:12px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.fcel .meta::-webkit-scrollbar{display:none}.fcel .meta span+span::before{content:none}
+.fcel .meta>span{flex:none;padding:3px 9px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--tx2);white-space:nowrap}
+.fcel .meta>span:empty{display:none}.fcel .meta>.fc-tag{position:static;border:0;padding:3px 9px}.fcel .meta .sx{transform:scale(.85)}
 .fcel .fh-act{width:100%;margin:0}.fcel .fechas{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding:2px 14px}
-.fcel .fechas::-webkit-scrollbar{display:none}.fcel .fechas a{flex:none;padding:7px 12px}
-.fcel .fc-nueva{margin:2px 0 12px;padding:12px 14px;border-radius:16px;gap:12px}.fcel .fc-nueva b{font-size:16.5px}.fcel .fc-nueva small{font-size:12.5px;margin-top:0}
-.fcel .fc-nueva>svg{width:30px;height:30px;padding:5px;border-radius:10px}
-.fcel .ftabs{position:sticky;top:var(--toph,60px);z-index:30;width:auto;max-width:none;margin:0 -14px 14px;padding:6px 12px;border-radius:0;border-width:1px 0;
+.fcel .fechas::-webkit-scrollbar{display:none}.fcel .fechas a{flex:none;padding:5px 11px;font-size:12.5px}
+.fcel .fc-nueva{margin:0 0 8px;padding:8px 12px;border-radius:14px;gap:10px;box-shadow:0 6px 18px -10px rgba(200,243,109,.5)}
+.fcel .fc-nueva>span{display:flex;align-items:baseline;gap:6px;min-width:0}.fcel .fc-nueva b{font-size:15.5px;white-space:nowrap}
+.fcel .fc-nueva small{font-size:12.5px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fcel .fc-nueva>svg{width:26px;height:26px;padding:4px;border-radius:9px}
+.fcel .ftabs{position:sticky;top:var(--toph,60px);z-index:30;width:auto;max-width:none;margin:0 -14px 10px;padding:5px 12px;border-radius:0;border-width:1px 0;
   background:color-mix(in oklab,var(--bg) 84%,transparent);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);scroll-padding:0 12px}
-.fcel .ftabs .kn{display:none}.fcel .ftabs button{padding:9px 15px;font-size:14.5px}.fcel .ftabs>i{top:6px;bottom:6px}
-.fcel .chip{white-space:normal;max-width:100%;text-align:left}
-.fcel .pg-graf svg{height:auto}
-.fcel .fc-tomas{display:flex;flex-direction:column;gap:14px}.fcel .fc-tomas .panel{margin:0}
+.fcel .ftabs .kn{display:none}.fcel .ftabs button{padding:8px 13px;font-size:14px}.fcel .ftabs>i{top:5px;bottom:5px}
+.fcel .chip{white-space:normal;max-width:100%;text-align:left;font-size:11.5px;padding:3px 9px}
+.fcel .fc-tomas{display:flex;flex-direction:column;gap:10px}.fcel .fc-tomas .panel{margin:0}
 .fcel .fh .aviso{font-size:13px}
+/* tarjetas y títulos */
+.fcel .grid{gap:10px}.fcel .panel{padding:13px 13px 12px;border-radius:16px}
+.fcel .ph{margin-bottom:10px;gap:6px 10px}.fcel .ph h3{font-size:17px;margin-top:2px;line-height:1.25}.fcel .eyebrow{font-size:10px;letter-spacing:.12em}
+.fcel .tiles{gap:8px}.fcel .tile{padding:10px 11px;border-radius:12px}.fcel .tile .v{font-size:24px}.fcel .tile .lbl{font-size:11.5px}
+.fcel .tiles.t3{grid-template-columns:repeat(3,minmax(0,1fr))}.fcel .tiles.t3 .tile .v{font-size:19px}.fcel .tiles.t3 .tile .s{font-size:11px;line-height:1.3}
+.fcel .pie-prop .eyebrow{margin:12px 0 8px!important}
+/* Resumen */
+.fcel .s6-big{margin:0 0 2px}.fcel .s6-big b{font-size:54px}.fcel .s6-sub{font-size:12.5px;gap:4px 14px}
+.fcel .pila{margin-top:10px}.fcel .pila-ley{gap:4px 14px;margin-top:8px;font-size:12.5px}.fcel .s6-pie{margin-top:2px}
+.fcel .sc-box .sc{height:auto;width:100%;max-height:230px}.fcel .sc-box.alto .sc{max-height:280px}
+.fcel .tri{margin-top:6px}.fcel .tri b{font-size:21px}.fcel .tri span{font-size:11.5px}
+.fcel .dk{padding:6px 2px;font-size:13.5px}.fcel .dk b{font-size:18px}
+/* Progreso */
+.fcel .pgs{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.fcel .pg{padding:11px 12px 10px;border-radius:13px}
+.fcel .pg-v{font-size:30px;margin:5px 0 4px}.fcel .pg-v .u{font-size:12px}.fcel .pg-s{font-size:11.5px;line-height:1.35}
+.fcel .pg-graf{margin-top:10px;padding-top:8px}.fcel .pg-graf svg{height:66px}
+/* Gráficos: los cuatro grupos en una sola fila */
+.fcel .gf-seg{display:flex;width:100%;flex-wrap:nowrap;gap:1px;padding:3px}
+.fcel .gf-seg button{flex:1 1 auto;min-width:0;padding:7px 4px;font-size:12px;white-space:nowrap;text-align:center;letter-spacing:-.01em}
+.fcel .gfw{gap:10px}.fcel .gfx{padding:12px 13px 10px;border-radius:15px}.fcel .gfx-h h3{font-size:16.5px}.fcel .gfx-pr{font-size:12.5px}
+.fcel .gfx-big{margin:6px 0 2px}.fcel .gfx-big span{font-size:40px}.fcel .gfx-big small{font-size:15px}.fcel .gfx-s{font-size:12px}
+.fcel .gfx-g svg{max-height:150px}.fcel .gfx-p{font-size:12px;margin-top:4px}
+.fcel .gfcs{gap:8px}.fcel .gfc{padding:8px 10px 6px;border-radius:12px}.fcel .gfc-v b{font-size:19px}.fcel .gfc-sp svg{height:22px;margin-top:3px}
+/* Medidas (Z) */
+.fcel .zinfo{font-size:12px;margin-bottom:6px}.fcel .zr{padding-top:6px;padding-bottom:6px}
+/* Composición y distribución */
+.fcel .dona{width:118px;margin:0}.fcel .comp-g>:first-child{display:grid;grid-template-columns:118px minmax(0,1fr);gap:6px 14px;align-items:center}.fcel .comp-g>:first-child>.eyebrow{grid-column:1/-1}.fcel .mini-ley{font-size:12.5px}.fcel .comp-g{gap:12px}.fcel .tej{height:42px;margin:2px 0 10px}.fcel .tej-i{padding:9px 10px}.fcel .idx{padding:11px 12px;margin-bottom:8px}
+.fcel .dist3{gap:10px}.fcel .sil-c .sil{max-width:118px}.fcel .sil-ley{gap:6px}.fcel .sl{padding:8px 11px;border-radius:12px}.fcel .sl-b{margin-top:5px}
+/* Salud, somatotipo, lectura, evolución */
+.fcel .salud{gap:8px}.fcel .sa{padding:11px 12px;border-radius:13px;font-size:12.5px}
+.fcel .comp3{gap:8px}.fcel .comp{padding:11px 12px}.fcel .comp p{font-size:12.5px;line-height:1.45}
+.fcel .lector{gap:10px}.fcel .lector-nav{gap:6px}.fcel .lector-nav button{padding:8px 10px}.fcel .lec{font-size:14px;line-height:1.55}
+.fcel .evo{gap:8px}.fcel .ev-c{padding:11px 12px;border-radius:13px}
 </style>
 </head>
 <body>
