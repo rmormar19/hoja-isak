@@ -2164,10 +2164,12 @@ function apTraer(r){let nuevos=0;DB.hs=DB.hs||{};
   (r.clientes||[]).forEach(s=>{if(!s||!s.sid||s.borrado)return;
     if(s.sid.startsWith('p:')){const pid=s.sid.slice(2);
       let c=DB.clientes.find(y=>y.pid===pid)||DB.clientes.find(y=>!y.pid&&norm(y.nombre)===norm(s.nombre));
-      if(!c){c={id:apUid(),creado:Date.now(),nombre:s.nombre||'Sin nombre',nac:'',deporte:'',actividad:''};DB.clientes.push(c);nuevos++}
+      const nuevo=!c;if(nuevo){c={id:apUid(),creado:Date.now(),nombre:s.nombre||'Sin nombre',nac:'',deporte:'',actividad:''};DB.clientes.push(c);nuevos++}
       Object.assign(c,{pid,nombre:s.nombre||c.nombre,gym:!!s.gym,edad:s.edad,ef:s.ef,u:apPanelU(s),nPanel:s.n||0});
       if(Array.isArray(s.h))c.h=s.h;   /* historial del panel (fichas y controles) para la ficha */
-      if(!c.sexo&&s.sexo)c.sexo=s.sexo;if(!c.deporte&&(s.deporte||s.dep))c.deporte=s.deporte||s.dep;if(!c.nac&&s.nac)c.nac=s.nac;if(!c.actividad&&s.actividad)c.actividad=s.actividad}
+      if(!c.sexo&&s.sexo)c.sexo=s.sexo;if(!c.deporte&&(s.deporte||s.dep))c.deporte=s.deporte||s.dep;if(!c.nac&&s.nac)c.nac=s.nac;if(!c.actividad&&s.actividad)c.actividad=s.actividad;
+      /* recién bajado: no hay nada propio de este teléfono para devolver (si no, un teléfono nuevo mandaría campos vacíos) */
+      if(nuevo)DB.hs['c:'+apSid(c)]=apHuella(apCliSync(c))}
     else{if(DB.clientes.some(y=>y.id===s.sid||(s.idApp&&y.id===s.idApp)))return;
       if(DB.clientes.some(y=>norm(y.nombre)===norm(s.nombre)))return;
       const c={id:s.sid,creado:s.creado||Date.now(),nombre:s.nombre||'Sin nombre',sexo:s.sexo||'',nac:s.nac||'',deporte:s.deporte||'',actividad:s.actividad||'',origen:s.origen||'app'};
@@ -2185,7 +2187,7 @@ async function apSync({avisar=false}={}){const cod=apCod();if(!cod)return;if(apS
     const r=await res.json();
     if(!r.ok){apSyncEst.error=r.error==='código'?'código':'servidor';if(r.error==='código')toast('El código de sincronización no es correcto.',{tipo:'warn'});return}
     DB.hs=DB.hs||{};p.cl.concat(p.tm).forEach(([k,h])=>{if(h)DB.hs[k]=h;else delete DB.hs[k]});
-    const n=apTraer(r);apGuardar();
+    const n=apTraer(r);_apGuardar();   /* guardar SIN programar otra sincronización (antes quedaba sincronizando cada 4 s) */
     apSyncEst.error='';apSyncEst.cuando=Date.now();LS.set('antropo.sync.cuando',apSyncEst.cuando);
     if(n)toast(`<b>${n} cliente${n>1?'s':''} nuevo${n>1?'s':''}</b> desde el panel.`,{ms:3500});else if(avisar)toast('Sincronizado.',{ms:2000});
     if(n&&(location.hash||'#/')==='#/')apMostrar()}
