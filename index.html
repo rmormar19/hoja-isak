@@ -899,6 +899,77 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 .fcel .comp3{gap:8px}.fcel .comp{padding:11px 12px}.fcel .comp p{font-size:12.5px;line-height:1.45}
 .fcel .lector{gap:10px}.fcel .lector-nav{gap:6px}.fcel .lector-nav button{padding:8px 10px}.fcel .lec{font-size:14px;line-height:1.55}
 .fcel .evo{gap:8px}.fcel .ev-c{padding:11px 12px;border-radius:13px}
+/* ---- rediseño 21/12/2026: menos información a la vista ---- */
+/* inicio */
+.ap-ini{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:6px 0 12px}
+.ap-ini h1{margin:0;font-family:var(--serif);font-weight:400;font-size:40px;line-height:1;letter-spacing:-.01em}
+.ap-ini h1 small{font-family:var(--sans);font-size:14px;color:var(--tx3);margin-left:8px;letter-spacing:0;vertical-align:middle}
+.ap-nueva{display:inline-flex;align-items:center;gap:6px;padding:11px 16px 11px 12px;border:0;border-radius:999px;font:700 15px var(--sans);color:#0b0d10;
+  background:linear-gradient(120deg,var(--acc),var(--acc2));box-shadow:0 8px 22px -10px var(--acc);cursor:pointer;white-space:nowrap}
+.ap-nueva svg{width:20px;height:20px}
+.ap-q{margin:0 0 10px}
+.ap-clis{padding:4px 14px 6px}.ap-clis .ap-fila{padding:12px 0}
+.ap-fila .ap-ult{margin-left:auto;font-size:12.5px;color:var(--tx3);white-space:nowrap;padding-left:8px}
+.ap-agregar2{display:flex;align-items:center;justify-content:center;gap:6px;padding:12px;margin:2px -14px -6px;border-top:1px solid var(--line);color:var(--tx2);font-weight:600;font-size:14.5px;text-decoration:none}
+.ap-agregar2 svg{width:18px;height:18px}
+.ap-rec{margin-top:12px}
+/* hoja de tomas */
+#vista .hero.ap-hoja-h{padding:2px 0 4px;min-height:0}
+#vista .ap-hoja-h h1{font-size:clamp(28px,8vw,36px);margin:2px 0 0}
+#vista .ap-hoja-h .stats{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:8px}
+#vista .ap-hoja-h .stat{padding:0;min-width:0}
+#vista .ap-hoja-h .stat b{font-size:22px;line-height:1.1}
+#vista .ap-hoja-h .stat span{font-size:12px}
+#vista .ap-cab{display:flex;align-items:center;gap:10px;padding:9px 12px;margin-bottom:6px}
+#vista .ap-cab label{display:flex;flex-direction:row;align-items:center;gap:8px;font-size:13px;color:var(--tx3);flex:1}
+#vista .ap-cab input{padding:7px 10px;min-width:0}
+#vista .ap-cab .btn{padding:8px 12px;font-size:13.5px}
+#vista .an-grid .an-h h2{font-size:20px}
+#vista .an-grid .panel{padding:14px 13px}
+.ap-como{margin:4px 2px 12px;color:var(--tx2);font-size:13.5px}.ap-como summary{cursor:pointer;color:var(--tx3);font-weight:600;font-size:13px;padding:6px 0;list-style:none}
+.ap-como summary::-webkit-details-marker{display:none}.ap-como summary::before{content:"＋ ";}.ap-como[open] summary::before{content:"－ "}
+.ap-como p{margin:4px 0 0;line-height:1.5}.ap-como pre{margin-top:8px}
+.fcel .fechas.fc-cerr{display:none}
+.fcel .fc-fch{flex:none;padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--tx);font:inherit;font-size:12px;white-space:nowrap;cursor:pointer}
+.fcel .fc-fch i{font-style:normal;color:var(--tx3);display:inline-block;transition:transform .2s}.fcel .fc-fch.on i{transform:rotate(180deg)}
+/* ficha: Hoy */
+.fcel .ftabs.fc-4{display:flex;overflow:visible}.fcel .ftabs.fc-4 button{flex:1 1 0;min-width:0;padding:9px 4px;text-align:center;justify-content:center}
+.fcel .hoy{padding:16px 15px 14px}
+.fcel .hoy-frase{margin:6px 0 10px;font-size:19px;line-height:1.3;font-weight:600;letter-spacing:-.01em;text-wrap:balance}
+.fcel .hoy-f{display:flex;align-items:center;gap:10px;width:100%;padding:13px 2px;border:0;border-top:1px solid var(--line);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.fcel .hoy-l{display:flex;flex-direction:column;gap:3px;min-width:0}.fcel .hoy-l b{font-size:15px;font-weight:600}
+.fcel .hoy-l small{font-size:12.5px;color:var(--tx3)}.fcel .hoy-l small.bien{color:var(--ok)}.fcel .hoy-l small.mal{color:var(--warn)}
+.fcel .hoy-v{margin-left:auto;font-size:34px;font-weight:300;letter-spacing:-.02em;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums}
+.fcel .hoy-v small{font-size:13px;color:var(--tx3);margin-left:3px;font-weight:400;letter-spacing:0}
+.fcel .hoy-ir{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px;margin-top:6px}
+.fcel .hoy-ir button{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1px solid var(--line);border-radius:13px;background:var(--card2,var(--card));color:inherit;font:inherit;text-align:left;cursor:pointer}
+.fcel .hoy-ir small{font-size:11px;color:var(--tx3);text-transform:uppercase;letter-spacing:.1em}.fcel .hoy-ir b{font-size:14.5px;font-weight:600}
+.fcel .hoy .dk-alerta{margin-top:10px;width:100%}
+/* ficha: Cuerpo, lo justo */
+.fcel #pSoma .ph .chip,.fcel #pSoma .cat .dim{display:none}.fcel #pSoma .cat{margin-top:4px}
+.fcel .fc-cuerpo .idx>p{display:none}
+.fcel .fc-cuerpo .sil-ley{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.fcel .fc-cuerpo .sil-ley>.eyebrow{grid-column:1/-1;margin:4px 0 0}
+.fcel .fc-cuerpo .sl{padding:8px 9px}.fcel .fc-cuerpo .sl>small{display:none}
+.fcel .fc-cuerpo .sl-h{display:flex;flex-direction:column;align-items:flex-start;gap:2px}.fcel .fc-cuerpo .sl-h b,.fcel .fc-cuerpo .sl-h span{font-size:12.5px}
+.fcel .fc-cuerpo .sl-h :last-child{font-size:18px}
+/* hoja: que el iPhone no haga zoom al escribir */
+.an-t input,.ap-cab input{font-size:16px}
+/* ficha: Detalle */
+.fcel .fc-det{gap:8px}.fcel .fc-sec{padding:0;overflow:hidden}
+.fcel .fc-sec>summary{display:flex;align-items:center;gap:10px;padding:14px 14px;cursor:pointer;list-style:none}
+.fcel .fc-sec>summary::-webkit-details-marker{display:none}
+.fcel .fc-sec>summary span{display:flex;flex-direction:column;gap:2px;min-width:0}.fcel .fc-sec>summary b{font-size:15.5px;font-weight:600}
+.fcel .fc-sec>summary small{font-size:12.5px;color:var(--tx3)}
+.fcel .fc-sec>summary svg{width:20px;height:20px;margin-left:auto;flex:none;color:var(--tx3);transition:transform .2s}.fcel .fc-sec[open]>summary svg{transform:rotate(180deg)}
+.fcel .fc-sec-c{padding:0 13px 13px;display:flex;flex-direction:column;gap:12px}
+.fcel .fc-sec-c>.panel,.fcel .fc-sec-c>.col>.panel,.fcel .fc-sec-c>section{padding:0;border:0;background:none;box-shadow:none;margin:0;border-radius:0}
+.fcel .fc-sec-c>.panel::before,.fcel .fc-sec-c>.panel::after,.fcel .fc-sec-c>.col>.panel::before{display:none}
+.fcel .fc-sec-c .ph{margin-top:2px}
+/* Progreso = Progreso + Gráficos + Evolución (21/12/2026) */
+.fcel .fc-tap{cursor:pointer;transition:border-color .2s,box-shadow .2s,transform .12s}.fcel .fc-tap:active{transform:scale(.98)}
+.fcel .fc-tap.fc-on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset}
+.fcel .fc-pista{margin:8px 2px 0;font-size:12px;color:var(--tx3)}.fcel #gfcs .gfc[hidden]{display:none}
+.fcel .pane[data-t="progreso"] #pGraf>.ph>div:first-child h3{display:none}.fcel .pane[data-t="progreso"] #pGraf>.ph>div:first-child .eyebrow{margin-bottom:0}.fcel .pane[data-t="progreso"] #pGraf>.ph{margin-bottom:10px}
 </style>
 </head>
 <body>
@@ -1983,22 +2054,20 @@ $('#atras').onclick=()=>{if(history.length>1)history.back();else apIr('#/')};
 const AP_ICO={mas:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
   ir:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>'};
 const apChip=tipo=>`<span class="chip ap-chip ap-${tipo}">${esc(AP_TIPOS[tipo].c)}</span>`;
-function apFilaCli(c){const u=apTomasDe(c.id)[0],e=apEdadC(c);
-  return `<a class="ap-fila" href="#/cliente/${esc(c.id)}"><span class="ap-av">${esc((c.nombre||'?').trim().charAt(0).toUpperCase())}</span><span class="ap-tx"><b>${esc(c.nombre)}</b><small>${[c.sexo==='F'?'Mujer':c.sexo==='M'?'Varón':'',e!=null?e+' años':'',u?'última toma '+apFecha(u.fecha):'sin tomas'].filter(Boolean).map(esc).join(' · ')}</small></span>${AP_ICO.ir}</a>`}
+function apFilaCli(c){const u=apTomasDe(c.id)[0],e=apEdadC(c),fs=[u&&u.fecha,c.u&&c.u.fecha,...(Array.isArray(c.h)?c.h.map(x=>x.fecha):[])].filter(Boolean).sort(),ult=fs[fs.length-1];
+  return `<a class="ap-fila" href="#/cliente/${esc(c.id)}"><span class="ap-av">${esc((c.nombre||'?').trim().charAt(0).toUpperCase())}</span><span class="ap-tx"><b>${esc(c.nombre)}</b><small>${[c.sexo==='F'?'Mujer':c.sexo==='M'?'Varón':'',e!=null?e+' años':''].filter(Boolean).map(esc).join(' · ')||'&nbsp;'}</small></span><span class="ap-ult">${ult?esc(fechaL(ult)):'sin medidas'}</span>${AP_ICO.ir}</a>`}
 function apFilaToma(t,conCli){const c=apCli(t.cid),n=apListas(t),N=apKeys(t.tipo).length,s6=apSuma(t,AP_SEIS);
   return `<a class="ap-fila" href="#/toma/${esc(t.id)}"><span class="ap-tx"><b>${conCli?esc(c?c.nombre:'(sin cliente)'):esc(apFecha(t.fecha))}</b><small>${conCli?esc(apFecha(t.fecha))+' · ':''}${n} de ${N} medidas${s6!=null?' · Σ6 '+apF(s6)+' mm':''}</small></span>${apChip(t.tipo)}${AP_ICO.ir}</a>`}
 
 /* ---------- Inicio ---------- */
 function vInicio(r,m){
-  const recientes=DB.tomas.slice().sort((a,b)=>(b.editada||b.creada||0)-(a.editada||a.creada||0)).slice(0,5);
-  m.innerHTML=`<section class="hero ap-hero"><div class="rv" style="--d:0"><div class="eyebrow">Hoja de campo · 3 tomas por medida</div><h1>Tomá las<br><em>medidas</em></h1></div></section>
-   <button class="ap-grande rv" style="--d:1" id="apNueva" type="button">${AP_ICO.mas}<span><b>Nueva toma</b><small>Seguimiento, perfil restringido o completo</small></span></button>
-   ${recientes.length?`<section class="panel rv" style="--d:2"><div class="an-h"><h2>Últimas tomas</h2></div><div class="ap-lista">${recientes.map(t=>apFilaToma(t,true)).join('')}</div></section>`:''}
-   <section class="panel rv" style="--d:3"><div class="an-h"><h2>Clientes</h2><small>${DB.clientes.length}</small></div>
-     ${DB.clientes.length>5?'<input class="ap-buscar" id="apQ" type="search" placeholder="Buscar cliente" autocomplete="off">':''}
-     <div class="ap-lista" id="apCli">${DB.clientes.length?apOrdenCli().map(apFilaCli).join(''):'<p class="dim ap-vacio">Todavía no agregaste clientes. Se agregan al hacer la primera toma.</p>'}</div>
-     <a class="btn ap-agregar" href="#/alta">${AP_ICO.mas}Agregar cliente</a>
-</section>
+  /* 21/12/2026: menos cosas. Primero los clientes (con buscador), un botón para la toma nueva, y abajo lo demás */
+  const recientes=DB.tomas.slice().sort((a,b)=>(b.editada||b.creada||0)-(a.editada||a.creada||0)).slice(0,3),N=DB.clientes.length;
+  m.innerHTML=`<div class="ap-ini rv"><h1>Clientes${N?`<small>${N}</small>`:''}</h1><button class="ap-nueva" id="apNueva" type="button">${AP_ICO.mas}<span>Nueva toma</span></button></div>
+   ${N>3?'<input class="ap-buscar ap-q" id="apQ" type="search" placeholder="Buscar cliente" autocomplete="off">':''}
+   <section class="panel ap-clis rv" style="--d:1"><div class="ap-lista" id="apCli">${N?apOrdenCli().map(apFilaCli).join(''):'<p class="dim ap-vacio">Todavía no hay clientes. Se agregan al hacer la primera toma o con el botón de abajo.</p>'}</div>
+     <a class="ap-agregar2" href="#/alta">${AP_ICO.mas}Agregar cliente</a></section>
+   ${recientes.length?`<section class="panel ap-rec rv" style="--d:2"><div class="an-h"><h2>Últimas tomas</h2></div><div class="ap-lista">${recientes.map(t=>apFilaToma(t,true)).join('')}</div></section>`:''}
    ${apSyncHtml()}`;
   $('#apNueva',m).onclick=()=>apIr('#/nueva');apSyncAtar($('#apSyncBox',m));
   const q=$('#apQ',m);if(q)q.oninput=()=>{const s=norm(q.value);$('#apCli',m).innerHTML=apOrdenCli().filter(c=>!s||norm(c.nombre).includes(s)).map(apFilaCli).join('')||'<p class="dim ap-vacio">No hay clientes con ese nombre.</p>'};
@@ -2078,24 +2147,140 @@ function apTomasHtml(c){const ts=apTomasDe(c.id),serie=ts.filter(t=>apSuma(t,AP_
 function apBorrarCliAtar(c,m){const b=$('#apBorrarCli',m);if(!b)return;const n=apTomasDe(c.id).length;
   b.onclick=()=>apConfirmar(`<b>¿Borrar a ${esc(c.nombre)}?</b> Se borran también sus ${n} toma${n===1?'':'s'} de este teléfono.`,'Borrar',()=>{
     DB.tomas=DB.tomas.filter(t=>t.cid!==c.id);DB.clientes=DB.clientes.filter(x=>x.id!==c.id);apGuardar();toast('Cliente borrado.',{ms:2500});apIr('#/')})}
+/* ---------- Progreso, Gráficos y Evolución en una sola pestaña (21/12/2026) ----------
+   Ricky: «el panel de progreso, gráficos y medidas repiten información, arreglá eso y proponeme otra forma».
+   Las tres contaban lo mismo (Σ6, peso, grasa, músculo, cintura, de la primera a la última toma). Ahora:
+   · Progreso: la frase de qué cambió y las tarjetas con su veredicto (cambio real o dentro del error); tocando
+     una, su gráfico aparece abajo; debajo, el gráfico grande y cada medida por grupo (lo que era Gráficos).
+     Se van el Σ6 chico (estaba también en el gráfico grande) y la tabla del control (los mismos pliegues).
+   · Medidas: sólo la última toma contra la referencia (Z); no muestra cambios.
+   · Evolución desaparece: sus 8 tarjetas ya están en Progreso; el recorrido del somatotipo pasa a Somatotipo. */
+function apUnirProgreso(m){
+  const nav=$('#ftabs',m),panes=$('#panes',m),pane=t=>$(`:scope>.pane[data-t="${t}"]`,panes),boton=t=>$(`button[data-t="${t}"]`,nav);
+  const pp=pane('progreso'),pg=pane('graficos'),pe=pane('evolucion'),ps=pane('somatotipo');
+  /* recorrido del somatotipo → Somatotipo */
+  const rec=pe&&$$('#pEvo .grid>div',pe).find(d=>/recorrido/i.test(d.textContent.slice(0,80)));
+  if(rec&&ps){const sec=document.createElement('section');sec.className='panel c12 rv in fc-rec';sec.append(...rec.childNodes);ps.appendChild(sec)}
+  if(pe){pe.remove();boton('evolucion')?.remove()}
+  if(pp&&pg){
+    $('.pg-graf',pp)?.remove();$('#pCtl',pp)?.remove();
+    const graf=$('#pGraf',pg);if(graf){pp.appendChild(graf)}
+    pg.remove();boton('graficos')?.remove();
+    const clave=((($('.gfc[onclick]',pp)||{}).getAttribute?.('onclick')||'').match(/grafVer\('([^']+)'/)||[])[1];
+    const pgs=$('.pgs',pp);
+    if(clave&&pgs){
+      pgs.insertAdjacentHTML('afterend','<p class="fc-pista">Tocá una tarjeta para ver su gráfico.</p>');
+      $$('.pg:not(.pg-nada)',pgs).forEach(card=>{
+        const t=($('.pg-t',card)||{}).textContent,k=(PROG.find(x=>x[1]===t)||[])[0],G=k&&GRAF_G.find(g=>g[2].some(([kk])=>kk===k));if(!G)return;
+        card.classList.add('fc-tap');card.dataset.k=k;card.setAttribute('role','button');card.tabIndex=0;
+        const ir=()=>{grafGrupo(clave,G[0]);grafVer(clave,k);
+          const x=$('#pGraf',pp),top=parseFloat(getComputedStyle(m).getPropertyValue('--toph'))||60;
+          if(x)scrollTo({top:x.getBoundingClientRect().top+scrollY-top-nav.offsetHeight-8,behavior:movimiento()?'smooth':'instant'})};
+        card.addEventListener('click',ir);card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();ir()}})})}
+  }else if(pg&&!pp){ /* con una sola toma no hay progreso: los valores ya están en Medidas */
+    pg.remove();boton('graficos')?.remove()}
+  /* si la última vez quedó abierta una pestaña que ya no está, se abre Progreso */
+  const ult=LS.get('antropo.fichatab','resumen');if((ult==='graficos'||ult==='evolucion')&&pane('progreso'))LS.set('antropo.fichatab','progreso');
+  $$('button',nav).forEach((b,i)=>{const kn=$('.kn',b);if(kn)kn.textContent=i+1;if(b.title)b.title=b.title.replace(/tecla \d+/,'tecla '+(i+1))});
+  apMarcarProg();
+}
+/* la tarjeta de arriba cuyo gráfico está a la vista queda marcada; abajo no se repiten las que ya están arriba */
+function apMarcarProg(){const pp=$('.fcel .pane[data-t="progreso"]');if(!pp)return;const k=(typeof GRAF_SEL==='object'&&GRAF_SEL)?GRAF_SEL.k:null;
+  const arriba=new Set($$('.pgs .fc-tap',pp).map(x=>x.dataset.k));
+  $$('.pgs .fc-tap',pp).forEach(x=>x.classList.toggle('fc-on',x.dataset.k===k));
+  $$('#gfcs .gfc',pp).forEach(x=>{const kk=x.dataset.k||'';x.hidden=arriba.has(kk)})}
+/* ---------- La ficha en 4 pestañas: Hoy · Progreso · Cuerpo · Detalle (21/12/2026) ----------
+   Ricky: «hay mucha información, debés rediseñar toda la app» → eligió 4 pestañas.
+   · Hoy: tres números (Σ6, % de grasa, peso) con su cambio, una frase y lo que hay que revisar. Nada más.
+   · Progreso: lo de antes (veredicto + gráfico de cada medida).
+   · Cuerpo: somatotipo, composición y distribución, una debajo de otra.
+   · Detalle: lo técnico, cerrado hasta que lo abrís (medidas contra la referencia, salud, lectura completa,
+     datos clave, pliegues, componentes del somatotipo y las tomas del teléfono). */
+const AP_HOY=[['s6','Σ6 pliegues','mm',1,-1],['pmg','% de grasa','%',1,-1],['masa','Peso','kg',1,0]];
+function apEvDe(p,fecha){return (fecha&&p.evs.find(e=>e.fecha===fecha))||p.evs[p.evs.length-1]}
+function apHoyHtml(c,fecha,m){const p=PMAP[c.pid];if(!p)return '';
+  const ev=apEvDe(p,fecha),fin=(p.evs[p.evs.indexOf(ev)+1]||{fecha:'9999'}).fecha;
+  const serie=p.evs.filter(e=>e.fecha<=ev.fecha).concat(p.ctl.filter(x=>x.fecha<fin)).sort((a,b)=>a.fecha<b.fecha?-1:a.fecha>b.fecha?1:0);
+  const corta=f=>fechaL(f).replace(/ \d{4}$/,'');
+  const filas=AP_HOY.map(([k,t,u,dec,bueno])=>{const pts=serie.map(e=>({f:e.fecha,v:val(e.d,k)})).filter(x=>esNum(x.v));if(!pts.length)return '';
+    const z=pts[pts.length-1],a=pts[pts.length-2],df=a?z.v-a.v:0,chico=Math.abs(df)<Math.pow(10,-dec)/2;
+    const tono=!a||chico||!bueno?'':df*bueno>0?'bien':'mal';
+    const cambio=!a?'primera medida':chico?`igual que el ${corta(a.f)}`:`${df>0?'▲ +':'▼ −'}${nf(Math.abs(df),dec)} ${u} desde el ${corta(a.f)}`;
+    return `<button class="hoy-f" type="button" data-va="progreso" data-k="${k}"><span class="hoy-l"><b>${t}</b><small class="${tono}">${cambio}</small></span><span class="hoy-v">${nf(z.v,dec)}<small>${u}</small></span></button>`}).join('');
+  const frase=(($('#pProg .ph h3',m)||{}).textContent||'').trim();
+  const soma=((($('#pSomaR h3',m)||$('#pSoma h3',m))||{}).textContent||'').trim();
+  const nom=esc(c.nombre.split(' ')[0]);
+  return `<section class="panel c12 hoy rv in"><div class="eyebrow">${esc(fechaL(ev.fecha))}${serie.length>1?` · ${serie.length} mediciones`:''}</div>
+    <p class="hoy-frase">${frase?esc(frase):serie.length>1?`Así está ${nom} hoy.`:`Primera evaluación de ${nom}.`}</p>
+    <div class="hoy-n">${filas}</div>
+    <div class="hoy-ir">${soma?`<button type="button" data-va="cuerpo"><small>Somatotipo</small><b>${esc(soma)}</b></button>`:''}${$('#pProg',m)?'<button type="button" data-va="progreso"><small>Progreso</small><b>Ver cómo cambió</b></button>':''}</div>
+  </section>`}
+/* tocar un número de Hoy abre su gráfico en Progreso */
+function apVerMedida(c,k,m){const p=PMAP[c.pid];if(!p||!$('#pGraf',m))return;const G=GRAF_G.find(g=>g[2].some(([kk])=>kk===k));if(!G)return;
+  grafGrupo(p.clave,G[0]);grafVer(p.clave,k);const x=$('#pGraf',m);setTimeout(()=>x&&x.scrollIntoView({block:'start',behavior:'smooth'}),60)}
+/* un botón del panel que lleva a otra pestaña (data-ir): abre su sección en Detalle si está cerrada */
+function apAbrirDe(b,m){const sel={lectura:'#pLec',somatotipo:'#pSoma'}[b.dataset.irv];const x=sel&&$(sel,m);if(!x)return null;const d=x.closest('details');if(d)d.open=true;return d||x}
+function apCuatro(c,fecha,m){
+  const nav=$('#ftabs',m),panes=$('#panes',m),pane=t=>$(`:scope>.pane[data-t="${t}"]`,panes);
+  const mk=(t,cls)=>{const d=document.createElement('div');d.className='pane grid'+(cls?' '+cls:'');d.dataset.t=t;d.hidden=true;return d};
+  const hoy=mk('hoy','fc-hoy'),cuerpo=mk('cuerpo','fc-cuerpo'),det=mk('detalle','fc-det');
+  hoy.innerHTML=apHoyHtml(c,fecha,m);
+  const al=$('#pClave .dk-alerta',m);if(al)$('.hoy',hoy).appendChild(al);
+  /* Cuerpo: somatotipo, composición, distribución (y el recorrido, si hay) */
+  const aparte=[];
+  const ps=pane('somatotipo');if(ps)[...ps.children].forEach(ch=>{if(ch.id==='pSoma'||ch.classList.contains('fc-rec'))cuerpo.appendChild(ch);else aparte.push(ch)});
+  ['composicion','distribucion'].forEach(t=>{const x=pane(t);if(x)[...x.children].forEach(ch=>cuerpo.appendChild(ch))});
+  const rec=$('.fc-rec',cuerpo);if(rec)rec.remove(); /* el recorrido va a Detalle */
+  /* Detalle: secciones cerradas */
+  const sec=(t,ayuda,nodos)=>{nodos=nodos.filter(Boolean);if(!nodos.length)return;const d=document.createElement('details');d.className='panel c12 fc-sec';
+    d.innerHTML=`<summary><span><b>${t}</b><small>${ayuda}</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary><div class="fc-sec-c"></div>`;
+    nodos.forEach(n=>$('.fc-sec-c',d).appendChild(n));det.appendChild(d)};
+  const hijos=t=>{const x=pane(t);return x?[...x.children]:[]};
+  const nTomas=apTomasDe(c.id).length;
+  sec('Medidas contra la referencia','cada medida comparada con el cuerpo modelo (Z)',hijos('medidas'));
+  sec('Salud','cintura, IMC y riesgo',hijos('salud'));
+  sec('Lectura completa','la ficha explicada en palabras',hijos('lectura'));
+  sec('Datos clave','peso, talla, % de grasa, IMC…',[$('#pClave',m)]);
+  sec('Pliegues de esta evaluación','Σ6, Σ8 y cada pliegue',[$('#pS6',m)]);
+  sec('Componentes del somatotipo','endo, meso y ecto, uno por uno',aparte);
+  sec('Recorrido del somatotipo','cómo se movió entre la primera y la última',[rec]);
+  sec('Tomas en este teléfono',nTomas?`${nTomas} toma${nTomas>1?'s':''} anotada${nTomas>1?'s':''} acá`:'todavía ninguna',hijos('tomas'));
+  /* fuera las pestañas viejas; quedan Hoy · Progreso · Cuerpo · Detalle */
+  const pp=pane('progreso');
+  [...panes.children].forEach(x=>{if(x!==pp)x.remove()});
+  panes.prepend(hoy);if(pp)pp.after(cuerpo);else hoy.after(cuerpo);cuerpo.after(det);
+  $$('button',nav).forEach(b=>b.remove());
+  const tabs=[['hoy','Hoy'],pp&&['progreso','Progreso'],['cuerpo','Cuerpo'],['detalle','Detalle']].filter(Boolean);
+  nav.insertAdjacentHTML('beforeend',tabs.map(([t,l])=>`<button data-t="${t}" role="tab">${l}</button>`).join(''));
+  nav.classList.add('fc-4');
+  /* los enlaces del panel a pestañas que ya no están */
+  $$('[data-ir]',m).forEach(b=>{b.dataset.irv=b.dataset.ir;b.dataset.ir={somatotipo:'cuerpo',lectura:'detalle',resumen:'hoy',medidas:'detalle',salud:'detalle',composicion:'cuerpo',distribucion:'cuerpo',graficos:'progreso',evolucion:'progreso'}[b.dataset.ir]||b.dataset.ir});
+}
 function vFichaCel(c,fecha,m){
   vFicha([c.pid,fecha],m);
   if(!$('#panes',m))return;
   m.classList.add('fcel');m.style.setProperty('--toph',(($('header.top')||{}).offsetHeight||60)+'px');
   /* lo que es del panel de la compu: volver a Personas, marca «Cliente», Comparar, anterior/siguiente, la Guía */
   $$('.fh-id>a.ib, .fh-act .sw, .fh-act a[href^="#/comparar"], .fh-act>a.ib, a[href="#/guia"], #quitarEv',m).forEach(x=>(x.id==='quitarEv'?x.closest('.aviso'):x).remove());
-  if(c.gym)$('.fh .meta',m).insertAdjacentHTML('afterbegin','<span class="ap-tag fc-tag">Cliente</span>');
+  /* encabezado en una línea; las otras evaluaciones aparecen al tocar la fecha (21/12/2026) */
+  {const meta=$('.fh .meta',m),fch=$('.fechas',m);
+   if(meta){$$(':scope>span',meta).forEach(x=>{if(/^Evaluación \d+ de \d+|^Primera evaluación|^Último control/.test(x.textContent.trim()))x.remove()});
+     const med=$$(':scope>span',meta).find(x=>/^Medido el/.test(x.textContent.trim()));
+     if(med&&fch&&$$('a',fch).length>1){fch.classList.add('fc-cerr');const b=document.createElement('button');b.type='button';b.className='fc-fch';b.innerHTML=esc(med.textContent.trim())+' <i>▾</i>';
+       b.onclick=()=>{const ab=fch.classList.toggle('fc-cerr');b.classList.toggle('on',!ab)};med.replaceWith(b)}}}
   $('.fh',m).insertAdjacentHTML('afterend',`<button class="ap-grande fc-nueva" id="apNueva" type="button">${AP_ICO.mas}<span><b>Nueva toma</b><small>para ${esc(c.nombre.split(' ')[0])}</small></span></button>`);
   $('#apNueva',m).onclick=()=>apIr('#/nueva/'+c.id);
-  /* pestaña «Tomas» con lo anotado en este teléfono */
-  const nav=$('#ftabs',m),n=$$('button',nav).length;
-  nav.insertAdjacentHTML('beforeend',`<button data-t="tomas" role="tab"><span class="kn">${n+1}</span>Tomas</button>`);
+  apUnirProgreso(m);
+  /* lo anotado en este teléfono (queda dentro de Detalle) */
+  const nav=$('#ftabs',m);
   $('#panes',m).insertAdjacentHTML('beforeend',`<div class="pane fc-tomas" data-t="tomas" hidden>${apTomasHtml(c)}</div>`);
   apBorrarCliAtar(c,m);
-  PEST=armarPestanas(nav,$('#panes',m),'antropo.fichatab','resumen');
+  apCuatro(c,fecha,m);
+  PEST=armarPestanas(nav,$('#panes',m),'antropo.ficha4','hoy');
   /* la pestaña elegida queda a la vista en la tira, y se pasa de una a otra deslizando */
   const centrar=()=>{const b=$('button.on',nav);if(b)nav.scrollTo({left:b.offsetLeft-nav.clientWidth/2+b.offsetWidth/2,behavior:'smooth'})};
-  $$('[data-ir]',m).forEach(b=>{const f=b.onclick;b.onclick=e=>{f&&f(e);centrar();nav.scrollIntoView({block:'start',behavior:'smooth'})}});
+  $$('[data-ir]',m).forEach(b=>{const f=b.onclick;b.onclick=e=>{f&&f(e);centrar();const dst=apAbrirDe(b,m);(dst||nav).scrollIntoView({block:'start',behavior:'smooth'})}});
+  $$('[data-va]',m).forEach(b=>b.onclick=()=>{PEST.ir(b.dataset.va);centrar();alPrincipio();if(b.dataset.k)apVerMedida(c,b.dataset.k,m)});
   /* al cambiar de pestaña con la tira pegada arriba, la nueva empieza desde su principio */
   const alPrincipio=()=>{const top=parseFloat(getComputedStyle(m).getPropertyValue('--toph'))||60,y=$('#panes',m).getBoundingClientRect().top+scrollY-top-nav.offsetHeight-14;
     if(scrollY>y+1)scrollTo({top:y,behavior:'instant'})};
@@ -2124,18 +2309,18 @@ function vCliente(r,m){const c=apCli(r[0]);if(!c){apIr('#/');return}
 /* ---------- 3 · la hoja ---------- */
 function vToma(r,m){const t=apToma(r[0]);if(!t){apIr('#/');return}
   const c=apCli(t.cid)||{nombre:'(sin cliente)'},T=AP_TIPOS[t.tipo],ks=apKeys(t.tipo);t.v=t.v||{};
-  m.innerHTML=`<section class="hero ap-hero"><div class="rv"><div class="eyebrow">${esc(T.t)}</div><h1>${esc(c.nombre)}</h1></div>
+  m.innerHTML=`<section class="hero ap-hero ap-hoja-h"><div class="rv"><div class="eyebrow">${esc(T.t)}</div><h1>${esc(c.nombre)}</h1></div>
      <div class="stats rv" style="--d:1"><div class="stat"><b id="tpN">0</b><span>de ${ks.length} medidas listas</span></div><div class="stat ap-f3" id="tpF3s" hidden><b id="tpF3">0</b><span>piden 3ª toma</span></div><div class="stat"><b id="tpS6">—</b><span>Σ 6 pliegues</span></div>${ks.includes('biceps')?'<div class="stat"><b id="tpS8">—</b><span>Σ 8 pliegues</span></div>':''}</div></section>
    <section class="panel ap-cab rv" style="--d:1"><label>Fecha<input id="tpFecha" type="date" value="${esc(t.fecha)}"></label>${c.id?`<a class="btn" href="#/cliente/${esc(c.id)}">Ver cliente</a>`:''}</section>
    <div id="tpCmp"></div>
-   <p class="muted ap-ayuda rv" style="--d:2">Como en ISAKMetry: <b>dos tomas</b> por medida, en ronda (con <b>Siguiente</b> pasás a la medida siguiente; al terminar la toma 1 empieza la 2). La <b>3ª toma</b> se abre sólo si las dos primeras difieren más de 5 % en pliegues o 1 % en el resto, y al final de la ronda te lleva a esas. Vale el promedio de 2 o la mediana de 3.</p>
+   <details class="ap-como rv" style="--d:2"><summary>¿Cómo se anota?</summary><p>Como en ISAKMetry: <b>dos tomas</b> por medida, en ronda (con <b>Siguiente</b> pasás a la medida siguiente; al terminar la toma 1 empieza la 2). La <b>3ª toma</b> se abre sólo si las dos primeras difieren más de 5 % en pliegues o 1 % en el resto, y al final de la ronda te lleva a esas. Vale el promedio de 2 o la mediana de 3.</p></details>
    <div class="an-grid">${T.g.map((g,gi)=>`<section class="panel rv" style="--d:${Math.min(gi+2,4)}"><div class="an-h"><h2>${g.t}</h2><small>tolerancia ${Math.round(g.tol*100)} %</small></div>
      <div class="an-cab"><span>Medida</span><span>Toma 1</span><span>Toma 2</span><span>Toma 3</span><span>Valor</span></div>
      ${g.ks.map(k=>{const x=AP_M[k];return `<div class="an-f" id="tf-${k}"><div class="an-n"><b>${x[0]}</b><i>${x[2]}</i>${x[1]?`<em>${x[1]}</em>`:''}</div>
        ${[0,1,2].map(i=>`<div class="an-t"><input id="ti-${k}-${i}" data-k="${k}" data-i="${i}" inputmode="decimal" enterkeyhint="next" autocomplete="off" placeholder="${i<2?(i+1)+'ª':'—'}" aria-label="${x[0]}, toma ${i+1}"></div>`).join('')}
        <div class="an-v nada" id="tv-${k}">—</div><div class="an-av" id="ta-${k}"></div></div>`}).join('')}</section>`).join('')}</div>
    <section class="panel an-res rv" style="--d:3;margin-top:16px"><div class="an-h"><h2>Resumen para ISAKMetry</h2></div>
-     <div class="an-acc"><button class="btn pri" id="tpCopiar" type="button">Copiar resumen</button>${navigator.share?'<button class="btn" id="tpCompartir" type="button">Compartir</button>':''}<button class="btn" id="tpListo" type="button">Listo</button><button class="btn" id="tpBorrar" type="button">Borrar toma</button></div><pre id="tpTxt"></pre></section>`;
+     <div class="an-acc"><button class="btn pri" id="tpCopiar" type="button">Copiar resumen</button>${navigator.share?'<button class="btn" id="tpCompartir" type="button">Compartir</button>':''}<button class="btn" id="tpListo" type="button">Listo</button><button class="btn" id="tpBorrar" type="button">Borrar toma</button></div><details class="ap-como"><summary>Ver el texto</summary><pre id="tpTxt"></pre></details></section>`;
   const gr=k=>T.g.find(g=>g.ks.includes(k));
   const pintar=k=>{const tt=(t.v[k]||[]).map(apNum),f=apFin(tt),v=$('#tv-'+k,m),n=tt.filter(x=>x!=null).length;
     const tol=gr(k).tol,dif=apPide3(tt,k),i3=$('#ti-'+k+'-2',m),falta=dif&&tt[2]==null;
@@ -2213,7 +2398,7 @@ function apEje(svg){if(!svg||svg._eje)return;svg._eje=1;
     L.forEach(o=>{o.el.style.display=ok.includes(o)?'':'none'})}
 }
 function apEjes(root){$$('.gfx-g svg',root||document).forEach(apEje)}
-new MutationObserver(ms=>{if(ms.some(m=>m.addedNodes.length))apEjes($('#vista'))}).observe($('#vista'),{childList:true,subtree:true});
+new MutationObserver(ms=>{if(ms.some(m=>m.addedNodes.length)){apEjes($('#vista'));apMarcarProg()}}).observe($('#vista'),{childList:true,subtree:true});
 
 /* ---------- sincronización privada con el panel (20/12/2026) ----------
    Ricky: «que no quede publico nada, todo sea privado, y al agregar un cliente ya sea en el panel o en la app, lo mismo».
