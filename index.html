@@ -910,6 +910,16 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 .ap-q{margin:0 0 10px}
 .ap-clis{padding:4px 14px 6px}.ap-clis .ap-fila{padding:12px 0}
 .ap-fila .ap-ult{margin-left:auto;font-size:12.5px;color:var(--tx3);white-space:nowrap;padding-left:8px}
+/* lista corta del inicio (21/12/2026) */
+.ap-clis .ap-fila.ap-f1{padding:9px 0;gap:10px;min-height:46px}
+.ap-f1 .ap-av{width:30px;height:30px;border-radius:9px;font-size:13px;flex:none}
+.ap-f1>b{flex:1;min-width:0;font-weight:600;font-size:15.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ap-sub,.ap-letra{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--tx3);padding:10px 0 2px;font-weight:600}
+.ap-letra{color:var(--acc,var(--tx2));padding:12px 0 0}
+.ap-todos{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin:6px 0 4px;padding:11px;border:1px solid var(--line);border-radius:12px;background:var(--card2,transparent);color:var(--tx);font:inherit;font-size:14.5px;font-weight:600;cursor:pointer}
+.ap-todos i{font-style:normal;color:var(--tx3);transition:transform .2s}.ap-todos.on i{transform:rotate(180deg)}
+.ap-az[hidden],#apRes[hidden],#apCli[hidden]{display:none}
+.ap-az .ap-fila:last-child{border-bottom:0}
 .ap-agregar2{display:flex;align-items:center;justify-content:center;gap:6px;padding:12px;margin:2px -14px -6px;border-top:1px solid var(--line);color:var(--tx2);font-weight:600;font-size:14.5px;text-decoration:none}
 .ap-agregar2 svg{width:18px;height:18px}
 .ap-rec{margin-top:12px}
@@ -2054,23 +2064,38 @@ $('#atras').onclick=()=>{if(history.length>1)history.back();else apIr('#/')};
 const AP_ICO={mas:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
   ir:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>'};
 const apChip=tipo=>`<span class="chip ap-chip ap-${tipo}">${esc(AP_TIPOS[tipo].c)}</span>`;
-function apFilaCli(c){const u=apTomasDe(c.id)[0],e=apEdadC(c),fs=[u&&u.fecha,c.u&&c.u.fecha,...(Array.isArray(c.h)?c.h.map(x=>x.fecha):[])].filter(Boolean).sort(),ult=fs[fs.length-1];
+function apUltCli(c){const u=apTomasDe(c.id)[0],fs=[u&&u.fecha,c.u&&c.u.fecha,...(Array.isArray(c.h)?c.h.map(x=>x.fecha):[])].filter(Boolean).sort();return fs[fs.length-1]||''}
+/* fila corta del inicio (21/12/2026): una línea, nombre y última medida */
+function apFilaCorta(c){const ult=apUltCli(c);
+  return `<a class="ap-fila ap-f1" href="#/cliente/${esc(c.id)}"><span class="ap-av">${esc((c.nombre||'?').trim().charAt(0).toUpperCase())}</span><b>${esc(c.nombre)}</b><span class="ap-ult">${ult?esc(fechaL(ult)):'sin medidas'}</span></a>`}
+function apFilaCli(c){const e=apEdadC(c),ult=apUltCli(c);
   return `<a class="ap-fila" href="#/cliente/${esc(c.id)}"><span class="ap-av">${esc((c.nombre||'?').trim().charAt(0).toUpperCase())}</span><span class="ap-tx"><b>${esc(c.nombre)}</b><small>${[c.sexo==='F'?'Mujer':c.sexo==='M'?'Varón':'',e!=null?e+' años':''].filter(Boolean).map(esc).join(' · ')||'&nbsp;'}</small></span><span class="ap-ult">${ult?esc(fechaL(ult)):'sin medidas'}</span>${AP_ICO.ir}</a>`}
 function apFilaToma(t,conCli){const c=apCli(t.cid),n=apListas(t),N=apKeys(t.tipo).length,s6=apSuma(t,AP_SEIS);
   return `<a class="ap-fila" href="#/toma/${esc(t.id)}"><span class="ap-tx"><b>${conCli?esc(c?c.nombre:'(sin cliente)'):esc(apFecha(t.fecha))}</b><small>${conCli?esc(apFecha(t.fecha))+' · ':''}${n} de ${N} medidas${s6!=null?' · Σ6 '+apF(s6)+' mm':''}</small></span>${apChip(t.tipo)}${AP_ICO.ir}</a>`}
 
 /* ---------- Inicio ---------- */
 function vInicio(r,m){
-  /* 21/12/2026: menos cosas. Primero los clientes (con buscador), un botón para la toma nueva, y abajo lo demás */
-  const recientes=DB.tomas.slice().sort((a,b)=>(b.editada||b.creada||0)-(a.editada||a.creada||0)).slice(0,3),N=DB.clientes.length;
+  /* 21/12/2026: menos cosas. Primero los clientes, un botón para la toma nueva, y abajo lo demás.
+     Con muchos clientes la lista no se estira: buscador, los 5 medidos más recientemente, y «Ver todos» (de la A a la Z) a un toque. */
+  const recientes=DB.tomas.slice().sort((a,b)=>(b.editada||b.creada||0)-(a.editada||a.creada||0)).slice(0,3),N=DB.clientes.length,POCOS=6;
+  const az=apOrdenCli().slice().sort((a,b)=>norm(a.nombre).localeCompare(norm(b.nombre))),rec5=az.slice().sort((a,b)=>apUltCli(b).localeCompare(apUltCli(a))).slice(0,5);
+  const cuerpo=!N?'<p class="dim ap-vacio">Todavía no hay clientes. Se agregan al hacer la primera toma o con el botón de abajo.</p>'
+    :N<=POCOS?az.map(apFilaCorta).join('')
+    :`<div class="ap-sub">Medidos hace poco</div>${rec5.map(apFilaCorta).join('')}
+      <button class="ap-todos" id="apTodos" type="button" aria-expanded="false"><span>Ver los ${N} clientes</span><i>▾</i></button>
+      <div class="ap-az" id="apAZ" hidden><div class="ap-sub">Todos, de la A a la Z</div>${az.map(apFilaCorta).join('')}</div>`;
   m.innerHTML=`<div class="ap-ini rv"><h1>Clientes${N?`<small>${N}</small>`:''}</h1><button class="ap-nueva" id="apNueva" type="button">${AP_ICO.mas}<span>Nueva toma</span></button></div>
-   ${N>3?'<input class="ap-buscar ap-q" id="apQ" type="search" placeholder="Buscar cliente" autocomplete="off">':''}
-   <section class="panel ap-clis rv" style="--d:1"><div class="ap-lista" id="apCli">${N?apOrdenCli().map(apFilaCli).join(''):'<p class="dim ap-vacio">Todavía no hay clientes. Se agregan al hacer la primera toma o con el botón de abajo.</p>'}</div>
+   ${N>POCOS?'<input class="ap-buscar ap-q" id="apQ" type="search" placeholder="Buscar cliente" autocomplete="off">':''}
+   <section class="panel ap-clis rv" style="--d:1"><div class="ap-lista" id="apCli">${cuerpo}</div><div class="ap-lista" id="apRes" hidden></div>
      <a class="ap-agregar2" href="#/alta">${AP_ICO.mas}Agregar cliente</a></section>
    ${recientes.length?`<section class="panel ap-rec rv" style="--d:2"><div class="an-h"><h2>Últimas tomas</h2></div><div class="ap-lista">${recientes.map(t=>apFilaToma(t,true)).join('')}</div></section>`:''}
    ${apSyncHtml()}`;
   $('#apNueva',m).onclick=()=>apIr('#/nueva');apSyncAtar($('#apSyncBox',m));
-  const q=$('#apQ',m);if(q)q.oninput=()=>{const s=norm(q.value);$('#apCli',m).innerHTML=apOrdenCli().filter(c=>!s||norm(c.nombre).includes(s)).map(apFilaCli).join('')||'<p class="dim ap-vacio">No hay clientes con ese nombre.</p>'};
+  const tb=$('#apTodos',m),azb=$('#apAZ',m);
+  if(tb){const abrir=ab=>{azb.hidden=!ab;tb.classList.toggle('on',ab);tb.setAttribute('aria-expanded',ab);$('span',tb).textContent=ab?'Ocultar la lista':`Ver los ${N} clientes`;try{sessionStorage.setItem('antropo.todos',ab?'1':'')}catch(e){}};
+    tb.onclick=()=>abrir(azb.hidden);if(sessionStorage.getItem('antropo.todos'))abrir(true)}
+  const q=$('#apQ',m);if(q)q.oninput=()=>{const t=norm(q.value.trim()),res=$('#apRes',m);$('#apCli',m).hidden=!!t;res.hidden=!t;
+    if(t)res.innerHTML=az.filter(c=>norm(c.nombre).includes(t)).map(apFilaCorta).join('')||'<p class="dim ap-vacio">No hay clientes con ese nombre.</p>'};
 }
 /* ---------- 1 · ¿Qué tomás? ---------- */
 function vNueva(r,m){const cid=r[0]&&apCli(r[0])?r[0]:null,c=cid&&apCli(cid);
