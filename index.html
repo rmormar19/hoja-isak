@@ -2042,12 +2042,18 @@ const apCli=id=>DB.clientes.find(c=>c.id===id);
 function apOlvidarClave(){try{localStorage.removeItem('antropo.clave')}catch(e){}}
 apOlvidarClave();
 const apTieneMedida=c=>!!(c.u&&c.u.fecha)||DB.tomas.some(t=>t.cid===c.id&&apHechas(t)>0);
-const apToma=id=>DB.tomas.find(t=>t.id===id);
+/* 1/1/2027 · revisión diaria: una toma nueva se guarda recién con la primera medida. Hasta entonces vive sólo acá (apNva), así abrir y volver no
+   deja una toma vacía ni la manda al panel. Si se anotó algo y se borró todo, al salir de la hoja tampoco queda. Las que ya estaban no se tocan. */
+let apNva=null;
+const apAlgo=t=>Object.values(t.v||{}).some(x=>(x||[]).some(y=>String(y==null?'':y).trim()));
+const apEsta=t=>DB.tomas.some(x=>x.id===t.id);
+function apNvaSale(){if(!apNva||!apEsta(apNva))return;if(!apAlgo(apNva)){DB.tomas=DB.tomas.filter(x=>x.id!==apNva.id);apGuardar()}apNva=null}
+const apToma=id=>DB.tomas.find(t=>t.id===id)||(apNva&&apNva.id===id?apNva:undefined);
 const apTomasDe=cid=>DB.tomas.filter(t=>t.cid===cid).sort((a,b)=>(b.fecha||'').localeCompare(a.fecha||'')||(b.creada||0)-(a.creada||0));
 const apHechas=t=>apKeys(t.tipo).filter(k=>apFin((t.v||{})[k])!=null).length;
 const apSuma=(t,ks)=>ks.every(k=>apFin((t.v||{})[k])!=null)?ks.reduce((s,k)=>s+apFin(t.v[k]),0):null;
 const apOrdenCli=()=>DB.clientes.slice().sort((a,b)=>a.nombre.localeCompare(b.nombre,'es'));
-function apNuevaToma(cid,tipo){const t={id:apUid(),cid,tipo,fecha:apHoy(),v:{},creada:Date.now()};DB.tomas.push(t);apGuardar();return t}
+function apNuevaToma(cid,tipo){const t={id:apUid(),cid,tipo,fecha:apHoy(),v:{},creada:Date.now()};apNvaSale();apNva=t;return t}
 /* la toma anterior del mismo cliente con los 6 pliegues completos (para el cambio real) */
 function apAnterior(t){const c=apCli(t.cid),pan=c&&c.u&&c.u.fecha&&c.u.fecha<=t.fecha&&apSuma(c.u,AP_SEIS)!=null?{id:'panel',fecha:c.u.fecha,v:c.u.v,panel:1}:null;
   const tel=apTomasDe(t.cid).filter(x=>x.id!==t.id&&(x.fecha<t.fecha||(x.fecha===t.fecha&&(x.creada||0)<(t.creada||0)))&&apSuma(x,AP_SEIS)!=null)[0]||null;
@@ -2075,7 +2081,7 @@ function apConfirmar(html,si,fn){toast(html,{ms:0,acciones:[{t:'Cancelar',fn(){}
 /* ---------- navegación (#/…) ---------- */
 function apRuta(){const h=decodeURIComponent(location.hash.replace(/^#\/?/,''));const [v,...r]=h.split('/');return {v:v||'inicio',r}}
 function apIr(h){if(location.hash===h)apMostrar();else location.hash=h}
-function apMostrar(){const {v,r}=apRuta(),m=$('#vista');
+function apMostrar(){const {v,r}=apRuta(),m=$('#vista');if(!(v==='toma'&&apNva&&r[0]===apNva.id))apNvaSale();
   const fn={inicio:vInicio,nueva:vNueva,elegir:vElegir,toma:vToma,cliente:vCliente,alta:vAlta,p:vP}[v]||vInicio;
   m.innerHTML='';m.classList.remove('fcel');m.oninput=m.onkeydown=null;fn(r,m);$('#atras').hidden=(v==='inicio');scrollTo({top:0,behavior:'instant'});animar(m)}
 addEventListener('hashchange',apMostrar);
@@ -2423,7 +2429,7 @@ function vToma(r,m){const t=apToma(r[0]);if(!t){apIr('#/');return}
   const resumen=()=>{$('#tpTxt',m).textContent=apTexto(t);$('#tpN',m).textContent=apListas(t);const f3=apFaltan3(t).length;$('#tpF3',m).textContent=f3;$('#tpF3s',m).hidden=!f3;
     const s6=apSuma(t,AP_SEIS);$('#tpS6',m).textContent=s6==null?'—':apF(s6);if($('#tpS8',m)){const s8=apSuma(t,AP_OCHO);$('#tpS8',m).textContent=s8==null?'—':apF(s8)}cmp()};
   ks.forEach(k=>{[0,1,2].forEach(i=>$('#ti-'+k+'-'+i,m).value=(t.v[k]||[])[i]||'');pintar(k)});resumen();
-  const tocar=()=>{t.editada=Date.now();apGuardar()};
+  const tocar=()=>{t.editada=Date.now();if(t===apNva&&!apEsta(t)){if(!apAlgo(t))return;DB.tomas.push(t)}apGuardar()};
   m.oninput=e=>{const el=e.target;if(!el.dataset.k)return;const k=el.dataset.k;t.v[k]=t.v[k]||['','',''];t.v[k][+el.dataset.i]=el.value;tocar();pintar(k);resumen()};
   const ir=(k,i)=>{const nx=$('#ti-'+k+'-'+i,m);nx.focus();nx.select();nx.scrollIntoView({block:'center',behavior:'smooth'})};
   m.onkeydown=e=>{if(e.key!=='Enter')return;const el=e.target;if(!el.dataset||!el.dataset.k)return;e.preventDefault();
@@ -2436,9 +2442,9 @@ function vToma(r,m){const t=apToma(r[0]);if(!t){apIr('#/');return}
   $('#tpFecha',m).onchange=e=>{t.fecha=e.target.value||apHoy();tocar();resumen()};
   $('#tpCopiar',m).onclick=()=>apCopiar(apTexto(t));
   if($('#tpCompartir',m))$('#tpCompartir',m).onclick=()=>navigator.share({title:'Medidas ISAK',text:apTexto(t)}).catch(()=>{});
-  $('#tpListo',m).onclick=()=>{toast('Toma guardada en el teléfono.',{ms:2500});apIr(c.id?'#/cliente/'+c.id:'#/')};
+  $('#tpListo',m).onclick=()=>{toast(t===apNva&&!apAlgo(t)?'No anotaste ninguna medida: la toma no se guardó.':'Toma guardada en el teléfono.',{ms:2500});apIr(c.id?'#/cliente/'+c.id:'#/')};
   $('#tpBorrar',m).onclick=()=>apConfirmar('<b>¿Borrar esta toma?</b> Se pierden sus medidas. Si todavía no las pasaste a ISAKMetry, copiá antes el resumen.','Borrar',()=>{
-    DB.tomas=DB.tomas.filter(x=>x.id!==t.id);apGuardar();toast('Toma borrada.',{ms:2500});apIr(c.id?'#/cliente/'+c.id:'#/')});
+    DB.tomas=DB.tomas.filter(x=>x.id!==t.id);if(apNva===t)apNva=null;apGuardar();toast('Toma borrada.',{ms:2500});apIr(c.id?'#/cliente/'+c.id:'#/')});
 }
 
 /* ---------- Gráficos: fechas y valores sin pisarse ni cortarse (21/12/2026) ----------
