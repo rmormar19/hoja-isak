@@ -2196,7 +2196,7 @@ function apTomasHtml(c){const ts=apTomasDe(c.id),serie=ts.filter(t=>apSuma(t,AP_
      <p class="dim ap-ayuda" style="margin-top:10px">Las tomas terminadas (6 pliegues completos) pasan solas al panel como control y aparecen en Progreso y Gráficos después de la próxima importación.</p></section>
    <div class="an-acc"><a class="btn" href="#/alta/${esc(c.id)}">Editar datos</a><button class="btn" id="apBorrarCli" type="button">Borrar cliente</button></div>`}
 function apBorrarCliAtar(c,m){const b=$('#apBorrarCli',m);if(!b)return;const n=apTomasDe(c.id).length;
-  b.onclick=()=>apConfirmar(`<b>¿Borrar a ${esc(c.nombre)}?</b> Se borran también sus ${n} toma${n===1?'':'s'} de este teléfono.`,'Borrar',()=>{
+  b.onclick=()=>apConfirmar(`<b>¿Borrar a ${esc(c.nombre)}?</b>${n?` Se ${n===1?'borra también su única toma':`borran también sus ${n} tomas`} de este teléfono.`:''}`,'Borrar',()=>{
     DB.tomas=DB.tomas.filter(t=>t.cid!==c.id);DB.clientes=DB.clientes.filter(x=>x.id!==c.id);apGuardar();toast('Cliente borrado.',{ms:2500});apIr('#/')})}
 /* ---------- Progreso, Gráficos y Evolución en una sola pestaña (21/12/2026) ----------
    Ricky: «el panel de progreso, gráficos y medidas repiten información, arreglá eso y proponeme otra forma».
@@ -2393,7 +2393,7 @@ function vCliente(r,m){const c=apCli(r[0]);if(!c){apIr('#/');return}
    <section class="panel rv" style="--d:3"><div class="an-h"><h2>Tomas</h2><small>${ts.length}</small></div><div class="ap-lista">${ts.length?ts.map(t=>apFilaToma(t,false)).join(''):'<p class="dim ap-vacio">Todavía no tiene tomas.</p>'}</div></section>
    <div class="an-acc rv" style="--d:4"><a class="btn" href="#/alta/${esc(c.id)}">Editar datos</a><button class="btn" id="apBorrarCli" type="button">Borrar cliente</button></div>`;
   $('#apNueva',m).onclick=()=>apIr('#/nueva/'+c.id);
-  $('#apBorrarCli',m).onclick=()=>apConfirmar(`<b>¿Borrar a ${esc(c.nombre)}?</b> Se borran también sus ${ts.length} toma${ts.length===1?'':'s'} de este teléfono.`,'Borrar',()=>{
+  $('#apBorrarCli',m).onclick=()=>apConfirmar(`<b>¿Borrar a ${esc(c.nombre)}?</b>${ts.length?` Se ${ts.length===1?'borra también su única toma':`borran también sus ${ts.length} tomas`} de este teléfono.`:''}`,'Borrar',()=>{
     DB.tomas=DB.tomas.filter(t=>t.cid!==c.id);DB.clientes=DB.clientes.filter(x=>x.id!==c.id);apGuardar();toast('Cliente borrado.',{ms:2500});apIr('#/')});
 }
 /* ---------- 3 · la hoja ---------- */
